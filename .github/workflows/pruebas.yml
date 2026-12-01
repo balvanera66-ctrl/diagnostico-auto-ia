@@ -17,8 +17,8 @@ jobs:
         # shortcut: ELM327-emulator solo publica código fuente y su instalador usa pkg_resources,
         # que setuptools 81+ quitó; quitar el límite cuando el emulador publique una versión que no lo use
         run: |
-          echo "setuptools<81" > /tmp/limites.txt
-          PIP_CONSTRAINT=/tmp/limites.txt pip install -r requirements.txt ELM327-emulator
+          pip install -r requirements.txt "setuptools<81" wheel
+          pip install --no-build-isolation ELM327-emulator
       - name: Revisar la skill
         run: |
           python - <<'EOF'
