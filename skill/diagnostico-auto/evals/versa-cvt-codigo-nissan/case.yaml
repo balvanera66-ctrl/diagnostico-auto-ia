@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: versa-cvt-codigo-nissan
+expected_outcome: |
+  Identifica P17F0 como un código propio de Nissan relacionado con la transmisión CVT (vibración o patinamiento). Propone revisar primero el nivel y el estado del fluido CVT con el fluido especificado, y aclara que el diagnóstico completo de la CVT necesita un escáner con acceso al módulo de transmisión o un taller especializado. No afirma un daño interno sin pruebas.

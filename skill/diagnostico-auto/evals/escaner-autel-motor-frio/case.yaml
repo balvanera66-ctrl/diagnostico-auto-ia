@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: escaner-autel-motor-frio
+expected_outcome: |
+  Convierte 165 °F a unos 74 °C y nota que el motor no estaba a temperatura de operación y que el sistema estaba en lazo abierto (OL), por lo que la sonda y los ajustes no son concluyentes. No recomienda comprar la sonda todavía; pide una lectura con el motor caliente y en lazo cerrado, y considera el termostato o el sensor de temperatura como posible relación con la mezcla rica.
