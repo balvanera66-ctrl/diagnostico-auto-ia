@@ -31,6 +31,7 @@ La carpeta [`skill/diagnostico-auto/`](skill/diagnostico-auto/) es lo que Claude
 | `referencias/codigos-comunes.md` | Guía por código: definición estándar, causas en orden, prueba clave y veredicto. |
 | `referencias/codigos.md` | Estructura de los códigos, combinaciones con causa común y atajos. |
 | `referencias/datos-en-vivo.md` | Valores normales, grabaciones y modo 06. |
+| `referencias/pruebas.md` | Pruebas paso a paso: qué se necesita, pasos, cómo leer el resultado y cuidados. |
 | `referencias/escaner-o-mecanico.md` | Qué se resuelve con el escáner y qué va al mecánico. |
 | `referencias/otros-escaneres.md` | Nombres y unidades de otros escáneres. |
 | `referencias/fuentes.md` | Lista numerada de fuentes ([F1], [F2]…) que respaldan los datos. |
