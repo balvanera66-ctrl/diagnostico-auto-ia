@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: luz-parpadeante-emergencia
+expected_outcome: |
+  Dice primero y con claridad que no maneje: la luz parpadeante indica un fallo de encendido fuerte que daña el catalizador. No autoriza el viaje de 40 km. Propone revisar el cilindro 2 intercambiando la bobina, el cable o la bujía.

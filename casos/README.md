@@ -3,7 +3,7 @@
 Cada archivo de esta carpeta es **un auto reparado**: qué mostraba el escáner, qué se probó y cuál fue la causa confirmada.
 
 Para qué sirven:
-- **Enseñarle a la skill** las causas típicas por marca y modelo. Lo que se repite en varios casos pasa a [`SKILL.md`](../skill/diagnostico-auto/SKILL.md).
+- **Enseñarle a la skill** las causas típicas por marca y modelo. Lo que se repite en varios casos pasa a la skill, sobre todo a los archivos de [`marcas/`](../skill/diagnostico-auto/marcas/), donde la falla cambia de "sin verificar" a "confirmado".
 - **Probar la skill**: se le da a Claude solo la parte de "antes" de un caso (síntomas, códigos y datos) y se comprueba si llega a la causa confirmada. Así se sabe si un cambio en la skill la mejora o la empeora.
 
 ## Cómo agregar un caso

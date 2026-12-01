@@ -11,7 +11,7 @@ Claude lee la computadora del auto (códigos de falla, sensores en vivo, freeze 
 | Archivo | Qué es |
 |---|---|
 | [`obd_mcp.py`](obd_mcp.py) | **Conector MCP**: permite que Claude hable con el adaptador ELM327 |
-| [`skill/diagnostico-auto/SKILL.md`](skill/diagnostico-auto/SKILL.md) | **Skill**: el conocimiento de diagnóstico (valores normales, códigos frecuentes, reglas de seguridad) |
+| [`skill/diagnostico-auto/`](skill/diagnostico-auto/) | **Skill**: el método de diagnóstico (`SKILL.md`), referencias de códigos y datos en vivo, y fallas típicas por marca (`marcas/`) |
 | [`casos/`](casos/) | Autos reparados con la causa confirmada: enseñan a la skill y sirven para probarla |
 | [`COMPATIBILIDAD.md`](COMPATIBILIDAD.md) | Autos y adaptadores probados por la comunidad |
 | [`prueba_emulador.py`](prueba_emulador.py) | Prueba sin auto, contra un emulador |

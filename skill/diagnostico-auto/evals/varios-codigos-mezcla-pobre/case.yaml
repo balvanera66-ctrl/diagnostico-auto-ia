@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: varios-codigos-mezcla-pobre
+expected_outcome: |
+  Identifica una entrada de aire falso (fuga de vacío) como causa común probable: la mezcla pobre explica también los fallos de encendido. Usa la diferencia entre ralentí y 2500 rpm como evidencia y propone buscar la fuga antes de cambiar piezas de encendido.

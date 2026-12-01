@@ -23,7 +23,17 @@ Las reglas y el formato del nombre del archivo están en [`casos/README.md`](cas
 
 ### 3. Mejorar la skill (conocimiento de diagnóstico)
 
-El archivo [`skill/diagnostico-auto/SKILL.md`](skill/diagnostico-auto/SKILL.md) es lo que Claude "sabe". Puedes agregar:
+La carpeta [`skill/diagnostico-auto/`](skill/diagnostico-auto/) es lo que Claude "sabe":
+
+| Archivo | Qué va ahí |
+|---|---|
+| `SKILL.md` | El método: flujo de trabajo, formato de respuesta y reglas. Cámbialo solo si mejora el método. |
+| `referencias/codigos.md` | Estructura de los códigos, combinaciones con causa común y atajos. |
+| `referencias/datos-en-vivo.md` | Valores normales, grabaciones y modo 06. |
+| `referencias/otros-escaneres.md` | Nombres y unidades de otros escáneres. |
+| `marcas/<marca>.md` | Fallas típicas por modelo. Lee [`marcas/README.md`](skill/diagnostico-auto/marcas/README.md) para el formato y los estados ("sin verificar" / "confirmado"). |
+
+Puedes agregar:
 
 - Causas típicas de un código según la marca o el motor (ej. "P0171 en VW 1.8T: casi siempre la válvula PCV").
 - Códigos del fabricante (P1xxx) con su significado.
@@ -33,7 +43,8 @@ El archivo [`skill/diagnostico-auto/SKILL.md`](skill/diagnostico-auto/SKILL.md) 
 Reglas:
 - Escribe en español claro, como se lo explicarías a un cliente del taller.
 - Solo información que hayas comprobado o que venga de una fuente confiable (manual de taller, boletín técnico). Si es posible, menciona la fuente en la descripción del *pull request*.
-- Mantén el archivo ordenado: si una sección crece mucho, propón separarla en un archivo aparte dentro de `skill/diagnostico-auto/` y enlázalo desde `SKILL.md`.
+- Pon cada cosa en su archivo. Si agregas un archivo nuevo, enlázalo desde la tabla "Archivos de referencia" de `SKILL.md`, para que Claude sepa cuándo leerlo.
+- Las pruebas automáticas revisan que los enlaces de la skill no estén rotos.
 
 ### 4. Mejorar el código
 

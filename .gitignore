@@ -4,3 +4,4 @@ __pycache__/
 venv/
 .env
 elm.log
+skill/diagnostico-auto-workspace/
