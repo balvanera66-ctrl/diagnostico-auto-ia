@@ -14,3 +14,32 @@ Fallas típicas reportadas en talleres. Todas están **sin verificar** con casos
 **Notas del modelo:**
 - La mayoría de las versiones mide la carga con un **sensor MAP** y no con un MAF. Si no aparece el dato `MAF`, es normal: guíate por `INTAKE_PRESSURE`.
 - El motor usa **banda de distribución**. Si el auto se apagó de golpe y no vuelve a arrancar, revisa la banda antes de dar marcha muchas veces.
+
+## Datos oficiales (NHTSA)
+
+Datos de la NHTSA (mercado de EE. UU.), consultados el 1 de diciembre de 2026. Los llamados se citan como **[F4: campaña]** y las quejas como **[F5]** (ver [fuentes](../referencias/fuentes.md)). Un llamado aplica solo a ciertos números de serie: el dueño lo confirma con su VIN en la agencia.
+
+### Aveo (2008–2011 en EE. UU.)
+
+En EE. UU. el Aveo se vendió hasta 2011; los años 2012–2017 del Aveo latinoamericano no tienen datos en la NHTSA. Es probable que sea la misma generación, pero verifica que el motor coincida.
+
+**Quejas [F5]:** 475. Eléctrico 26 %, bolsas de aire 21 %, motor 21 %.
+
+| Campaña | Años | Qué falla | Qué notaría el dueño |
+|---|---|---|---|
+| 14V460000 | 2009–2010 | Líquido de frenos que no protege contra la corrosión de las válvulas del ABS | El pedal de freno baja más de lo normal o el auto frena menos. Va al mecánico (🏪) |
+
+### Spark (2013–2019)
+
+**Quejas [F5]:** 501. Tren motriz 25 %, motor 21 %, eléctrico 19 %. Sin llamados de motor o transmisión en este periodo; sí **3 de bolsas de aire**.
+
+### Cruze (2011–2019)
+
+**Quejas [F5]:** 3730. El **motor** aparece en el 34 % de las quejas; después, eléctrico (20 %) y tren motriz (18 %). 83 quejas mencionan incendio.
+
+| Campaña | Años | Qué falla | Qué notaría el dueño |
+|---|---|---|---|
+| 12V288000 | 2011–2012 | Aceite derramado (por ejemplo, después de un cambio de aceite) se junta en la tapa de abajo del motor, cerca de partes calientes, y se puede encender | Olor a aceite quemado o humo del cofre; riesgo de incendio |
+| 20V668000 | 2018–2019 | Faltan tornillos en la tapa del acumulador del sistema arranque-parada de la transmisión | Fuga de aceite de transmisión; el auto puede perder tracción |
+
+Además hay **7 llamados de bolsas de aire** en estos años.
