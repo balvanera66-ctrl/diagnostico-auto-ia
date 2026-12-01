@@ -24,3 +24,28 @@ Fallas típicas reportadas en talleres. Todas están **sin verificar** con casos
 | Código o síntoma | Causa típica | Cómo confirmarla | Estado |
 |---|---|---|---|
 | Se apaga en caliente y no arranca hasta enfriarse (versiones con distribuidor) | Sensor de posición dentro del distribuidor | Ver si el tacómetro marca rpm al dar marcha cuando falla; si marca 0, el sensor no envía señal | Sin verificar |
+
+## Datos oficiales (NHTSA)
+
+Datos de la NHTSA (mercado de EE. UU.), consultados el 1 de diciembre de 2026. Los llamados se citan como **[F4: campaña]** y las quejas como **[F5]** (ver [fuentes](../referencias/fuentes.md)). Un llamado aplica solo a ciertos números de serie: el dueño lo confirma con su VIN en la agencia.
+
+### Versa (2012–2019)
+
+**Quejas [F5]:** 1420. El **tren motriz** (la CVT, en la mayoría) es el sistema más reportado: 33 %. Bolsas de aire 22 %, motor 14 %. Esto respalda la sección de la CVT de arriba.
+
+| Campaña | Años | Qué falla | Qué notaría el dueño |
+|---|---|---|---|
+| 15V418000 | 2014 (sedán) | Con calor, el botón de encendido se puede atorar dentro de su carcasa | El motor se apaga solo andando, por la vibración del camino |
+| 15V507000 | 2012–2015 | Una moldura de la consola puede atrapar el zapato del conductor | Cuesta pasar del acelerador al freno |
+
+Además hay **9 llamados de bolsas de aire** en estos años, el número más alto de los modelos revisados: ante una luz de airbag, revisa con el VIN.
+
+### Sentra (2013–2019)
+
+**Quejas [F5]:** 2283. El **tren motriz** aparece en el **42 %** de las quejas; después, motor (16 %) y eléctrico (12 %).
+
+| Campaña | Años | Qué falla | Qué notaría el dueño |
+|---|---|---|---|
+| 16V485000 | 2016 (abril de 2016) | Un terminal del arnés del motor no hace buen contacto con la computadora (ECU) | No arranca, o se apaga andando; puede parecer falla de un sensor |
+
+Además hay **6 llamados de bolsas de aire** en estos años.

@@ -34,6 +34,7 @@ Antes de sacar conclusiones de los ajustes de combustible o de las sondas O2, ve
 - **Busca primero la causa común.** Varios códigos juntos suelen tener una sola causa (ver [códigos](referencias/codigos.md)). Arreglar la raíz suele borrar los demás.
 - Para cada causa posible: qué significa en palabras simples, qué dato la confirma o la descarta, y su orden. Ordena **de la más probable y barata a la menos probable y cara**: así el usuario no gasta en lo caro mientras la causa era una manguera.
 - Si tienes acceso al repositorio del proyecto, busca en `casos/` reparaciones confirmadas del mismo modelo o del mismo código. Un caso igual sube esa causa en tu lista, pero no la vuelve segura: confírmala con los datos de este auto.
+- Si la falla coincide con un **llamado a revisión** del modelo (los archivos de [marcas/](marcas/) los listan), dilo primero: la reparación puede ser gratis en la agencia. Pide que lo confirmen con el VIN, porque no todos los autos de un modelo están incluidos y los datos son del mercado de EE. UU.
 - Si los datos no alcanzan para decidir, dilo. "Faltan datos" es una respuesta válida; inventar una certeza no lo es.
 
 ### 5. Propón pruebas antes que piezas
@@ -103,7 +104,7 @@ Lee el archivo que corresponda **antes** de interpretar; la tabla dice cuándo. 
 | [referencias/escaner-o-mecanico.md](referencias/escaner-o-mecanico.md) | Siempre, antes de dar el veredicto: qué ve y qué no ve el escáner, señales de falla mecánica y cómo armar el resumen para el mecánico. |
 | [referencias/otros-escaneres.md](referencias/otros-escaneres.md) | Los datos vienen copiados o fotografiados de otro escáner: equivalencias de nombres y unidades. |
 | [referencias/fuentes.md](referencias/fuentes.md) | Quieres saber de dónde sale un dato citado como [F1], [F2]… |
-| [marcas/](marcas/) | Sabes la marca del auto: abre su archivo (por ejemplo `marcas/nissan.md`), si existe, para ver las fallas típicas de sus modelos. |
+| [marcas/](marcas/) | Sabes la marca del auto: abre su archivo (por ejemplo `marcas/nissan.md`; Hyundai y Kia están juntas en `marcas/hyundai-kia.md`), si existe, para ver las fallas típicas, los llamados a revisión y las quejas de sus modelos. |
 
 ## Reglas
 

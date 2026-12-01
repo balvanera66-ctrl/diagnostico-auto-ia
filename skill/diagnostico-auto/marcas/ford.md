@@ -1,0 +1,35 @@
+# Ford
+
+Datos de la NHTSA (mercado de EE. UU.), consultados el 1 de diciembre de 2026. Los llamados se citan como **[F4: campaña]** y las quejas como **[F5]** (ver [fuentes](../referencias/fuentes.md)). Un llamado aplica solo a ciertos números de serie: el dueño lo confirma con su VIN en la agencia.
+
+## Fiesta (2011–2019)
+
+**Quejas de dueños [F5]:** 3177. El **tren motriz** aparece en el **47 %** de las quejas, seguido del motor (16 %). La transmisión es, por lejos, el sistema más reportado del modelo.
+
+| Código o síntoma | Causa típica | Cómo confirmarla | Estado |
+|---|---|---|---|
+| Automático que tiembla, patina o duda al arrancar | Transmisión automática de doble embrague (PowerShift): embragues o módulo de control | Diagnóstico con escáner que lea el módulo de transmisión, en agencia o taller de transmisiones (🏪) | Sin verificar (conocimiento general de taller) |
+
+**Llamados a revisión [F4]:**
+
+| Campaña | Años | Qué falla | Qué notaría el dueño |
+|---|---|---|---|
+| 17V209000 | 2014–2015 (Fiesta ST 1.6 turbo) | Si se maneja con poco refrigerante, la culata se puede sobrecalentar, agrietar y fugar aceite | Temperatura alta, pérdida de refrigerante, olor a aceite quemado; riesgo de incendio |
+
+## Focus (2012–2018)
+
+**Quejas de dueños [F5]:** 12 562, el número más alto de los modelos revisados. El **tren motriz** aparece en el **49 %**; después, motor (17 %), dirección (13 %) y combustible (11 %).
+
+| Código o síntoma | Causa típica | Cómo confirmarla | Estado |
+|---|---|---|---|
+| Automático que tiembla, patina o duda al arrancar | Transmisión de doble embrague (PowerShift) | Diagnóstico con escáner del módulo de transmisión (🏪) | Sin verificar (conocimiento general de taller) |
+| Se apaga andando y no vuelve a arrancar (motor 2.0) | Válvula de purga del canister (EVAP) defectuosa | Ver llamado 18V735000 | Fuente oficial **[F4: 18V735000]** |
+
+**Llamados a revisión [F4]:**
+
+| Campaña | Años | Qué falla | Qué notaría el dueño |
+|---|---|---|---|
+| 18V735000 | 2012–2018 (2.0 GDI / GTDI) | La válvula de purga del canister puede fallar y crear demasiado vacío en el sistema de vapores de combustible | El motor se apaga andando, sin aviso, y puede no volver a arrancar |
+| 26V369000 | 2012–2018 | Autos que recibieron mal la reparación del 18V735000 | Lo mismo: el motor se apaga de repente |
+| 23V905000 | 2016–2018 | Puede fallar la banda de la bomba de aceite o su tensor | Pérdida de presión de aceite (luz de aceite), el motor se apaga y se pierde la asistencia de freno |
+| 18V845000 | 2016–2018 (1.0 turbo, manual de 6) | El embrague se puede fracturar y dañar la transmisión | Falla del embrague, fuga de líquido de transmisión; riesgo de incendio |

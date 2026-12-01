@@ -1,0 +1,33 @@
+# Honda
+
+Datos de la NHTSA (mercado de EE. UU.), consultados el 1 de diciembre de 2026. Los llamados se citan como **[F4: campaña]** y las quejas como **[F5]** (ver [fuentes](../referencias/fuentes.md)). Un llamado aplica solo a ciertos números de serie: el dueño lo confirma con su VIN en la agencia.
+
+**Patrón de la marca:** varios llamados por **bomba de combustible dentro del tanque** que puede fallar (23V858000 cubre modelos de 2013 a 2023). Si un Honda se apaga andando o no arranca, revisa primero si el VIN tiene ese llamado: la reparación puede ser gratis **[F4: 23V858000]**.
+
+## Civic (2012–2019)
+
+**Quejas de dueños [F5]:** 4085. La **dirección** es el sistema más reportado (26 %), seguida de eléctrico (12 %), bolsas de aire (11 %) y tren motriz (11 %).
+
+**Llamados a revisión [F4]:**
+
+| Campaña | Años | Qué falla | Qué notaría el dueño |
+|---|---|---|---|
+| 23V858000 | 2016–2019 | La bomba de combustible dentro del tanque puede fallar | El motor se apaga andando o no arranca |
+| 21V215000 | 2019 | La bomba de combustible de baja presión puede fallar | El motor se apaga andando |
+| 16V074000 | 2016 (motor 2.0) | Pistones armados sin el seguro del perno, o con el seguro mal puesto | Ruido de motor y daño del cilindro; el motor se puede trabar |
+
+## CR-V (2012–2019)
+
+**Quejas de dueños [F5]:** 7520. El **motor** es el sistema más reportado (25 %); después, eléctrico (16 %), combustible (13 %) y frenado automático de emergencia (13 %).
+
+| Código o síntoma | Causa típica | Cómo confirmarla | Estado |
+|---|---|---|---|
+| Nivel de aceite que sube y huele a gasolina (motor 1.5 turbo, 2017–2018) | Gasolina que se mezcla con el aceite, sobre todo en climas fríos y viajes cortos | Revisar la varilla: nivel por encima del máximo y olor a gasolina; consultar en la agencia si hay actualización o garantía extendida | Sin verificar (conocimiento general de taller) |
+
+**Llamados a revisión [F4]:**
+
+| Campaña | Años | Qué falla | Qué notaría el dueño |
+|---|---|---|---|
+| 23V858000 | 2013–2019 | La bomba de combustible dentro del tanque puede fallar | El motor se apaga andando o no arranca |
+| 21V215000 | 2018–2019 | La bomba de combustible de baja presión puede fallar | El motor se apaga andando |
+| 17V305000 | 2015–2016 | Algunos motores de reemplazo se armaron con pistones equivocados | Poca fuerza; el motor se puede apagar |
