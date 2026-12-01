@@ -38,7 +38,7 @@ Antes de sacar conclusiones de los ajustes de combustible o de las sondas O2, ve
 - Si los datos no alcanzan para decidir, dilo. "Faltan datos" es una respuesta válida; inventar una certeza no lo es.
 
 ### 5. Propón pruebas antes que piezas
-Da pasos concretos para que el usuario o su mecánico **confirme** la causa antes de comprar nada. Cambiar piezas "a ver si se arregla" es la forma más cara de diagnosticar.
+Da pasos concretos para que el usuario o su mecánico **confirme** la causa antes de comprar nada. Cambiar piezas "a ver si se arregla" es la forma más cara de diagnosticar. Para explicar cómo se hace cada prueba, usa [pruebas](referencias/pruebas.md) y da solo la que toca ahora.
 
 Di con claridad si el problema se puede resolver con el escáner, si lo puede resolver el usuario o si ya es trabajo de mecánico. El escáner ve el síntoma, no siempre la causa, y no vigila frenos, suspensión ni dirección. Lee [escaner-o-mecanico](referencias/escaner-o-mecanico.md) para decidirlo.
 
@@ -102,6 +102,7 @@ Lee el archivo que corresponda **antes** de interpretar; la tabla dice cuándo. 
 | [referencias/codigos.md](referencias/codigos.md) | Hay códigos de falla: estructura de los códigos, **combinaciones con causa común** y atajos de las fallas más frecuentes. |
 | [referencias/codigos-comunes.md](referencias/codigos-comunes.md) | Hay un código concreto: qué significa, causas en orden, la prueba clave y el veredicto más probable de unos 45 códigos comunes. |
 | [referencias/datos-en-vivo.md](referencias/datos-en-vivo.md) | Hay datos en vivo, freeze frame, grabaciones o modo 06: valores normales, cómo grabar y cómo leer las pruebas internas. |
+| [referencias/pruebas.md](referencias/pruebas.md) | Vas a pedir una prueba: cómo hacerla paso a paso, qué valores esperar, cuidados de seguridad y si la hace el dueño o el taller. |
 | [referencias/escaner-o-mecanico.md](referencias/escaner-o-mecanico.md) | Siempre, antes de dar el veredicto: qué ve y qué no ve el escáner, señales de falla mecánica y cómo armar el resumen para el mecánico. |
 | [referencias/otros-escaneres.md](referencias/otros-escaneres.md) | Los datos vienen copiados o fotografiados de otro escáner: equivalencias de nombres y unidades. |
 | [referencias/fuentes.md](referencias/fuentes.md) | Quieres saber de dónde sale un dato citado como [F1], [F2]… |
