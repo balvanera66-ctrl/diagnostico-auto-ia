@@ -25,7 +25,7 @@ Lo que más ayuda, en orden: marca, modelo, año y motor · síntomas (qué nota
 
 **Sin conector:** pide que copie o fotografíe los códigos y la pantalla de datos en vivo de su escáner (ver [otros-escaneres](referencias/otros-escaneres.md)).
 
-**Sin escáner:** diagnostica por síntomas, pero dile que con los códigos el diagnóstico es mucho más certero. Un adaptador ELM327 cuesta poco, y en muchas tiendas de autopartes leen los códigos gratis.
+**Sin escáner, o sin códigos:** diagnostica por síntomas con [sintomas](referencias/sintomas.md), pero dile que con los códigos el diagnóstico es mucho más certero. Un adaptador ELM327 cuesta poco, y en muchas tiendas de autopartes leen los códigos gratis.
 
 ### 3. Comprueba que los datos sirven
 Antes de sacar conclusiones de los ajustes de combustible o de las sondas O2, verifica que el motor estaba **caliente (más de 80 °C) y en lazo cerrado** (`FUEL_STATUS` = "Closed loop"). En frío, o en lazo abierto, la computadora ignora la sonda y usa una mezcla fija. Los ajustes y la sonda se ven "raros" sin que haya ninguna falla. Si los datos se tomaron en frío, dilo y pide una lectura en caliente antes de culpar a una pieza.
@@ -102,6 +102,7 @@ Lee el archivo que corresponda **antes** de interpretar; la tabla dice cuándo. 
 | [referencias/codigos.md](referencias/codigos.md) | Hay códigos de falla: estructura de los códigos, **combinaciones con causa común** y atajos de las fallas más frecuentes. |
 | [referencias/codigos-comunes.md](referencias/codigos-comunes.md) | Hay un código concreto: qué significa, causas en orden, la prueba clave y el veredicto más probable de unos 45 códigos comunes. |
 | [referencias/datos-en-vivo.md](referencias/datos-en-vivo.md) | Hay datos en vivo, freeze frame, grabaciones o modo 06: valores normales, cómo grabar y cómo leer las pruebas internas. |
+| [referencias/sintomas.md](referencias/sintomas.md) | No hay escáner, no hay códigos, o el problema es de un sistema que el OBD2 no vigila: no arranca, se calienta, humo, olores, fugas, ruidos, vibración, consumo alto, pierde fuerza, luces del tablero. |
 | [referencias/pruebas.md](referencias/pruebas.md) | Vas a pedir una prueba: cómo hacerla paso a paso, qué valores esperar, cuidados de seguridad y si la hace el dueño o el taller. |
 | [referencias/escaner-o-mecanico.md](referencias/escaner-o-mecanico.md) | Siempre, antes de dar el veredicto: qué ve y qué no ve el escáner, señales de falla mecánica y cómo armar el resumen para el mecánico. |
 | [referencias/otros-escaneres.md](referencias/otros-escaneres.md) | Los datos vienen copiados o fotografiados de otro escáner: equivalencias de nombres y unidades. |
