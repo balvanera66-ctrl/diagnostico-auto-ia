@@ -1,5 +1,7 @@
 # Códigos de falla
 
+Este archivo explica cómo leer los códigos y cómo se combinan. Para un código concreto (qué significa, causas en orden y la prueba clave), ve a [codigos-comunes](codigos-comunes.md).
+
 ## Varios códigos a la vez
 
 Un problema suele disparar varios códigos. Antes de atacar cada uno, busca el que explica a los demás:

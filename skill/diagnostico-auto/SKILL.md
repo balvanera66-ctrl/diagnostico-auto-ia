@@ -100,6 +100,7 @@ Lee el archivo que corresponda **antes** de interpretar; la tabla dice cuándo. 
 | Archivo | Léelo cuando… |
 |---|---|
 | [referencias/codigos.md](referencias/codigos.md) | Hay códigos de falla: estructura de los códigos, **combinaciones con causa común** y atajos de las fallas más frecuentes. |
+| [referencias/codigos-comunes.md](referencias/codigos-comunes.md) | Hay un código concreto: qué significa, causas en orden, la prueba clave y el veredicto más probable de unos 45 códigos comunes. |
 | [referencias/datos-en-vivo.md](referencias/datos-en-vivo.md) | Hay datos en vivo, freeze frame, grabaciones o modo 06: valores normales, cómo grabar y cómo leer las pruebas internas. |
 | [referencias/escaner-o-mecanico.md](referencias/escaner-o-mecanico.md) | Siempre, antes de dar el veredicto: qué ve y qué no ve el escáner, señales de falla mecánica y cómo armar el resumen para el mecánico. |
 | [referencias/otros-escaneres.md](referencias/otros-escaneres.md) | Los datos vienen copiados o fotografiados de otro escáner: equivalencias de nombres y unidades. |
