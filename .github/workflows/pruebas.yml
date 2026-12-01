@@ -1,0 +1,48 @@
+name: Pruebas
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  emulador:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Instalar dependencias
+        # shortcut: ELM327-emulator solo publica código fuente y su instalador usa pkg_resources,
+        # que setuptools 81+ quitó; quitar el límite cuando el emulador publique una versión que no lo use
+        run: |
+          pip install -r requirements.txt "setuptools<81" wheel
+          pip install --no-build-isolation ELM327-emulator
+      - name: Revisar la skill
+        run: |
+          python - <<'EOF'
+          import pathlib, re, yaml
+          skill = pathlib.Path("skill/diagnostico-auto")
+          meta = yaml.safe_load((skill / "SKILL.md").read_text(encoding="utf-8").split("---")[1])
+          assert meta["name"] == "diagnostico-auto", meta
+          assert 0 < len(meta["description"]) <= 1024, "la descripción debe tener entre 1 y 1024 caracteres"
+          # cada enlace relativo de la skill debe apuntar a un archivo que exista
+          for md in skill.rglob("*.md"):
+              for link in re.findall(r"\]\(([^)#]+\.md)\)", md.read_text(encoding="utf-8")):
+                  if not link.startswith("http"):
+                      assert (md.parent / link).exists(), f"{md}: enlace roto a {link}"
+          print("skill ok")
+          EOF
+      - name: Iniciar el emulador ELM327
+        run: |
+          elm -n 35000 -s car -b elm_salida.txt < /dev/null > /dev/null 2>&1 &
+          for i in $(seq 1 30); do
+            python -c "import socket; socket.create_connection(('localhost', 35000), 1)" 2>/dev/null && exit 0
+            sleep 1
+          done
+          echo "El emulador no arrancó"; exit 1
+      - name: Probar el conector
+        run: python prueba_emulador.py
+        env:
+          PYTHONIOENCODING: utf-8
