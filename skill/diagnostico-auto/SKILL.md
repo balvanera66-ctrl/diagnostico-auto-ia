@@ -32,6 +32,7 @@ Antes de sacar conclusiones de los ajustes de combustible o de las sondas O2, ve
 ### 4. Analiza el conjunto, no código por código
 - **Busca primero la causa común.** Varios códigos juntos suelen tener una sola causa (ver "Varios códigos a la vez"). Arreglar la raíz suele borrar los demás.
 - Para cada causa posible: qué significa en palabras simples, qué dato la confirma o la descarta, y su orden. Ordena **de la más probable y barata a la menos probable y cara**: así el usuario no gasta en lo caro mientras la causa era una manguera.
+- Si tienes acceso al repositorio del proyecto, busca en `casos/` reparaciones confirmadas del mismo modelo o del mismo código. Un caso igual sube esa causa en tu lista, pero no la vuelve segura: confírmala con los datos de este auto.
 - Si los datos no alcanzan para decidir, dilo. "Faltan datos" es una respuesta válida; inventar una certeza no lo es.
 
 ### 5. Propón pruebas antes que piezas
@@ -142,3 +143,4 @@ Un problema suele disparar varios códigos. Antes de atacar cada uno, busca el q
 - Las fallas de **frenos, dirección, airbag o fugas de combustible** van a un taller: un error ahí lastima a alguien.
 - No inventes valores, códigos ni significados. Si un dato no aparece, es porque el auto no lo reporta. Si no conoces un código P1xxx de esa marca, dilo.
 - Después de la reparación: borrar códigos, manejar un ciclo completo y volver a leer. Monitores completos y sin códigos pendientes = reparación confirmada.
+- Cuando el usuario confirme que la reparación funcionó, invítalo a compartir el caso con el formulario "Compartir un caso real" del repositorio (https://github.com/balvanera66-ctrl/diagnostico-auto-ia/issues/new?template=compartir-caso.yml). Ofrécete a redactarlo con los datos de la conversación, sin VIN completo ni datos personales.

@@ -12,6 +12,7 @@ Claude lee la computadora del auto (códigos de falla, sensores en vivo, freeze 
 |---|---|
 | [`obd_mcp.py`](obd_mcp.py) | **Conector MCP**: permite que Claude hable con el adaptador ELM327 |
 | [`skill/diagnostico-auto/SKILL.md`](skill/diagnostico-auto/SKILL.md) | **Skill**: el conocimiento de diagnóstico (valores normales, códigos frecuentes, reglas de seguridad) |
+| [`casos/`](casos/) | Autos reparados con la causa confirmada: enseñan a la skill y sirven para probarla |
 | [`COMPATIBILIDAD.md`](COMPATIBILIDAD.md) | Autos y adaptadores probados por la comunidad |
 | [`prueba_emulador.py`](prueba_emulador.py) | Prueba sin auto, contra un emulador |
 
@@ -82,6 +83,7 @@ python prueba_emulador.py    # en otra terminal
 Toda ayuda suma, aunque no programes:
 
 - 🚗 **Prueba en tu auto** y agrega el resultado a [COMPATIBILIDAD.md](COMPATIBILIDAD.md).
+- 🧾 **Comparte un caso real**: un auto que ya se reparó, con lo que mostraba el escáner y la causa confirmada. Basta con llenar el formulario [Compartir un caso real](https://github.com/balvanera66-ctrl/diagnostico-auto-ia/issues/new?template=compartir-caso.yml).
 - 🔧 **Comparte tu experiencia de mecánico**: causas típicas de un código en una marca, valores normales, trucos de diagnóstico. Todo eso va en la skill.
 - 🐛 **Reporta errores** abriendo un *issue*.
 - 💻 **Mejora el código**: nuevos sensores, soporte de más módulos, pruebas.

@@ -1,0 +1,84 @@
+name: Compartir un caso real
+description: Un auto que ya se reparó, con lo que mostraba el escáner y la causa confirmada.
+title: "[Caso] Marca Modelo Año: código o síntoma"
+labels: ["caso-real"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ¡Gracias por compartir! Cada caso confirmado ayuda a que la skill diagnostique mejor.
+        Solo casos con la **causa confirmada** (la falla se fue y no volvió). No pongas el VIN completo, patentes ni nombres.
+        Si todavía no sabes la causa y quieres ayuda, abre un *issue* normal.
+  - type: input
+    id: auto
+    attributes:
+      label: Auto
+      description: Marca, modelo, año, motor y transmisión.
+      placeholder: Chevrolet Aveo 2012, 1.6 L 4 cilindros, manual
+    validations:
+      required: true
+  - type: input
+    id: kilometraje
+    attributes:
+      label: Kilometraje
+      placeholder: "145000"
+  - type: input
+    id: escaner
+    attributes:
+      label: Escáner usado
+      placeholder: ELM327 USB + diagnostico-obd, Autel AL519, Torque Pro…
+  - type: textarea
+    id: sintomas
+    attributes:
+      label: Síntomas
+      description: Qué notaba el conductor, cuándo pasaba (frío, caliente, acelerando, ralentí), desde cuándo y trabajos recientes.
+    validations:
+      required: true
+  - type: textarea
+    id: codigos
+    attributes:
+      label: Códigos de falla
+      description: Guardados y pendientes, y si la luz check engine estaba apagada, encendida o parpadeando.
+      placeholder: |
+        Guardados: P0171, P0300
+        Pendientes: —
+        Luz: encendida
+  - type: textarea
+    id: datos
+    attributes:
+      label: Datos del escáner
+      description: Freeze frame, datos en vivo y grabaciones, tal como salieron y con unidades. Indica las condiciones (motor frío o caliente, ralentí o 2500 rpm).
+      render: text
+  - type: textarea
+    id: pruebas
+    attributes:
+      label: Qué se probó
+      description: Cada prueba y su resultado, en orden.
+    validations:
+      required: true
+  - type: textarea
+    id: no_era
+    attributes:
+      label: Lo que NO era
+      description: Piezas cambiadas o sospechas descartadas, y por qué.
+  - type: textarea
+    id: causa
+    attributes:
+      label: Causa confirmada y reparación
+      description: La causa real y qué se hizo. Costo aproximado opcional (con país y moneda).
+    validations:
+      required: true
+  - type: textarea
+    id: verificacion
+    attributes:
+      label: Cómo se confirmó
+      description: Kilómetros sin que volviera el código, monitores completos, datos después de la reparación.
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmo
+    attributes:
+      label: Confirmo
+      options:
+        - label: La falla se resolvió con esta reparación y no incluí datos personales (VIN completo, patentes, nombres).
+          required: true
