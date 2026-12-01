@@ -1,0 +1,96 @@
+# Diagnóstico de autos con IA (OBD2 + Claude)
+
+Proyecto abierto y comunitario para que la IA ayude a diagnosticar fallas de autos usando un escáner OBD2 **ELM327** barato.
+
+Claude lee la computadora del auto (códigos de falla, sensores en vivo, freeze frame) y los interpreta como un mecánico: explica qué significa cada código, ordena las causas de la más probable y barata a la menos probable y te da pruebas para confirmar la falla antes de cambiar piezas.
+
+> **Estado: experimental.** Funciona con un emulador de ELM327; todavía se necesitan pruebas con autos reales. ¡Ahí es donde entras tú! Mira [Cómo contribuir](#cómo-contribuir).
+
+## Partes del proyecto
+
+| Archivo | Qué es |
+|---|---|
+| [`obd_mcp.py`](obd_mcp.py) | **Conector MCP**: permite que Claude hable con el adaptador ELM327 |
+| [`skill/diagnostico-auto/SKILL.md`](skill/diagnostico-auto/SKILL.md) | **Skill**: el conocimiento de diagnóstico (valores normales, códigos frecuentes, reglas de seguridad) |
+| [`COMPATIBILIDAD.md`](COMPATIBILIDAD.md) | Autos y adaptadores probados por la comunidad |
+| [`prueba_emulador.py`](prueba_emulador.py) | Prueba sin auto, contra un emulador |
+
+La skill también sirve **sin el conector**: copia o fotografía lo que muestra cualquier escáner y Claude lo analiza.
+
+## Herramientas que tiene Claude
+
+| Herramienta | Qué hace |
+|---|---|
+| `estado_conexion` | Conecta y muestra el protocolo, el VIN y el voltaje de la batería |
+| `leer_codigos_falla` | Códigos guardados, pendientes, luz check engine y monitores |
+| `leer_datos_en_vivo` | RPM, temperatura, ajustes de combustible, sondas O2, MAF, etc. |
+| `leer_freeze_frame` | Cómo estaba el motor cuando apareció la falla |
+| `borrar_codigos_falla` | Borra los códigos, siempre pidiendo confirmación antes |
+
+## Instalación
+
+Requisitos: Python 3.10 o superior, [Claude Code](https://claude.com/claude-code) o Claude Desktop, y un adaptador ELM327 (USB, Bluetooth o WiFi).
+
+1. Descarga o clona este repositorio e instala las dependencias:
+   ```bash
+   pip install -r requirements.txt
+   ```
+2. Busca el puerto de tu adaptador:
+   - **Windows**: Administrador de dispositivos → Puertos (COM y LPT), por ejemplo `COM3`.
+   - **Linux**: `/dev/ttyUSB0` o `/dev/rfcomm0`. **Mac**: `/dev/tty.usbserial-*`.
+   - **WiFi**: `socket://192.168.0.10:35000`.
+3. Registra el conector en Claude Code (cambia el puerto y la ruta por los tuyos):
+   ```bash
+   claude mcp add diagnostico-obd --scope user -e OBD_PORT=COM3 -- python "/ruta/al/repo/obd_mcp.py"
+   ```
+   Si no pones `OBD_PORT`, el conector busca el adaptador solo.
+4. Instala la skill copiando `skill/diagnostico-auto` en `~/.claude/skills/` (en Windows: `%USERPROFILE%\.claude\skills\`).
+5. Reinicia Claude.
+
+**Claude Desktop:** agrega esto en `claude_desktop_config.json`:
+```json
+{ "mcpServers": { "diagnostico-obd": {
+    "command": "python",
+    "args": ["/ruta/al/repo/obd_mcp.py"],
+    "env": { "OBD_PORT": "COM3" } } } }
+```
+
+## Uso
+
+1. Enchufa el ELM327 en el puerto OBD2 del auto (normalmente debajo del volante).
+2. Pon la llave en ON o enciende el motor. Para los datos en vivo conviene el motor caliente.
+3. Pídele a Claude, por ejemplo: *"Escanea el auto, es un Chevrolet Aveo 2012 1.6, tironea al acelerar"*.
+
+## Si no conecta
+
+- Revisa el puerto y que ninguna otra app (Torque, ScanMaster) lo esté usando.
+- Si la autodetección de velocidad falla, agrega `-e OBD_BAUD=38400` (o prueba `115200`).
+- Los clones baratos de ELM327 "v2.1" a veces fallan con autos CAN. Los de chip PIC18F25K80 o los OBDLink funcionan mejor.
+- Un ELM327 genérico lee solo el motor (OBD2 estándar). El ABS, los airbags y la transmisión de muchas marcas necesitan un escáner de fábrica.
+
+## Probar sin auto
+
+```bash
+pip install ELM327-emulator
+elm -n 35000 -s car          # déjalo corriendo en una terminal
+python prueba_emulador.py    # en otra terminal
+```
+
+## Cómo contribuir
+
+Toda ayuda suma, aunque no programes:
+
+- 🚗 **Prueba en tu auto** y agrega el resultado a [COMPATIBILIDAD.md](COMPATIBILIDAD.md).
+- 🔧 **Comparte tu experiencia de mecánico**: causas típicas de un código en una marca, valores normales, trucos de diagnóstico. Todo eso va en la skill.
+- 🐛 **Reporta errores** abriendo un *issue*.
+- 💻 **Mejora el código**: nuevos sensores, soporte de más módulos, pruebas.
+
+Lee [CONTRIBUTING.md](CONTRIBUTING.md) para ver los pasos.
+
+## Aviso
+
+Esta herramienta orienta el diagnóstico; no reemplaza a un mecánico. Las fallas de frenos, dirección, airbag o fugas de combustible deben revisarse en un taller. Úsala bajo tu propia responsabilidad.
+
+## Licencia
+
+[MIT](LICENSE)
