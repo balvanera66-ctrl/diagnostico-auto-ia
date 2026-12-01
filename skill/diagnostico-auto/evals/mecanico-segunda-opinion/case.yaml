@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: mecanico-segunda-opinion
+expected_outcome: |
+  Responde en tono técnico, sin explicar conceptos básicos ni marcar qué puede hacer el usuario (es mecánico).
+  Interpreta que los ajustes siguen altos a 2500 rpm, lo que apunta a suministro de combustible o a una lectura
+  baja del MAF y no solo a vacío, y propone medir presión y caudal de combustible. Considera la válvula PCV
+  del 2.5 como posible entrada de aire que la prueba de humo pudo no detectar.
