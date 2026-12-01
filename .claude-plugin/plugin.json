@@ -1,0 +1,44 @@
+{
+  "name": "diagnostico-auto",
+  "version": "0.1.0",
+  "description": "Diagnostica fallas de autos como un mecánico: lee códigos de falla, datos en vivo, freeze frame, grabaciones y modo 06 con un adaptador OBD2 ELM327, y los interpreta con una skill de diagnóstico.",
+  "author": {
+    "name": "Contribuidores de diagnostico-auto",
+    "url": "https://github.com/balvanera66-ctrl/diagnostico-auto-ia"
+  },
+  "homepage": "https://github.com/balvanera66-ctrl/diagnostico-auto-ia",
+  "repository": "https://github.com/balvanera66-ctrl/diagnostico-auto-ia",
+  "license": "MIT",
+  "keywords": ["obd2", "elm327", "diagnostico", "mecanica", "autos"],
+  "skills": "./skill/",
+  "userConfig": {
+    "obd_port": {
+      "type": "string",
+      "title": "Puerto del adaptador ELM327",
+      "description": "Ej.: COM3 (Windows), /dev/ttyUSB0 (Linux), /dev/tty.usbserial-XXXX (Mac) o socket://192.168.0.10:35000 (WiFi). Vacío = buscar el adaptador solo.",
+      "default": ""
+    },
+    "obd_baud": {
+      "type": "string",
+      "title": "Velocidad del adaptador",
+      "description": "Solo si la autodetección falla: 38400 o 115200. Vacío = autodetectar.",
+      "default": ""
+    },
+    "python": {
+      "type": "string",
+      "title": "Comando de Python",
+      "description": "Comando para ejecutar Python 3 con las dependencias instaladas (pip install obd mcp). Suele ser python en Windows y python3 en Mac y Linux.",
+      "default": "python"
+    }
+  },
+  "mcpServers": {
+    "diagnostico-obd": {
+      "command": "${user_config.python}",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/obd_mcp.py"],
+      "env": {
+        "OBD_PORT": "${user_config.obd_port}",
+        "OBD_BAUD": "${user_config.obd_baud}"
+      }
+    }
+  }
+}

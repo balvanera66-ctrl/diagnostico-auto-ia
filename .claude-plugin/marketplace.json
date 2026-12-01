@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "diagnostico-auto-ia",
+  "description": "IA para diagnosticar autos con un escáner OBD2 ELM327. Proyecto comunitario.",
+  "owner": {
+    "name": "balvanera66-ctrl",
+    "url": "https://github.com/balvanera66-ctrl"
+  },
+  "plugins": [
+    {
+      "name": "diagnostico-auto",
+      "description": "Skill de diagnóstico automotriz y conector MCP para leer la computadora del auto con un ELM327.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

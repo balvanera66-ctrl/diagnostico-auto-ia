@@ -34,6 +34,11 @@ jobs:
                       assert (md.parent / link).exists(), f"{md}: enlace roto a {link}"
           print("skill ok")
           EOF
+      - name: Validar el plugin y el marketplace
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          claude plugin validate .
+          claude plugin validate .claude-plugin/marketplace.json
       - name: Iniciar el emulador ELM327
         run: |
           elm -n 35000 -s car -b elm_salida.txt < /dev/null > /dev/null 2>&1 &

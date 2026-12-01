@@ -32,25 +32,51 @@ La skill también sirve **sin el conector**: copia o fotografía lo que muestra 
 
 ## Instalación
 
-Requisitos: Python 3.10 o superior, [Claude Code](https://claude.com/claude-code) o Claude Desktop, y un adaptador ELM327 (USB, Bluetooth o WiFi).
+Requisitos: Python 3.10 o superior, [Claude Code](https://claude.com/claude-code) y un adaptador ELM327 (USB, Bluetooth o WiFi).
 
-1. Descarga o clona este repositorio e instala las dependencias:
+### Opción 1: como plugin de Claude Code (recomendada)
+
+1. Instala las dependencias de Python (el plugin no las instala solo):
    ```bash
-   pip install -r requirements.txt
+   pip install obd mcp
    ```
 2. Busca el puerto de tu adaptador:
    - **Windows**: Administrador de dispositivos → Puertos (COM y LPT), por ejemplo `COM3`.
    - **Linux**: `/dev/ttyUSB0` o `/dev/rfcomm0`. **Mac**: `/dev/tty.usbserial-*`.
    - **WiFi**: `socket://192.168.0.10:35000`.
-3. Registra el conector en Claude Code (cambia el puerto y la ruta por los tuyos):
+3. En Claude Code, instala el plugin:
+   ```
+   /plugin install diagnostico-auto --marketplace balvanera66-ctrl/diagnostico-auto-ia
+   ```
+   En versiones anteriores a la 2.1.275, en dos pasos:
+   ```
+   /plugin marketplace add balvanera66-ctrl/diagnostico-auto-ia
+   /plugin install diagnostico-auto@diagnostico-auto-ia
+   ```
+4. Al instalar te pide tres opciones. Puedes dejarlas vacías y cambiarlas después con `claude plugin configure diagnostico-auto`:
+   - **Puerto del adaptador**: el del paso 2. Vacío = buscarlo solo.
+   - **Velocidad**: solo si la autodetección falla (`38400` o `115200`).
+   - **Comando de Python**: `python` en Windows, normalmente `python3` en Mac y Linux.
+
+El plugin trae la skill y el conector, y se actualiza con `/plugin update diagnostico-auto`.
+
+**Para probarlo sin instalar nada** (por ejemplo, si vas a contribuir), clona el repositorio y abre Claude con el plugin cargado solo para esa sesión:
+```bash
+claude --plugin-dir /ruta/al/repo
+```
+
+### Opción 2: instalación manual
+
+1. Clona este repositorio e instala las dependencias con `pip install -r requirements.txt`.
+2. Registra el conector (cambia el puerto y la ruta por los tuyos):
    ```bash
    claude mcp add diagnostico-obd --scope user -e OBD_PORT=COM3 -- python "/ruta/al/repo/obd_mcp.py"
    ```
    Si no pones `OBD_PORT`, el conector busca el adaptador solo.
-4. Instala la skill copiando `skill/diagnostico-auto` en `~/.claude/skills/` (en Windows: `%USERPROFILE%\.claude\skills\`).
-5. Reinicia Claude.
+3. Copia `skill/diagnostico-auto` en `~/.claude/skills/` (en Windows: `%USERPROFILE%\.claude\skills\`).
+4. Reinicia Claude.
 
-**Claude Desktop:** agrega esto en `claude_desktop_config.json`:
+**Claude Desktop:** agrega esto en `claude_desktop_config.json` y copia la skill igual que en el paso 3:
 ```json
 { "mcpServers": { "diagnostico-obd": {
     "command": "python",
@@ -67,7 +93,7 @@ Requisitos: Python 3.10 o superior, [Claude Code](https://claude.com/claude-code
 ## Si no conecta
 
 - Revisa el puerto y que ninguna otra app (Torque, ScanMaster) lo esté usando.
-- Si la autodetección de velocidad falla, agrega `-e OBD_BAUD=38400` (o prueba `115200`).
+- Si la autodetección de velocidad falla, pon `38400` (o `115200`) en la opción **Velocidad** del plugin, o agrega `-e OBD_BAUD=38400` en la instalación manual.
 - Los clones baratos de ELM327 "v2.1" a veces fallan con autos CAN. Los de chip PIC18F25K80 o los OBDLink funcionan mejor.
 - Un ELM327 genérico lee solo el motor (OBD2 estándar). El ABS, los airbags y la transmisión de muchas marcas necesitan un escáner de fábrica.
 

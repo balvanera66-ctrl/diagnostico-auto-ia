@@ -51,6 +51,7 @@ Reglas:
 El conector es [`obd_mcp.py`](obd_mcp.py) y usa [python-OBD](https://github.com/brendan-w/python-OBD) y el [SDK de MCP](https://github.com/modelcontextprotocol/python-sdk).
 
 1. Prueba tus cambios con el emulador (ver README, "Probar sin auto").
+   Para probar la skill y el conector juntos sin instalar nada, abre Claude con `claude --plugin-dir .` desde la carpeta del repositorio.
 2. Si agregas una herramienta nueva, agrega también su prueba en `prueba_emulador.py`.
 3. Las herramientas que **escriben** en el auto (borrar códigos, activar componentes) siempre deben pedir confirmación, como `borrar_codigos_falla`.
 
