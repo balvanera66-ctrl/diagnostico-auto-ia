@@ -9,7 +9,7 @@ Estos archivos **ordenan las sospechas**: si una falla es típica de ese modelo,
 ## Estado de cada falla
 
 - **Sin verificar**: conocimiento general de taller, todavía sin casos del proyecto que lo respalden.
-- **Fuente oficial**: respaldado por un llamado a revisión de la NHTSA **[F4]**. Cita el número de campaña.
+- **Fuente oficial**: respaldado por un llamado a revisión **[F4]** o un boletín del fabricante **[F20]** publicados por la NHTSA. Cita el número.
 - **Confirmado**: hay al menos un caso en [`casos/`](../../../casos/) que lo respalda. Enlaza el caso.
 
 Cuando llegue un caso que confirme una falla, cambia su estado y agrega el enlace. Si un caso la contradice, corrígela.
@@ -41,7 +41,17 @@ Los llamados a revisión **[F4]** y las quejas **[F5]** salen de la API pública
 python herramientas/nhtsa_resumen.py toyota corolla 2012 2019
 ```
 
-El script lista los llamados (con número de campaña, componente y resumen) y cuenta las quejas por sistema. Ten en cuenta:
+El script lista los llamados (con número de campaña, componente y resumen) y cuenta las quejas por sistema.
+
+Para los **boletines del fabricante [F20]** (boletines técnicos y extensiones de garantía):
+
+```bash
+python herramientas/nhtsa_boletines.py toyota corolla 2012 2019
+```
+
+La primera vez descarga unos 27 MB de la NHTSA (en `nhtsa_descargas/`, fuera de git) y muestra los boletines que mencionan códigos de falla, garantías o fallas de motor y transmisión. Elige solo los que sirven para diagnosticar y resúmelos con tus palabras.
+
+Ten en cuenta:
 
 - Son datos del **mercado de EE. UU.**: la versión latinoamericana de un modelo puede tener otro motor u otro equipo. Si no estás seguro de que coincidan, dilo en las notas del modelo.
 - Un llamado a revisión aplica solo a ciertos números de serie. El dueño lo confirma con su VIN en la agencia (o en <https://www.nhtsa.gov/recalls> si el auto es de EE. UU.).

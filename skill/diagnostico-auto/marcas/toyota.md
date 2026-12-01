@@ -18,3 +18,13 @@ Además hay **6 llamados de bolsas de aire** en estos años: si el auto tiene un
 ## Yaris (2012–2018)
 
 **Quejas de dueños [F5]:** solo 86 en siete años, el número más bajo de los modelos revisados. El 40 % son de bolsas de aire. No hay llamados de motor ni de transmisión en este periodo; sí **4 de bolsas de aire**.
+
+## Boletines del fabricante (NHTSA)
+
+Boletines técnicos, campañas de servicio y extensiones de garantía que el fabricante envió a la NHTSA **[F20]** (ver [fuentes](../referencias/fuentes.md)). Las **extensiones de garantía son programas de EE. UU.**: en otros países pregunta en la agencia con el VIN si aplican. La información técnica (qué falla, con qué código y cómo se repara) sirve en cualquier país.
+
+### Corolla
+
+| Boletín | Años | Qué indica el fabricante | Para el diagnóstico |
+|---|---|---|---|
+| 10129976 | 2014–2018 (motor 2ZR-FE / 2ZR-FAE) | Procedimiento de reparación para **P2420** (válvula de conmutación de presión del EVAP trabada), cubierto por la garantía federal de emisiones | Check engine con P2420 |

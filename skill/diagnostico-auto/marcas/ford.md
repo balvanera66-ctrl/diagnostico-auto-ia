@@ -8,7 +8,7 @@ Datos de la NHTSA (mercado de EE. UU.), consultados el 1 de diciembre de 2026. L
 
 | Código o síntoma | Causa típica | Cómo confirmarla | Estado |
 |---|---|---|---|
-| Automático que tiembla, patina o duda al arrancar | Transmisión automática de doble embrague (PowerShift): embragues o módulo de control | Diagnóstico con escáner que lea el módulo de transmisión, en agencia o taller de transmisiones (🏪) | Sin verificar (conocimiento general de taller) |
+| Automático que tiembla, patina o duda al arrancar | Transmisión automática de doble embrague (PowerShift): embragues o módulo de control | Diagnóstico con escáner que lea el módulo de transmisión, en agencia o taller de transmisiones (🏪) | Fuente oficial **[F20: 10164604, 10199780]** (ver boletines abajo) |
 
 **Llamados a revisión [F4]:**
 
@@ -22,7 +22,7 @@ Datos de la NHTSA (mercado de EE. UU.), consultados el 1 de diciembre de 2026. L
 
 | Código o síntoma | Causa típica | Cómo confirmarla | Estado |
 |---|---|---|---|
-| Automático que tiembla, patina o duda al arrancar | Transmisión de doble embrague (PowerShift) | Diagnóstico con escáner del módulo de transmisión (🏪) | Sin verificar (conocimiento general de taller) |
+| Automático que tiembla, patina o duda al arrancar | Transmisión de doble embrague (PowerShift) | Diagnóstico con escáner del módulo de transmisión (🏪) | Fuente oficial **[F20: 10164604, 10199780]** (ver boletines abajo) |
 | Se apaga andando y no vuelve a arrancar (motor 2.0) | Válvula de purga del canister (EVAP) defectuosa | Ver llamado 18V735000 | Fuente oficial **[F4: 18V735000]** |
 
 **Llamados a revisión [F4]:**
@@ -33,3 +33,15 @@ Datos de la NHTSA (mercado de EE. UU.), consultados el 1 de diciembre de 2026. L
 | 26V369000 | 2012–2018 | Autos que recibieron mal la reparación del 18V735000 | Lo mismo: el motor se apaga de repente |
 | 23V905000 | 2016–2018 | Puede fallar la banda de la bomba de aceite o su tensor | Pérdida de presión de aceite (luz de aceite), el motor se apaga y se pierde la asistencia de freno |
 | 18V845000 | 2016–2018 (1.0 turbo, manual de 6) | El embrague se puede fracturar y dañar la transmisión | Falla del embrague, fuga de líquido de transmisión; riesgo de incendio |
+
+## Boletines del fabricante (NHTSA)
+
+Boletines técnicos, campañas de servicio y extensiones de garantía que el fabricante envió a la NHTSA **[F20]** (ver [fuentes](../referencias/fuentes.md)). Las **extensiones de garantía son programas de EE. UU.**: en otros países pregunta en la agencia con el VIN si aplican. La información técnica (qué falla, con qué código y cómo se repara) sirve en cualquier país.
+
+### Fiesta y Focus con transmisión DPS6 (PowerShift)
+
+| Boletín | Años | Qué indica el fabricante | Para el diagnóstico |
+|---|---|---|---|
+| 10164604 | 2011–2014 | Extensión de garantía por temblor del embrague y del sello del eje de entrada de la transmisión | Temblor al arrancar o al avanzar despacio |
+| 10164603 | Fiesta 2014–2015, Focus 2014–2016 | Extensión de garantía por temblor del embrague | Temblor al arrancar o al avanzar despacio |
+| 10199780 | Fiesta 2011–2015, Focus 2012–2016 | Garantía del módulo de la transmisión (TCM) extendida a 10 años / 150 000 millas | Pérdida intermitente de tracción andando, no arranca o falta de potencia |
