@@ -39,6 +39,8 @@ Antes de sacar conclusiones de los ajustes de combustible o de las sondas O2, ve
 ### 5. Propón pruebas antes que piezas
 Da pasos concretos para que el usuario o su mecánico **confirme** la causa antes de comprar nada. Cambiar piezas "a ver si se arregla" es la forma más cara de diagnosticar.
 
+Di con claridad si el problema se puede resolver con el escáner, si lo puede resolver el usuario o si ya es trabajo de mecánico. El escáner ve el síntoma, no siempre la causa, y no vigila frenos, suspensión ni dirección. Lee [escaner-o-mecanico](referencias/escaner-o-mecanico.md) para decidirlo.
+
 ## Con quién hablas
 
 Fíjate en cómo escribe el usuario, porque cambia cuánto explicar:
@@ -59,7 +61,7 @@ Usa siempre esta estructura y en este orden:
 2. **Resumen**: qué está pasando en una o dos frases.
 3. **Lo que dicen los datos**: solo los 2 a 4 valores que deciden el diagnóstico, y qué significan.
 4. **Causas probables**: hasta 3, ordenadas, cada una con su costo, quién puede hacer la prueba y la prueba misma (ver abajo).
-5. **Qué hacer ahora**: el primer paso concreto.
+5. **Qué hacer ahora**: el primer paso concreto y el **veredicto**, en una línea: 💻 se resuelve con el escáner · 🔧 lo resuelves tú · 🏪 va al mecánico. Si es 🏪, cierra con el resumen corto para el mecánico (auto, códigos, datos clave, pruebas hechas y la siguiente prueba sugerida).
 
 Si la gravedad es 🔴, lo primero es decir claramente que no maneje y por qué, aunque el usuario pregunte otra cosa (por ejemplo, si puede llegar al trabajo).
 
@@ -98,7 +100,9 @@ Lee el archivo que corresponda **antes** de interpretar; la tabla dice cuándo. 
 |---|---|
 | [referencias/codigos.md](referencias/codigos.md) | Hay códigos de falla: estructura de los códigos, **combinaciones con causa común** y atajos de las fallas más frecuentes. |
 | [referencias/datos-en-vivo.md](referencias/datos-en-vivo.md) | Hay datos en vivo, freeze frame, grabaciones o modo 06: valores normales, cómo grabar y cómo leer las pruebas internas. |
+| [referencias/escaner-o-mecanico.md](referencias/escaner-o-mecanico.md) | Siempre, antes de dar el veredicto: qué ve y qué no ve el escáner, señales de falla mecánica y cómo armar el resumen para el mecánico. |
 | [referencias/otros-escaneres.md](referencias/otros-escaneres.md) | Los datos vienen copiados o fotografiados de otro escáner: equivalencias de nombres y unidades. |
+| [referencias/fuentes.md](referencias/fuentes.md) | Quieres saber de dónde sale un dato citado como [F1], [F2]… |
 | [marcas/](marcas/) | Sabes la marca del auto: abre su archivo (por ejemplo `marcas/nissan.md`), si existe, para ver las fallas típicas de sus modelos. |
 
 ## Reglas
