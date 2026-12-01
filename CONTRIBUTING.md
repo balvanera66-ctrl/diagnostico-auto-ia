@@ -12,7 +12,16 @@
 
 **No publiques tu VIN completo**: con los primeros 10 caracteres alcanza.
 
-### 2. Mejorar la skill (conocimiento de diagnóstico)
+### 2. Compartir un caso real (no hace falta programar)
+
+Un caso es un auto que ya se reparó: qué mostraba el escáner, qué se probó y cuál fue la causa confirmada. Es el aporte más valioso, porque enseña a la skill y sirve para probarla.
+
+- **Sin git:** llena el formulario [Compartir un caso real](https://github.com/balvanera66-ctrl/diagnostico-auto-ia/issues/new?template=compartir-caso.yml).
+- **Con git:** copia [`casos/_plantilla.md`](casos/_plantilla.md) y abre un *pull request*.
+
+Las reglas y el formato del nombre del archivo están en [`casos/README.md`](casos/README.md).
+
+### 3. Mejorar la skill (conocimiento de diagnóstico)
 
 El archivo [`skill/diagnostico-auto/SKILL.md`](skill/diagnostico-auto/SKILL.md) es lo que Claude "sabe". Puedes agregar:
 
@@ -26,7 +35,7 @@ Reglas:
 - Solo información que hayas comprobado o que venga de una fuente confiable (manual de taller, boletín técnico). Si es posible, menciona la fuente en la descripción del *pull request*.
 - Mantén el archivo ordenado: si una sección crece mucho, propón separarla en un archivo aparte dentro de `skill/diagnostico-auto/` y enlázalo desde `SKILL.md`.
 
-### 3. Mejorar el código
+### 4. Mejorar el código
 
 El conector es [`obd_mcp.py`](obd_mcp.py) y usa [python-OBD](https://github.com/brendan-w/python-OBD) y el [SDK de MCP](https://github.com/modelcontextprotocol/python-sdk).
 
