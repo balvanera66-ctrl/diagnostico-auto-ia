@@ -22,6 +22,8 @@ SENSORES = [
     "O2_B1S1", "O2_B1S2", "O2_B2S1", "O2_B2S2",
     "FUEL_STATUS", "FUEL_LEVEL", "FUEL_PRESSURE", "CONTROL_MODULE_VOLTAGE",
     "RUN_TIME", "DISTANCE_W_MIL", "DISTANCE_SINCE_DTC_CLEAR", "CATALYST_TEMP_B1S1",
+    "OIL_TEMP", "FUEL_RAIL_PRESSURE_DIRECT", "FUEL_RAIL_PRESSURE_VAC",
+    "BAROMETRIC_PRESSURE", "AMBIANT_AIR_TEMP", "WARMUPS_SINCE_DTC_CLEAR",
 ]
 
 
@@ -150,6 +152,46 @@ def grabar_datos(segundos: int = 10, sensores: list[str] | None = None) -> dict:
         resultado[n] = datos
     return {"segundos": round(duracion, 1), "sensores": resultado,
             "no_soportados": [n for n in nombres if n not in soportados]}
+
+
+def _misfire(prueba):
+    # el contador viene como cantidad con unidad "count"; lo dejamos como entero
+    return int(getattr(prueba.value, "magnitude", prueba.value))
+
+
+@mcp.tool()
+def leer_pruebas_monitores() -> dict:
+    """Lee los resultados de las pruebas internas de la computadora (modo 06): fallos de encendido
+    por cilindro, catalizador, sondas O2, EVAP, EGR, etc., cada prueba con su valor y sus límites.
+    Detecta fallas que todavía no encendieron la luz (por ejemplo, un cilindro que empieza a fallar).
+    Solo funciona en autos con protocolo CAN (aprox. 2008 en adelante) y cada marca reporta pruebas distintas."""
+    c = _conexion()
+    pruebas, por_cilindro = {}, {}
+    for cmd in obd.commands[6]:
+        if not cmd or cmd.name.startswith("MIDS_") or not c.supports(cmd):
+            continue
+        r = c.query(cmd)
+        if r.is_null():
+            continue
+        if cmd.name.startswith("MONITOR_MISFIRE_CYLINDER_"):
+            cil = cmd.name.rsplit("_", 1)[1]
+            datos = {}
+            if not r.value.MISFIRE_AVERAGE.is_null():
+                datos["promedio_ultimos_10_ciclos"] = _misfire(r.value.MISFIRE_AVERAGE)
+            if not r.value.MISFIRE_COUNT.is_null():
+                datos["ciclo_actual"] = _misfire(r.value.MISFIRE_COUNT)
+            if datos:
+                por_cilindro[cil] = datos
+            continue
+        resultados = [{"prueba": t.desc or f"Prueba del fabricante 0x{t.tid:02X}",
+                       "valor": str(t.value), "minimo": str(t.min), "maximo": str(t.max),
+                       "resultado": "pasa" if t.passed else "FALLA"}
+                      for t in r.value.tests]
+        if resultados:
+            pruebas[cmd.desc] = resultados
+    if not pruebas and not por_cilindro:
+        return {"nota": "El auto no reporta pruebas de modo 06 (común en autos sin CAN o en algunas marcas)."}
+    return {"fallos_por_cilindro": por_cilindro, "pruebas": pruebas}
 
 
 @mcp.tool()

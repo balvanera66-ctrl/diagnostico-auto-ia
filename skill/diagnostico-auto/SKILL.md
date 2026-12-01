@@ -21,6 +21,7 @@ Lo que más ayuda, en orden: marca, modelo, año y motor · síntomas (qué nota
 - `leer_freeze_frame`: en qué condiciones apareció la falla (frío o caliente, rpm, carga). Ayuda a reproducirla.
 - `leer_datos_en_vivo`: con el motor caliente en ralentí. Repítela a 2500 rpm si hace falta comparar.
 - `grabar_datos`: para sondas O2, catalizador, mezcla o ralentí inestable (ver "Grabaciones"). Antes de empezar, dile al usuario qué hacer durante la grabación (por ejemplo, mantener 2500 rpm).
+- `leer_pruebas_monitores` (modo 06): ante fallos de encendido, tironeos o vibración sin códigos, códigos de catalizador o EVAP, o para comprobar una reparación (ver "Pruebas internas").
 
 **Sin conector:** pide que copie o fotografíe los códigos y la pantalla de datos en vivo de su escáner (ver "Datos de otros escáneres").
 
@@ -85,6 +86,10 @@ Si una foto está borrosa o un valor no se lee, pide que lo confirme en lugar de
 | INTAKE_PRESSURE (MAP) en ralentí | 25–40 kPa | Alta en ralentí: fuga de vacío, motor débil o problema de distribución. |
 | CONTROL_MODULE_VOLTAGE con motor en marcha | 13.5–14.7 V | Menos de 13 V: alternador. Más de 15 V: regulador. |
 | ENGINE_LOAD en ralentí | 15–35 % | — |
+| OIL_TEMP | 90–120 °C | Más de 130 °C: aceite degradado, nivel bajo o carga extrema. |
+| FUEL_RAIL_PRESSURE_VAC / _DIRECT | inyección indirecta ≈ 250–400 kPa · directa ≈ 3–20 MPa (sube con la carga) | Baja o que cae al acelerar: bomba, filtro o regulador. Confirma con el valor de fábrica del motor. |
+| BAROMETRIC_PRESSURE | ≈ 101 kPa a nivel del mar; baja con la altura (≈ 78 kPa a 2240 m) | En altura, el MAP en ralentí y el MAF también son más bajos: no los confundas con una falla. |
+| Arranque en frío (auto parado toda la noche) | COOLANT_TEMP, INTAKE_TEMP y AMBIANT_AIR_TEMP casi iguales (±5 °C) | Si uno está muy distinto de los otros dos, ese sensor miente, y la computadora calcula mal la mezcla. |
 
 **Bancos:** el banco 1 es el lado del cilindro 1. El banco 2 solo existe en motores con dos filas de cilindros (V6, V8, bóxer). Si el problema está en un solo banco, la causa es de ese lado (fuga de vacío, inyector o sonda). Si está en ambos, es algo que comparten (MAF, presión de combustible).
 
@@ -107,6 +112,22 @@ Una sola lectura no muestra si algo oscila, está lento o es inestable. Graba cu
 | Mezcla | ajustes de combustible, 15 s en ralentí y luego 15 s a 2500 rpm | Suma de ajustes entre −10 % y +10 % | Compara los dos regímenes con la tabla de datos en vivo (vacío o caudal de combustible). |
 
 **Sondas de banda ancha:** muchos autos modernos (Toyota, Honda y otros desde ~2005) llevan adelante una sonda de banda ancha (A/F), que no oscila entre 0.1 y 0.9 V. Si `O2_B1S1` sale en `no_soportados` pero `O2_B1S2` sí aparece, probablemente sea de banda ancha: la regla de los cruces no aplica a esa sonda, solo a la trasera.
+
+## Pruebas internas (`leer_pruebas_monitores`, modo 06)
+
+La computadora prueba sus sistemas mientras el auto anda y guarda cada resultado con sus límites. El modo 06 muestra esos resultados aunque todavía no haya ningún código: sirve para ver una falla que está empezando. Solo existe en autos con CAN (aprox. 2008 en adelante), y cada marca reporta pruebas distintas.
+
+**Fallos por cilindro (`fallos_por_cilindro`):**
+- **Compara los cilindros entre sí**, no con un número fijo. Los conteos dependen de la marca y de cómo se manejó el auto.
+- **Un cilindro muy por encima de los demás** (por ejemplo 40 contra 0–2): ese cilindro está fallando aunque no haya P030x todavía. Sigue el atajo de P0300–P0308: intercambiar la bobina o la bujía y volver a leer.
+- **Todos parecidos y altos:** causa común (mezcla, vacío, combustible), igual que un P0300.
+- **`promedio_ultimos_10_ciclos`** es más estable. **`ciclo_actual`** se reinicia en cada viaje y sirve para comprobar una reparación recién hecha.
+- **Todos en 0 con síntomas claros:** algunas marcas no actualizan este dato. No concluyas "no hay fallos": usa una grabación de ralentí.
+
+**Otras pruebas (`pruebas`):** cada prueba muestra su valor, sus límites y si `pasa` o `FALLA`.
+- Una prueba que **FALLA** señala el sistema que va a encender la luz pronto. Un catalizador cerca de su límite, por ejemplo, anticipa un P0420.
+- Las pruebas con nombre "Prueba del fabricante 0x…" no tienen descripción estándar, y su escala puede no ser exacta. Confía en el resultado (pasa / FALLA) más que en el valor.
+- Los resultados se actualizan solo cuando el monitor vuelve a correr. Después de borrar códigos o de una reparación, hay que manejar antes de leer.
 
 ## Varios códigos a la vez
 
