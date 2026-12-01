@@ -28,6 +28,7 @@ La carpeta [`skill/diagnostico-auto/`](skill/diagnostico-auto/) es lo que Claude
 | Archivo | Qué va ahí |
 |---|---|
 | `SKILL.md` | El método: flujo de trabajo, formato de respuesta y reglas. Cámbialo solo si mejora el método. |
+| `referencias/codigos-comunes.md` | Guía por código: definición estándar, causas en orden, prueba clave y veredicto. |
 | `referencias/codigos.md` | Estructura de los códigos, combinaciones con causa común y atajos. |
 | `referencias/datos-en-vivo.md` | Valores normales, grabaciones y modo 06. |
 | `referencias/escaner-o-mecanico.md` | Qué se resuelve con el escáner y qué va al mecánico. |
