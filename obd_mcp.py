@@ -5,6 +5,7 @@ Si no se define, python-OBD busca el adaptador solo.
 OBD_BAUD (opcional): velocidad fija, ej. 38400, si la autodetección falla.
 """
 import os
+import time
 
 import obd
 from obd.OBDResponse import StatusTest
@@ -96,6 +97,59 @@ def leer_datos_en_vivo() -> dict:
         if v is not None:
             datos[nombre] = str(v)
     return datos
+
+
+GRABAR_POR_DEFECTO = ["RPM", "SHORT_FUEL_TRIM_1", "LONG_FUEL_TRIM_1", "SHORT_FUEL_TRIM_2",
+                      "O2_B1S1", "O2_B1S2", "O2_B2S1", "O2_B2S2", "MAF", "INTAKE_PRESSURE"]
+UMBRAL_O2 = 0.45  # voltios: debajo = mezcla pobre, arriba = rica
+
+
+def _cruces(valores, umbral):
+    """Cuántas veces la serie pasa de un lado al otro del umbral."""
+    lados = [v > umbral for v in valores]
+    return sum(a != b for a, b in zip(lados, lados[1:]))
+
+
+@mcp.tool()
+def grabar_datos(segundos: int = 10, sensores: list[str] | None = None) -> dict:
+    """Graba sensores durante varios segundos y devuelve mínimo, máximo y promedio de cada uno.
+    Sirve para ver lo que una sola lectura no muestra: si la sonda O2 oscila o está lenta
+    (cruces del umbral de 0.45 V), si el ralentí es inestable o si los ajustes de combustible cambian.
+    segundos: 1 a 60. sensores: nombres como 'RPM' u 'O2_B1S1'; menos sensores = más muestras por segundo.
+    Para evaluar sondas O2, grabar solo las sondas con el motor caliente a ~2500 rpm."""
+    segundos = max(1, min(int(segundos), 60))
+    nombres = sensores or GRABAR_POR_DEFECTO
+    desconocidos = [n for n in nombres if n not in obd.commands]
+    if desconocidos:
+        return {"error": f"Sensores desconocidos: {desconocidos}", "ejemplos_validos": SENSORES}
+    c = _conexion()
+    soportados = [n for n in nombres if c.supports(obd.commands[n])]
+    series = {n: [] for n in soportados}
+    unidades = {}
+    inicio = time.monotonic()
+    while time.monotonic() - inicio < segundos:
+        for n in soportados:
+            r = c.query(obd.commands[n])
+            if not r.is_null() and hasattr(r.value, "magnitude"):  # solo valores numéricos
+                series[n].append(float(r.value.magnitude))
+                unidades[n] = str(r.value.units)
+    duracion = time.monotonic() - inicio
+
+    resultado = {}
+    for n, vals in series.items():
+        if not vals:
+            continue
+        datos = {"unidad": unidades[n], "muestras": len(vals),
+                 "muestras_por_segundo": round(len(vals) / duracion, 1),
+                 "minimo": round(min(vals), 3), "maximo": round(max(vals), 3),
+                 "promedio": round(sum(vals) / len(vals), 3)}
+        if n.startswith("O2_"):
+            cruces = _cruces(vals, UMBRAL_O2)
+            datos["cruces_0_45V"] = cruces
+            datos["cruces_por_10s"] = round(cruces * 10 / duracion, 1)
+        resultado[n] = datos
+    return {"segundos": round(duracion, 1), "sensores": resultado,
+            "no_soportados": [n for n in nombres if n not in soportados]}
 
 
 @mcp.tool()
