@@ -5,3 +5,4 @@ venv/
 .env
 elm.log
 skill/diagnostico-auto-workspace/
+nhtsa_descargas/

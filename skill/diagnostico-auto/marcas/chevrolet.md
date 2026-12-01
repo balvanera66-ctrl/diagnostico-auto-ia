@@ -43,3 +43,23 @@ En EE. UU. el Aveo se vendió hasta 2011; los años 2012–2017 del Aveo latinoa
 | 20V668000 | 2018–2019 | Faltan tornillos en la tapa del acumulador del sistema arranque-parada de la transmisión | Fuga de aceite de transmisión; el auto puede perder tracción |
 
 Además hay **7 llamados de bolsas de aire** en estos años.
+
+## Boletines del fabricante (NHTSA)
+
+Boletines técnicos, campañas de servicio y extensiones de garantía que el fabricante envió a la NHTSA **[F20]** (ver [fuentes](../referencias/fuentes.md)). Las **extensiones de garantía son programas de EE. UU.**: en otros países pregunta en la agencia con el VIN si aplican. La información técnica (qué falla, con qué código y cómo se repara) sirve en cualquier país.
+
+### Cruze
+
+| Boletín | Años | Qué indica el fabricante | Para el diagnóstico |
+|---|---|---|---|
+| 10178406, 10163845 | 2011–2016 (1.4 L) | El diafragma de la válvula PCV, integrada en la tapa de válvulas, se puede agrietar y dejar entrar aire de más. El concesionario cambia la tapa de válvulas | Ralentí inestable y **P0171** (u otro código de aire). Explica un P0171 que una prueba de humo en la admisión puede no encontrar |
+| 10166236 | 2016 | La válvula de purga del EVAP puede no cerrar del todo. Cobertura de 10 años / 120 000 millas | Ralentí inestable, tironeos o se apaga en ralentí, con check engine |
+| 10079307 | 2011–2014 (1.4 L) | La bomba de agua puede fugar refrigerante; con el tiempo, el motor se sobrecalienta. Cobertura especial | Pérdida de refrigerante, aviso de motor caliente, potencia reducida |
+| 10126056 | 2016 | Conexión floja del negativo de la batería a la masa | Se apaga andando, no arranca o enciende el check engine. Revisar la masa antes que sensores |
+| 10159557 | 2018 | La bomba de combustible de alta presión se puede agrietar y fugar | 🔴 Olor a gasolina. Puede no arrancar, perder potencia o tracción |
+
+### Spark
+
+| Boletín | Años | Qué indica el fabricante | Para el diagnóstico |
+|---|---|---|---|
+| 10079725, 10171424 | 2014–2015 (CVT) | Un cambio brusco puede dañar las poleas y la banda de la CVT. Reprogramación del módulo de transmisión y, si ya se dañó, cambio de transmisión sin costo | Primero empeora el manejo o los cambios; después, check engine, potencia reducida y pérdida de tracción |

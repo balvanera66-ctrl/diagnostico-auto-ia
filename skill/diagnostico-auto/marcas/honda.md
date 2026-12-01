@@ -22,7 +22,7 @@ Datos de la NHTSA (mercado de EE. UU.), consultados el 1 de diciembre de 2026. L
 
 | Código o síntoma | Causa típica | Cómo confirmarla | Estado |
 |---|---|---|---|
-| Nivel de aceite que sube y huele a gasolina (motor 1.5 turbo, 2017–2018) | Gasolina que se mezcla con el aceite, sobre todo en climas fríos y viajes cortos | Revisar la varilla: nivel por encima del máximo y olor a gasolina; consultar en la agencia si hay actualización o garantía extendida | Sin verificar (conocimiento general de taller) |
+| Nivel de aceite que sube y huele a gasolina (motor 1.5 turbo, 2017–2018) | Gasolina que se mezcla con el aceite, sobre todo en climas fríos y viajes cortos | Revisar la varilla: nivel por encima del máximo y olor a gasolina; consultar en la agencia si hay actualización o garantía extendida | Sin verificar (conocimiento general de taller). Relacionado: boletín **[F20: 10158735]** (P0300–P0304/P0172 con actualización de software), que no menciona el aceite |
 
 **Llamados a revisión [F4]:**
 
@@ -31,3 +31,15 @@ Datos de la NHTSA (mercado de EE. UU.), consultados el 1 de diciembre de 2026. L
 | 23V858000 | 2013–2019 | La bomba de combustible dentro del tanque puede fallar | El motor se apaga andando o no arranca |
 | 21V215000 | 2018–2019 | La bomba de combustible de baja presión puede fallar | El motor se apaga andando |
 | 17V305000 | 2015–2016 | Algunos motores de reemplazo se armaron con pistones equivocados | Poca fuerza; el motor se puede apagar |
+
+## Boletines del fabricante (NHTSA)
+
+Boletines técnicos, campañas de servicio y extensiones de garantía que el fabricante envió a la NHTSA **[F20]** (ver [fuentes](../referencias/fuentes.md)). Las **extensiones de garantía son programas de EE. UU.**: en otros países pregunta en la agencia con el VIN si aplican. La información técnica (qué falla, con qué código y cómo se repara) sirve en cualquier país.
+
+### Civic 1.5 L y CR-V
+
+| Boletín | Años | Qué indica el fabricante | Para el diagnóstico |
+|---|---|---|---|
+| 10158736 | Civic 2016–2018 (1.5 L) | Extensión de garantía: actualización de software y cambio de una unidad de control del A/C | **P0300–P0304 o P0172** con un ruido de giro en el motor |
+| 10158735 | CR-V 2017–2018 | Extensión de garantía: actualización de software y del A/C | **P0300–P0304 o P0172** con un ruido de giro en el motor |
+| 10158743 | Civic 2016–2018, CR-V 2017–2018 | Garantía de árboles de levas y balancines extendida de 5 años / 60 000 millas a 6 años sin límite de millas | Problemas de manejo relacionados con la distribución |

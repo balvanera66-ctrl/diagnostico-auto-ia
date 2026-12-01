@@ -15,6 +15,7 @@ Claude lee la computadora del auto (códigos de falla, sensores en vivo, freeze 
 | [`casos/`](casos/) | Autos reparados con la causa confirmada: enseñan a la skill y sirven para probarla |
 | [`COMPATIBILIDAD.md`](COMPATIBILIDAD.md) | Autos y adaptadores probados por la comunidad |
 | [`herramientas/nhtsa_resumen.py`](herramientas/nhtsa_resumen.py) | Descarga los llamados a revisión y las quejas de la NHTSA de un modelo, para escribir los archivos de marca |
+| [`herramientas/nhtsa_boletines.py`](herramientas/nhtsa_boletines.py) | Busca los boletines técnicos y las extensiones de garantía de un modelo en los datos de la NHTSA |
 | [`prueba_emulador.py`](prueba_emulador.py) | Prueba sin auto, contra un emulador |
 
 La skill también sirve **sin el conector**: copia o fotografía lo que muestra cualquier escáner y Claude lo analiza.

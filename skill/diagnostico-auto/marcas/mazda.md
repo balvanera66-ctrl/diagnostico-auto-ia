@@ -14,3 +14,14 @@ Datos de la NHTSA (mercado de EE. UU.), consultados el 1 de diciembre de 2026. L
 | 19V497000 | 2019 | Error de software en la computadora del motor (PCM) | El motor se apaga de repente; se corrige con actualización en la agencia (💻) |
 | 17V745000 | 2018 | Resorte de válvula de escape equivocado que puede romperse | El motor se apaga; si el resorte se rompe, es una reparación mecánica (🏪) |
 | 14V173000 | 2014 (motor 2.5 con frenado regenerativo) | Con lluvia fuerte o charcos profundos, la banda del alternador puede patinar y la computadora deja de cargar, creyendo que el sistema de carga falló | Después de lluvia: mala aceleración, se pierde la asistencia de dirección y el limpiaparabrisas, el motor se puede apagar |
+
+## Boletines del fabricante (NHTSA)
+
+Boletines técnicos, campañas de servicio y extensiones de garantía que el fabricante envió a la NHTSA **[F20]** (ver [fuentes](../referencias/fuentes.md)). Las **extensiones de garantía son programas de EE. UU.**: en otros países pregunta en la agencia con el VIN si aplican. La información técnica (qué falla, con qué código y cómo se repara) sirve en cualquier país.
+
+### Mazda3
+
+| Boletín | Años | Qué indica el fabricante | Para el diagnóstico |
+|---|---|---|---|
+| 11009664, 11011137 | 2019 | El termostato de seguridad de la válvula de control de refrigerante se queda abierto. Cobertura de 15 años / 150 000 millas | **P0126**. El motor tarda en calentar, la aguja de temperatura fluctúa, la luz azul de motor frío dura más y la calefacción calienta poco |
+| 11011326 | 2017–2019 | Extensión de garantía de la bomba de combustible de baja presión (Denso), solo con falla confirmada | El motor se apaga andando o no arranca |

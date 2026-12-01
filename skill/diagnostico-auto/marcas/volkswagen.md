@@ -26,3 +26,17 @@ Datos de la NHTSA (mercado de EE. UU.), consultados el 1 de diciembre de 2026. L
 | 17V070000 | 2017 (motor 1.4) | Defecto de fundición del bloque que puede trabar el motor | Ruido de motor; el motor se puede trabar y bloquear las ruedas |
 | 15V705000 | 2015–2016 | Se puede romper la leva que mueve la bomba de vacío del freno | El pedal de freno se pone duro y el auto tarda más en frenar |
 | 14V182000 | 2014 (1.8 turbo automático) | Fugan los sellos entre el enfriador de aceite y la transmisión | Fuga de líquido de transmisión; riesgo de incendio |
+
+## Boletines del fabricante (NHTSA)
+
+Boletines técnicos, campañas de servicio y extensiones de garantía que el fabricante envió a la NHTSA **[F20]** (ver [fuentes](../referencias/fuentes.md)). Las **extensiones de garantía son programas de EE. UU.**: en otros países pregunta en la agencia con el VIN si aplican. La información técnica (qué falla, con qué código y cómo se repara) sirve en cualquier país.
+
+### Jetta
+
+| Boletín | Años | Qué indica el fabricante | Para el diagnóstico |
+|---|---|---|---|
+| 10126874 | 2011–2012 (2.5 L) | Garantía de emisiones del sensor de presión del aire secundario extendida a 10 años / 120 000 millas, bajo condiciones específicas | Códigos del sistema de aire secundario |
+| 10149887 | 2012–2014 | Extensión de garantía de la cadena de distribución y su tensor | Ruido de cadena al arrancar o códigos de correlación de distribución (P0016) |
+| 10169141 | 2011–2014 | Extensión de garantía de la bomba de agua | Pérdida de refrigerante o sobrecalentamiento |
+| 10198167 | 2013, 2014, 2016 y 2017 (motores CBFA y CCTA, 2.0 turbo) | Extensión de garantía del múltiple de admisión | Fallas de admisión en esos motores |
+| 10037349 | 2011 | Extensión de garantía por problemas de arranque difícil en autos que ya tuvieron una campaña anterior | Arranque difícil |

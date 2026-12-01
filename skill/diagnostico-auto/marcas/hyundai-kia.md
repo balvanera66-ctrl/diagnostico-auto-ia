@@ -30,3 +30,13 @@ Datos de la NHTSA (mercado de EE. UU.), consultados el 1 de diciembre de 2026. L
 |---|---|---|---|
 | 21V260000 | 2017–2018 (2.0 Nu MPI) | Partículas que se pegan dentro de la bomba de aceite y la hacen fallar | Luz de presión de aceite, ruido de motor, daño de motor; se puede apagar |
 | 20V750000 | 2014–2015 | Puede producirse un incendio en el compartimiento del motor | Olor a quemado o humo del cofre: detenerse de inmediato |
+
+## Boletines del fabricante (NHTSA)
+
+Boletines técnicos, campañas de servicio y extensiones de garantía que el fabricante envió a la NHTSA **[F20]** (ver [fuentes](../referencias/fuentes.md)). Las **extensiones de garantía son programas de EE. UU.**: en otros países pregunta en la agencia con el VIN si aplican. La información técnica (qué falla, con qué código y cómo se repara) sirve en cualquier país.
+
+### Hyundai Elantra
+
+| Boletín | Años | Qué indica el fabricante | Para el diagnóstico |
+|---|---|---|---|
+| 10227316 | 2014–2016 | Garantía del motor extendida a 15 años / 150 000 millas por daño debido al desgaste de los cojinetes de biela | Golpeteo del motor o falla de motor: preguntar por esta cobertura antes de pagar una reparación |
