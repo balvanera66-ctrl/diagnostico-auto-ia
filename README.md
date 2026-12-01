@@ -26,6 +26,7 @@ La skill también sirve **sin el conector**: copia o fotografía lo que muestra 
 | `leer_codigos_falla` | Códigos guardados, pendientes, luz check engine y monitores |
 | `leer_datos_en_vivo` | RPM, temperatura, ajustes de combustible, sondas O2, MAF, etc. |
 | `grabar_datos` | Graba sensores varios segundos: mínimo, máximo, promedio y cruces de la sonda O2 (detecta sondas lentas, catalizador agotado y ralentí inestable) |
+| `leer_pruebas_monitores` | Pruebas internas de la computadora (modo 06): fallos de encendido por cilindro antes de que aparezca el código, y catalizador, sondas, EVAP y EGR con sus límites. Solo autos CAN (aprox. 2008 en adelante) |
 | `leer_freeze_frame` | Cómo estaba el motor cuando apareció la falla |
 | `borrar_codigos_falla` | Borra los códigos, siempre pidiendo confirmación antes |
 
