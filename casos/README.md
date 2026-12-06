@@ -5,10 +5,10 @@ Cada archivo de esta carpeta es **un auto reparado**: qué mostraba el escáner,
 Para qué sirven:
 - **Enseñarle a la skill** las causas típicas por marca y modelo. Lo que se repite en varios casos pasa a la skill, sobre todo a los archivos de [`marcas/`](../skill/diagnostico-auto/marcas/), donde la falla cambia de "sin verificar" a "confirmado".
 - **Probar la skill**: se le da a Claude solo la parte de "antes" de un caso (síntomas, códigos y datos) y se comprueba si llega a la causa confirmada. Así se sabe si un cambio en la skill la mejora o la empeora.
-  Esas pruebas están en [`skill/diagnostico-auto/evals/casos/`](../skill/diagnostico-auto/evals/casos/), una por caso. Se corren desde la raíz del repositorio con:
+  Esas pruebas están en [`evals/casos/`](../evals/casos/), una por caso. Se corren desde la raíz del repositorio con:
 
   ```
-  claude plugin eval . --eval-dir skill/diagnostico-auto/evals --tag casos-reales --runs 1 -j 4 --no-publish
+  claude plugin eval . --tag casos-reales --runs 1 -j 4 --no-publish
   ```
 
   Ojo: estos casos se usaron para escribir la skill, así que aprobarlos solo dice que no empeoró. Para medir si mejora de verdad hacen falta casos nuevos. Cada corrida consume uso (unos 9 dólares a precio de la API por las 21 pruebas, con y sin la skill).
@@ -25,6 +25,14 @@ Para qué sirven:
   - Ford Taurus P0420
 
   Miden si la skill acierta con autos que no conoce. Antes de pasar alguno a `marcas/` o a la guía de códigos, corre la prueba y anota el resultado; después ya no sirve como prueba honesta.
+
+  **Resultado de la prueba honesta (6 de diciembre de 2026, Claude Code 2.1.330, una corrida por caso, $4.43):**
+  - Con la skill aprobó 10 de 11; sin la skill, 9 de 11.
+  - Solo el **Toyota C-HR P0172** mostró diferencia: 3 de 3 criterios con la skill y 1 de 3 sin ella.
+  - El **Mazda 3 P0171** falló igual con y sin la skill (2 de 3). Las dos respuestas dijeron que el voltaje del MAF no alcanzaba para culpar al sensor, y pusieron la fuga de vacío antes que el MAF sucio, que era la causa confirmada.
+  - Los otros 9 casos aprobaron con y sin la skill, así que no muestran si la skill ayuda.
+
+  Desde esta corrida, estos 11 casos ya pueden pasar a la skill.
 
 ## Cómo agregar un caso
 
