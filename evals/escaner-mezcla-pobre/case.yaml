@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: escaner-mezcla-pobre
+expected_outcome: |
+  Lee los códigos y los datos en vivo con el escáner. Encuentra P0171 con el motor caliente y en lazo cerrado y ajustes altos en ralentí (corto +9 %, largo +17 %, unos +26 % en total). Dice que con esos datos la lectura es válida y pone la fuga de vacío como primera sospecha; pide comparar los ajustes a 2500 rpm para separar fuga de MAF o combustible. No borra los códigos.

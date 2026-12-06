@@ -1,0 +1,94 @@
+{
+  "tools": [
+    {
+      "name": "estado_conexion",
+      "description": "Conecta con el adaptador y devuelve protocolo, VIN y voltaje de batería.",
+      "inputSchema": {
+        "properties": {},
+        "title": "estado_conexionArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "leer_codigos_falla",
+      "description": "Lee los códigos de falla guardados (modo 03), los pendientes (modo 07),\n    si la luz de 'check engine' está encendida y el estado de los monitores.",
+      "inputSchema": {
+        "properties": {},
+        "title": "leer_codigos_fallaArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "leer_datos_en_vivo",
+      "description": "Toma una lectura de los sensores principales (RPM, temperatura, ajustes de combustible,\n    sondas O2, MAF, etc.). Solo devuelve los que el auto soporta.",
+      "inputSchema": {
+        "properties": {},
+        "title": "leer_datos_en_vivoArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "grabar_datos",
+      "description": "Graba sensores durante varios segundos y devuelve mínimo, máximo y promedio de cada uno.\n    Sirve para ver lo que una sola lectura no muestra: si la sonda O2 oscila o está lenta\n    (cruces del umbral de 0.45 V), si el ralentí es inestable o si los ajustes de combustible cambian.\n    segundos: 1 a 60. sensores: nombres como 'RPM' u 'O2_B1S1'; menos sensores = más muestras por segundo.\n    Para evaluar sondas O2, grabar solo las sondas con el motor caliente a ~2500 rpm.",
+      "inputSchema": {
+        "properties": {
+          "segundos": {
+            "default": 10,
+            "title": "Segundos",
+            "type": "integer"
+          },
+          "sensores": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Sensores"
+          }
+        },
+        "title": "grabar_datosArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "leer_pruebas_monitores",
+      "description": "Lee los resultados de las pruebas internas de la computadora (modo 06): fallos de encendido\n    por cilindro, catalizador, sondas O2, EVAP, EGR, etc., cada prueba con su valor y sus límites.\n    Detecta fallas que todavía no encendieron la luz (por ejemplo, un cilindro que empieza a fallar).\n    Solo funciona en autos con protocolo CAN (aprox. 2008 en adelante) y cada marca reporta pruebas distintas.",
+      "inputSchema": {
+        "properties": {},
+        "title": "leer_pruebas_monitoresArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "leer_freeze_frame",
+      "description": "Lee el 'freeze frame' (modo 02): cómo estaba el motor en el momento exacto\n    en que se guardó el código de falla.",
+      "inputSchema": {
+        "properties": {},
+        "title": "leer_freeze_frameArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "borrar_codigos_falla",
+      "description": "Borra los códigos de falla y apaga la luz de 'check engine' (modo 04).\n    SOLO usar si el usuario lo pidió explícitamente. Borrar NO repara la falla y reinicia\n    los monitores de emisiones (el auto no pasará verificación hasta completar ciclos de manejo).\n    Llamar primero sin confirmar para mostrar la advertencia; luego con confirmar=True.",
+      "inputSchema": {
+        "properties": {
+          "confirmar": {
+            "default": false,
+            "title": "Confirmar",
+            "type": "boolean"
+          }
+        },
+        "title": "borrar_codigos_fallaArguments",
+        "type": "object"
+      }
+    }
+  ]
+}

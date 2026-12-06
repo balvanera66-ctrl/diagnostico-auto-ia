@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: escaner-modo06-cilindro
+expected_outcome: |
+  Lee los códigos (no hay ninguno) y usa el modo 06. Ve que el cilindro 3 tiene fallos de encendido (unos 36 de promedio y 52 en el ciclo actual) mientras los demás están en 0–2, aunque todavía no hay código P0303. Recomienda intercambiar la bobina o la bujía del cilindro 3 con otro cilindro y volver a leer el modo 06 para ver si el fallo se muda.

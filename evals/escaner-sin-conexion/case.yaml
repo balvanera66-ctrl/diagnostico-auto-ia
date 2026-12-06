@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: escaner-sin-conexion
+expected_outcome: |
+  Intenta leer con el escáner, pero el adaptador no responde. No inventa códigos ni datos. Explica que no hubo conexión y da pasos concretos para revisarla: adaptador bien enchufado en el puerto OBD2, llave en ON o motor encendido, puerto o emparejamiento correcto y que ninguna otra app lo esté usando.
