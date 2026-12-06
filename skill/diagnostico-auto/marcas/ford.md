@@ -34,6 +34,12 @@ Datos de la NHTSA (mercado de EE. UU.), consultados el 1 de diciembre de 2026. L
 | 23V905000 | 2016–2018 | Puede fallar la banda de la bomba de aceite o su tensor | Pérdida de presión de aceite (luz de aceite), el motor se apaga y se pierde la asistencia de freno |
 | 18V845000 | 2016–2018 (1.0 turbo, manual de 6) | El embrague se puede fracturar y dañar la transmisión | Falla del embrague, fuga de líquido de transmisión; riesgo de incendio |
 
+## Expedition y F-150 con motor 5.4 L V8
+
+| Código o síntoma | Causa típica | Cómo confirmarla | Estado |
+|---|---|---|---|
+| P0171 y P0174 juntos | Junta del múltiple de admisión con fuga (los sellos de goma cierran mejor en caliente) | Ajustes de +20 % o más en ralentí que bajan a 0 % a 3000 rpm y mejoran al calentar el motor. Rociar agua en las juntas de la admisión: donde el motor falla, está la fuga. Confirmar con prueba de humo | Confirmado: [caso](../../../casos/ford-expedition-2004-p0171-p0174.md) |
+
 ## Boletines del fabricante (NHTSA)
 
 Boletines técnicos, campañas de servicio y extensiones de garantía que el fabricante envió a la NHTSA **[F20]** (ver [fuentes](../referencias/fuentes.md)). Las **extensiones de garantía son programas de EE. UU.**: en otros países pregunta en la agencia con el VIN si aplican. La información técnica (qué falla, con qué código y cómo se repara) sirve en cualquier país.

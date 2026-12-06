@@ -12,7 +12,7 @@ Busca el código con Ctrl+F (o lee la sección del sistema). Las citas **[F…]*
 
 | Código | Qué significa | Causas, en orden | Prueba clave | Veredicto |
 |---|---|---|---|---|
-| P0171 / P0174 | Mezcla demasiado pobre (banco 1 / banco 2) | Fuga de vacío o de la PCV · MAF sucio · presión de combustible baja · inyectores tapados | Ajustes altos en ralentí que bajan a 2500 rpm = fuga de vacío; altos en todo el rango = combustible o MAF | 🔧 / 🏪 |
+| P0171 / P0174 | Mezcla demasiado pobre (banco 1 / banco 2) | Fuga de vacío o de la PCV · MAF sucio · presión de combustible baja · inyectores tapados | Ajustes altos en ralentí que bajan a 2500 rpm = fuga de vacío; altos en todo el rango = combustible o MAF. Si el escáner muestra el MAF calculado, compáralo con el medido: si el medido es mucho menor, entra aire sin medir. Tapa una por una las entradas sospechosas (PCV, cánister) hasta que se igualen ([caso](../../../casos/chevrolet-tracker-18-p0171.md)) | 🔧 / 🏪 |
 | P0172 / P0175 | Mezcla demasiado rica (banco 1 / banco 2) | Sensor de temperatura del motor falso · válvula de purga del EVAP abierta · inyector que gotea · presión alta · filtro de aire tapado | Confirmar con el motor caliente y en lazo cerrado; comparar las temperaturas en un arranque en frío | 🔧 / 🏪 |
 | P0101 | Caudal de aire (MAF) fuera de rango | MAF sucio · aire que entra después del MAF · filtro tapado | Limpiar el MAF con limpiador específico; revisar el ducto entre el MAF y el cuerpo de aceleración | 🔧 |
 | P0102 / P0103 | Circuito del MAF bajo / alto | Conector o cableado · MAF dañado | Revisar el conector; ver si el dato MAF cambia al acelerar | 🔧 |
@@ -48,7 +48,7 @@ Busca el código con Ctrl+F (o lee la sección del sistema). Las citas **[F…]*
 | Código | Qué significa | Causas, en orden | Prueba clave | Veredicto |
 |---|---|---|---|---|
 | P0455 / P0457 | Fuga grande / tapa del tanque floja o ausente | Tapa del tanque floja o con el sello dañado · manguera del EVAP suelta | Apretar la tapa hasta que haga clic. La luz no se apaga en el momento: el sistema debe repetir su prueba **[F9]** | 🔧 |
-| P0442 / P0456 | Fuga pequeña / muy pequeña | Sello de la tapa · mangueras agrietadas · válvula de purga o de ventilación | Revisar la tapa primero; después, prueba de humo del EVAP | 🔧 → 🏪 |
+| P0442 / P0456 | Fuga pequeña / muy pequeña | Sello de la tapa · mangueras agrietadas · válvula de purga o de ventilación | Revisar la tapa primero; después, prueba de humo del EVAP. Si ya se cambiaron la tapa y las válvulas, busca la fuga arriba del tanque, en la brida de la bomba ([caso](../../../casos/hyundai-sonata-2011-p0442-p0456.md)) | 🔧 → 🏪 |
 | P0441 / P0496 | Flujo de purga incorrecto / demasiado alto | Válvula de purga del canister trabada abierta o cerrada (una de las reparaciones más comunes **[F7]**) | Sin corriente, la válvula no debe dejar pasar vacío. En algunos modelos hay llamado a revisión (por ejemplo, Ford Focus, ver [marcas/ford](../marcas/ford.md)) | 🔧 |
 | P0446 | Circuito de la válvula de ventilación | Válvula de ventilación (cerca del canister) · cableado · suciedad | Revisar el conector y si la válvula hace clic al activarla | 🏪 |
 | P0440 | Falla del sistema EVAP | Cualquiera de las anteriores | Ver los demás códigos EVAP que acompañan | 🔧 → 🏪 |
@@ -57,7 +57,7 @@ Busca el código con Ctrl+F (o lee la sección del sistema). Las citas **[F…]*
 
 | Código | Qué significa | Causas, en orden | Prueba clave | Veredicto |
 |---|---|---|---|---|
-| P0128 | El refrigerante no llega a la temperatura del termostato | Termostato abierto (una de las reparaciones frecuentes **[F7]**) · sensor de temperatura | El motor tarda mucho en calentar o se queda debajo de 80 °C en carretera | 🔧 / 🏪 |
+| P0128 | El refrigerante no llega a la temperatura del termostato | Termostato abierto (una de las reparaciones frecuentes **[F7]**) · sensor de temperatura | El motor tarda mucho en calentar o se queda debajo de 80 °C en carretera. Para descartar el sensor, mide la manguera superior del radiador con un termómetro infrarrojo: si marca lo mismo que el escáner, es el termostato ([caso](../../../casos/chevrolet-silverado-2014-2018-p0128.md)) | 🔧 / 🏪 |
 | P0117 / P0118 | Circuito del sensor de temperatura del motor bajo / alto | Conector · cableado · sensor | Con el motor frío, el dato debe coincidir con la temperatura ambiente | 🔧 |
 | P0113 | Circuito del sensor de temperatura del aire alto | Sensor desconectado · cableado | Con el sensor desconectado se ven unos −40 °C: revisar el conector | 🔧 |
 | P0122 / P0123 | Circuito del sensor de posición del acelerador bajo / alto | Conector · sensor · cuerpo de aceleración | Ver si el dato sube parejo de 0 a 100 % al pisar despacio (con el motor apagado) | 🏪 |
