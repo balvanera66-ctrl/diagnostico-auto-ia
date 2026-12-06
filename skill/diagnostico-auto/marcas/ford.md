@@ -24,6 +24,7 @@ Datos de la NHTSA (mercado de EE. UU.), consultados el 1 de diciembre de 2026. L
 |---|---|---|---|
 | Automático que tiembla, patina o duda al arrancar | Transmisión de doble embrague (PowerShift) | Diagnóstico con escáner del módulo de transmisión (🏪) | Fuente oficial **[F20: 10164604, 10199780]** (ver boletines abajo) |
 | Se apaga andando y no vuelve a arrancar (motor 2.0) | Válvula de purga del canister (EVAP) defectuosa | Ver llamado 18V735000 | Fuente oficial **[F4: 18V735000]** |
+| P0087, arranque largo, rpm que se disparan al encender, sin fuerza (2.0 inyección directa) | Bomba de combustible de alta presión, montada sobre el motor | Presión del riel real muy por debajo de la deseada en datos en vivo | Confirmado: [caso](../../../casos/ford-focus-2014-p0087.md) |
 
 **Llamados a revisión [F4]:**
 

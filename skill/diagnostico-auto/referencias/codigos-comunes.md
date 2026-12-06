@@ -16,6 +16,8 @@ Busca el código con Ctrl+F (o lee la sección del sistema). Las citas **[F…]*
 | P0172 / P0175 | Mezcla demasiado rica (banco 1 / banco 2) | Sensor de temperatura del motor falso · válvula de purga del EVAP abierta · inyector que gotea · presión alta · filtro de aire tapado | Confirmar con el motor caliente y en lazo cerrado; comparar las temperaturas en un arranque en frío | 🔧 / 🏪 |
 | P0101 | Caudal de aire (MAF) fuera de rango | MAF sucio · aire que entra después del MAF · filtro tapado | Limpiar el MAF con limpiador específico; revisar el ducto entre el MAF y el cuerpo de aceleración | 🔧 |
 | P0102 / P0103 | Circuito del MAF bajo / alto | Conector o cableado · MAF dañado | Revisar el conector; ver si el dato MAF cambia al acelerar | 🔧 |
+| P0087 | Presión del riel de combustible demasiado baja | Bomba de alta presión (inyección directa) · bomba del tanque o filtro · regulador o sensor de presión **[F21]** | Comparar en datos en vivo la presión del riel deseada con la real. Si la real queda muy por debajo, falta presión: no es la transmisión aunque "patine" ([caso](../../../casos/ford-focus-2014-p0087.md)) | 🏪 |
+| P0400 / P0401 | Falla del EGR / flujo insuficiente | Conductos del EGR tapados de carbón · válvula EGR pegada · modulador de vacío, electroválvula o mangueras (EGR por vacío) **[F21]** | Darle vacío a la válvula EGR en ralentí: si el motor tiembla o se apaga, la válvula y sus conductos sirven; entonces revisar lo que le manda el vacío ([caso](../../../casos/geo-prizm-1996-p0401.md)) | 🔧 → 🏪 |
 | P0106 | Presión del múltiple (MAP) fuera de rango | Manguera del MAP rota o tapada · fuga de vacío · sensor | Con el motor apagado y la llave en ON, el MAP debe marcar igual que la presión barométrica | 🔧 |
 
 ## Encendido y fallos de cilindro
@@ -25,8 +27,8 @@ Busca el código con Ctrl+F (o lee la sección del sistema). Las citas **[F…]*
 | P0300 | Fallos de encendido aleatorios o en varios cilindros | Mezcla pobre (fuga de vacío) · combustible · encendido general · distribución | Si también hay P0171/P0174, arreglar primero la mezcla | 🔧 / 🏪 |
 | P0301–P0308 | Fallo de encendido en el cilindro indicado (P0301 = cilindro 1) | Bujía · bobina o cable · inyector · compresión | Intercambiar bobina y bujía con otro cilindro: si el fallo se muda, era esa pieza. Si no se muda con nada, es mecánico **[F3]** | 🔧 → 🏪 |
 | P0325 | Circuito del sensor de detonación | Conector o cableado · sensor | Revisar el conector; el sensor suele estar debajo del múltiple de admisión | 🏪 |
-| P0335 | Circuito del sensor de posición del cigüeñal | Sensor · cableado · rueda dentada dañada | Si al dar marcha el tacómetro marca 0 rpm y no arranca, el sensor no envía señal | 🏪 |
-| P0340 | Circuito del sensor de posición del árbol de levas | Sensor · cableado · distribución corrida | Revisar el conector; si aparece con P0016, sospechar de la distribución | 🏪 |
+| P0335 | Circuito del sensor de posición del cigüeñal | Sensor · cableado · rueda dentada dañada | Si al dar marcha el tacómetro marca 0 rpm y no arranca, el sensor no envía señal. Antes de cambiarlo, medir en el conector: referencia de 5 V y tierra. Si llegan y no hay pulsos, es el sensor ([caso](../../../casos/chevrolet-sonic-16-p0335.md)). Si la señal aparece al mover el arnés, es el conector ([caso](../../../casos/dodge-dakota-2004-p0335.md)) | 🏪 |
+| P0340 | Circuito del sensor de posición del árbol de levas | Sensor · cableado · distribución corrida | Revisar el conector; si aparece con P0016, sospechar de la distribución. Si el código sigue después de cambiar el sensor, medir los cables moviéndolos: los que pasan cerca del motor caliente se derriten por dentro ([caso](../../../casos/chevrolet-malibu-p0340.md)) | 🏪 |
 
 ## Distribución variable
 
@@ -41,6 +43,7 @@ Busca el código con Ctrl+F (o lee la sección del sistema). Las citas **[F…]*
 |---|---|---|---|---|
 | P0420 / P0430 | Eficiencia del catalizador por debajo del límite (banco 1 / banco 2) | Fallos de encendido o mezcla fuera de rango · fuga de escape antes de la sonda trasera · sonda trasera lenta · catalizador agotado | En ese orden, antes de cambiar el catalizador **[F8]**. Grabación: si la sonda trasera copia a la delantera, el catalizador ya no almacena oxígeno | 🏪 |
 | P0130 / P0133 | Circuito de la sonda O2 B1S1 / respuesta lenta | Sonda vieja · cableado · fuga de escape cerca de la sonda | Grabación a 2500 rpm: 8 o más cruces en 10 s | 🔧 |
+| P0137 / P0138 | Sonda O2 trasera (B1S2) con voltaje bajo / alto | Bajo: fuga de escape antes de la sonda (entra aire) · cableado · sonda. Alto: corto a voltaje · sonda **[F21]** | Antes de cambiar la sonda, buscar fugas en el escape delante de ella. Con la fuga reparada, la sonda vuelve a variar normal ([caso](../../../casos/toyota-camry-2005-p0137.md)) | 🔧 / 🏪 |
 | P0135 / P0141 | Calentador de la sonda O2 B1S1 / B1S2 | Calentador quemado · fusible · cableado | Medir la resistencia del calentador o revisar el fusible | 🔧 |
 
 ## Emisiones evaporativas (EVAP)
@@ -67,7 +70,7 @@ Busca el código con Ctrl+F (o lee la sección del sistema). Las citas **[F…]*
 
 | Código | Qué significa | Causas, en orden | Prueba clave | Veredicto |
 |---|---|---|---|---|
-| P0505 / P0506 / P0507 | Control de ralentí / ralentí bajo / ralentí alto | Cuerpo de aceleración sucio · fuga de vacío (ralentí alto) · falta el aprendizaje de ralentí | Limpiar el cuerpo de aceleración y hacer el aprendizaje si la marca lo pide (por ejemplo, Nissan) | 🔧 / 💻 |
+| P0505 / P0506 / P0507 | Control de ralentí / ralentí bajo / ralentí alto | Cuerpo de aceleración sucio · fuga de vacío (ralentí alto) · falta el aprendizaje de ralentí | Limpiar el cuerpo de aceleración y hacer el aprendizaje si la marca lo pide (por ejemplo, Nissan). Ralentí alto con el acelerador cerrado (0 %) = entra aire por otro lado: prueba de humo, sin olvidar las mangueras de la PCV detrás del motor ([caso](../../../casos/dodge-ram-2007-p0507.md)) | 🔧 / 💻 |
 | P0500 | Sensor de velocidad del vehículo | Sensor · cableado · a veces el ABS que comparte la señal | El velocímetro falla o marca 0 | 🏪 |
 | P0562 / P0563 | Voltaje del sistema bajo / alto | Batería · bornes · alternador · regulador | Con el motor en marcha: 13.5–14.7 V | 🔧 |
 | P0601 / P0606 | Error interno de la computadora (memoria / procesador) | Voltaje inestable · computadora dañada · software | Descartar primero batería y masas; después, agencia (reprogramación o cambio) | 🏪 |
