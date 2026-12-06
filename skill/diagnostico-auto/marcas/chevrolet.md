@@ -46,6 +46,14 @@ Fallas típicas reportadas en talleres. Salvo las marcadas como **Confirmado**, 
 |---|---|---|---|
 | P0128 | Termostato trabado abierto | El motor no llega a unos 90 °C en datos en vivo; un termómetro infrarrojo en la manguera superior del radiador marca lo mismo (el sensor está bien) | Confirmado: [caso](../../../casos/chevrolet-silverado-2014-2018-p0128.md) |
 
+## Silverado diésel (2019, Duramax)
+
+| Código o síntoma | Causa típica | Cómo confirmarla | Estado |
+|---|---|---|---|
+| P2463 (a veces con P0299), "potencia reducida" y "limpiando filtro de escape" | Filtro de partículas (DPF) saturado de hollín por mucho tiempo en ralentí | Comparar horas de motor con kilometraje: muchas horas para pocos km = mucho ralentí. Leer la carga de hollín en el escáner. Revisar fugas y sensores, y hacer una regeneración de servicio antes de cambiar el DPF o el turbo. Si queda potencia reducida sin códigos después, desconectar la batería unos 15 minutos | Confirmado: [caso](../../../casos/chevrolet-silverado-2019-diesel-p2463.md) |
+
+**Notas del modelo:** si después de regenerar la carga de hollín sigue alta (en el caso, 66 %), puede ser ceniza, que no se quema: el DPF se tendrá que cambiar más adelante.
+
 ## Cruze (1.8 L)
 
 | Código o síntoma | Causa típica | Cómo confirmarla | Estado |
