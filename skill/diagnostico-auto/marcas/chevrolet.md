@@ -21,11 +21,12 @@ Fallas típicas reportadas en talleres. Salvo las marcadas como **Confirmado**, 
 |---|---|---|---|
 | P0302 (u otro P030x), tironeo | Bobina con un devanado dañado: una de sus dos salidas (1-4 o 2-3) deja de dar chispa | Compresión pareja; lámpara de chispa sin chispa en ese cilindro; en el conector de la bobina llegan alimentación y pulsos. Si llegan los pulsos y no sale chispa, es la bobina | Confirmado: [caso](../../../casos/chevrolet-spark-p0302.md) |
 
-## Sonic (1.6 L)
+## Sonic
 
 | Código o síntoma | Causa típica | Cómo confirmarla | Estado |
 |---|---|---|---|
 | P0335, tarda en arrancar, tacómetro en 0 rpm con el motor en marcha | Sensor de posición del cigüeñal sin señal | Con la llave en ON, en el conector llegan 5 V y tierra; al dar marcha no hay pulsos | Confirmado: [caso](../../../casos/chevrolet-sonic-16-p0335.md) |
+| U0100, luces de freno y ABS encendidas y dirección dura de golpe (2016) | Terminal de tierra con falso contacto | Revisar y apretar las terminales de tierra antes que los módulos | Confirmado: [caso](../../../casos/chevrolet-sonic-2016-u0100.md) |
 
 ## Malibu
 

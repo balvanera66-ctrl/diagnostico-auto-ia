@@ -41,6 +41,18 @@ Datos de la NHTSA (mercado de EE. UU.), consultados el 1 de diciembre de 2026. L
 |---|---|---|---|
 | P0171 y P0174 juntos | Junta del múltiple de admisión con fuga (los sellos de goma cierran mejor en caliente) | Ajustes de +20 % o más en ralentí que bajan a 0 % a 3000 rpm y mejoran al calentar el motor. Rociar agua en las juntas de la admisión: donde el motor falla, está la fuga. Confirmar con prueba de humo | Confirmado: [caso](../../../casos/ford-expedition-2004-p0171-p0174.md) |
 
+## Fusion 2.5 L (2013–2020)
+
+| Código o síntoma | Causa típica | Cómo confirmarla | Estado |
+|---|---|---|---|
+| P0715 y P0717, golpe fuerte al meter D o R, no cambia de marcha | Conector dañado en el arnés del sensor de velocidad de entrada (debajo de la caja del filtro de aire) | Revisar el arnés y sus conectores antes de aceptar una reconstrucción de la transmisión | Confirmado: [caso](../../../casos/ford-fusion-2015-p0715-p0717.md) |
+
+## Transit
+
+| Código o síntoma | Causa típica | Cómo confirmarla | Estado |
+|---|---|---|---|
+| U0100 y no da marcha, sobre todo después de trabajos de carrocería | Conector de la PCM mal encajado · humedad en la caja de fusibles | Con la llave en ON, la luz check engine debe encenderse al instante; si no, la PCM no comunica. Revisar que su conector esté bien encajado | Confirmado: [caso](../../../casos/ford-transit-u0100.md) |
+
 ## Boletines del fabricante (NHTSA)
 
 Boletines técnicos, campañas de servicio y extensiones de garantía que el fabricante envió a la NHTSA **[F20]** (ver [fuentes](../referencias/fuentes.md)). Las **extensiones de garantía son programas de EE. UU.**: en otros países pregunta en la agencia con el VIN si aplican. La información técnica (qué falla, con qué código y cómo se repara) sirve en cualquier país.
