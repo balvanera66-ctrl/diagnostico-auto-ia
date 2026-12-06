@@ -2,6 +2,14 @@
 
 Datos de la NHTSA (mercado de EE. UU.), consultados el 1 de diciembre de 2026. Los llamados se citan como **[F4: campaña]** y las quejas como **[F5]** (ver [fuentes](../referencias/fuentes.md)). Un llamado aplica solo a ciertos números de serie: el dueño lo confirma con su VIN en la agencia.
 
+## Mazda3 (2010)
+
+| Código o síntoma | Causa típica | Cómo confirmarla | Estado |
+|---|---|---|---|
+| P0171, la luz se enciende y se apaga sola, ralentí normal | MAF sucio que mide menos aire del que entra | Voltaje del MAF en ralentí por debajo del de referencia (en el caso, 1.97–2.10 V). Al sacarlo se ve suciedad en el elemento. Limpiarlo con limpiador de MAF, borrar códigos y manejar: el voltaje sube después del reaprendizaje, no al instante | Confirmado: [caso](../../../casos/mazda-3-2010-p0171.md) |
+
+**Notas del modelo:** con el ralentí normal y un MAF que lee bajo, limpia el MAF antes de buscar fugas de vacío (ver [datos en vivo](../referencias/datos-en-vivo.md)).
+
 ## Mazda3 (2012–2019)
 
 **Quejas de dueños [F5]:** 983, repartidas sin un sistema dominante: eléctrico 20 %, frenos 12 %, tren motriz 10 %, motor 10 %.

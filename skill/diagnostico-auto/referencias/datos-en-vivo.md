@@ -10,7 +10,7 @@
 | Ajustes altos que empeoran con las rpm | — | Problema de **caudal de combustible** (bomba, filtro) o del **MAF**. |
 | O2 B1S1 (antes del catalizador) | oscila 0.1–0.9 V varias veces por segundo | Si queda fija o lenta, la sonda está vieja. Fija baja: mezcla pobre. Fija alta: mezcla rica. Una sola lectura no alcanza: usa `grabar_datos`. |
 | O2 B1S2 (después del catalizador) | estable, ~0.5–0.8 V | Si copia a B1S1, el catalizador está agotado (P0420/P0430). |
-| MAF en ralentí | aprox. 1 g/s por cada litro de cilindrada (2.0 L ≈ 2–4 g/s) | Bajo: MAF sucio o aire que entra después del MAF. |
+| MAF en ralentí | En g/s: aprox. 1 g/s por cada litro de cilindrada (2.0 L ≈ 2–4 g/s; un 1.2 L turbo marcó 2.3 g/s y estaba bien). En voltios depende del sensor: compáralo con el dato de ese motor | Bajo: MAF sucio o aire que entra después del MAF. **Si el ralentí es normal, un MAF bajo ya apunta al sensor**: limpiarlo cuesta poco y va antes que buscar fugas de vacío. En un Mazda3 2010 con P0171, 1.97–2.10 V en ralentí (contra 2.7–3.7 V de referencia) era el MAF sucio ([caso](../../../casos/mazda-3-2010-p0171.md)). |
 | INTAKE_PRESSURE (MAP) en ralentí | 25–40 kPa | Alta en ralentí: fuga de vacío, motor débil o problema de distribución. |
 | CONTROL_MODULE_VOLTAGE con motor en marcha | 13.5–14.7 V | Menos de 13 V: alternador. Más de 15 V: regulador. |
 | ENGINE_LOAD en ralentí | 15–35 % | — |

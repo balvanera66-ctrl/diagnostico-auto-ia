@@ -25,7 +25,7 @@ Un problema suele disparar varios códigos. Antes de atacar cada uno, busca el q
 ## Fallas frecuentes (atajos)
 
 - **P0300–P0308 (fallos de encendido)**: intercambia la bobina o la bujía con otro cilindro. Si el código se muda de cilindro, era esa pieza. Si no se muda, revisa el inyector y después la compresión.
-- **P0171/P0174 (mezcla pobre)**: primero busca fugas de vacío (mangueras, junta del múltiple, PCV); después limpia el MAF y luego mide la presión de combustible.
+- **P0171/P0174 (mezcla pobre)**: primero busca fugas de vacío (mangueras, junta del múltiple, PCV); después limpia el MAF y luego mide la presión de combustible. Excepción: si el ralentí es normal y el MAF lee bajo, empieza por limpiar el MAF (ver [datos en vivo](datos-en-vivo.md)).
 - **P0420 (catalizador)**: antes de condenarlo, descarta fallos de encendido, sonda O2 trasera dañada y fugas de escape. Un catalizador es caro: confírmalo con una grabación.
 - **P0128 (termostato)**: el motor no llega a temperatura; casi siempre es el termostato.
 - **P0442/P0455/P0456 (EVAP)**: revisa primero la tapa del tanque de combustible.

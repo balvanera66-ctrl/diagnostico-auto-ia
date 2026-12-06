@@ -72,6 +72,7 @@ Las pruebas de sonda O2, catalizador y ralentí con el escáner están en [datos
 2. Rocía el limpiador sobre los hilos o la placa del sensor, **sin tocarlos** con nada.
 3. Deja secar por completo (unos 10 minutos) antes de volver a instalarlo.
 4. Revisa que el ducto entre el MAF y el cuerpo de aceleración no esté roto ni suelto: el aire que entra por ahí no se mide.
+5. Borra los códigos y maneja un rato. El dato del MAF puede no cambiar recién limpio: sube cuando la computadora vuelve a aprender.
 
 ## Limpieza del cuerpo de aceleración
 

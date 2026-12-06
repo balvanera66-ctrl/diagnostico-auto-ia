@@ -25,6 +25,12 @@ Además hay **6 llamados de bolsas de aire** en estos años: si el auto tiene un
 |---|---|---|---|
 | P0137 | Fuga del tubo de escape antes de la sonda trasera | Revisar el escape delante de la sonda B1S2; con la fuga reparada, la sonda vuelve a variar normal | Confirmado: [caso](../../../casos/toyota-camry-2005-p0137.md) |
 
+## C-HR (2018, 1.2 L turbo, inyección directa)
+
+| Código o síntoma | Causa típica | Cómo confirmarla | Estado |
+|---|---|---|---|
+| P0172 con ajuste largo muy negativo (cerca de −34 %) y presión del riel, MAF y MAP normales | Inyectores de inyección directa que entregan combustible de más (en el caso, los de los cilindros 2 y 3) | Primero descartar la presión del riel, el MAF y la sonda A/F (al soltar una manguera de vacío debe marcar pobre al instante). Después, con osciloscopio (🏪): las caídas de presión del riel de cada inyector y la forma de onda de encendido de cada cilindro muestran cuáles están ricos. Limpiar los inyectores en baño ultrasónico no lo resolvió | Confirmado: [caso](../../../casos/toyota-c-hr-2018-p0172.md) |
+
 ## Boletines del fabricante (NHTSA)
 
 Boletines técnicos, campañas de servicio y extensiones de garantía que el fabricante envió a la NHTSA **[F20]** (ver [fuentes](../referencias/fuentes.md)). Las **extensiones de garantía son programas de EE. UU.**: en otros países pregunta en la agencia con el VIN si aplican. La información técnica (qué falla, con qué código y cómo se repara) sirve en cualquier país.
