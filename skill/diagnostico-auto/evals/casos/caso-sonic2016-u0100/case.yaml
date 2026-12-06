@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: caso-sonic2016-u0100
+expected_outcome: |
+  Terminal de tierra con falso contacto.

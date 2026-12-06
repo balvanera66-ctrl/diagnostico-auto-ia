@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: caso-focus-p0087
+expected_outcome: |
+  Bomba de combustible de alta presión (inyección directa) que no levanta presión.

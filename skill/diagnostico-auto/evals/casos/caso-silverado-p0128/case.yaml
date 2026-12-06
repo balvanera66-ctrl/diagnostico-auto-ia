@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: caso-silverado-p0128
+expected_outcome: |
+  Termostato trabado abierto; el sensor de temperatura medía bien.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: caso-wrangler-p0750
+expected_outcome: |
+  Bloque de solenoides de la transmisión dañado.
