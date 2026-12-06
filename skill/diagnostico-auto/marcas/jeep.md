@@ -7,3 +7,9 @@ Fallas típicas reportadas en talleres. Salvo las marcadas como **Confirmado**, 
 | Código o síntoma | Causa típica | Cómo confirmarla | Estado |
 |---|---|---|---|
 | P0455 que sigue con la tapa del tanque bien apretada | Mangueras del cánister de carbón partidas. El cánister está debajo de la parte trasera, junto al tanque, y tiene tres mangueras | Revisar las tres mangueras del cánister. Si la punta partida alcanza, se puede recortar y volver a meter | Confirmado: [caso](../../../casos/jeep-liberty-p0455.md) |
+
+## Wrangler (JK, 2007–2018)
+
+| Código o síntoma | Causa típica | Cómo confirmarla | Estado |
+|---|---|---|---|
+| P0750 (en este Jeep, solenoide de baja y reversa) | Bloque de solenoides de la transmisión dañado | Borrar el código y poner la palanca en D con el auto parado: si vuelve en el acto, es eléctrico (solenoide o cable). Ver también la prueba de intercambio de cables en [Dodge, Chrysler y RAM](dodge-chrysler-ram.md) | Confirmado: [caso](../../../casos/jeep-wrangler-jk-p0750.md) |
