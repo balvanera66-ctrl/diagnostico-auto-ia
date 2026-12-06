@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: caso-jetta-p0300-p0301
+expected_outcome: |
+  Cable de bujía del cilindro 1 dañado que daba chispa débil.

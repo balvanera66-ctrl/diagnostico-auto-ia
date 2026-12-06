@@ -13,6 +13,19 @@ Para qué sirven:
 
   Ojo: estos casos se usaron para escribir la skill, así que aprobarlos solo dice que no empeoró. Para medir si mejora de verdad hacen falta casos nuevos. Cada corrida consume uso (unos 9 dólares a precio de la API por las 21 pruebas, con y sin la skill).
 
+  **Casos de prueba nuevos (`--tag casos-nuevos`):** 11 casos que a propósito **todavía no están enlazados a la skill**:
+  - Honda CR-V 2007 y 2009
+  - Mazda 3 2010
+  - VW Jetta P0171 y P0300
+  - Toyota C-HR P0172
+  - Nissan Altima P0011
+  - Chevrolet Cruze P0011/P0016
+  - Chevrolet Impala P0455
+  - Jeep Liberty P0455
+  - Ford Taurus P0420
+
+  Miden si la skill acierta con autos que no conoce. Antes de pasar alguno a `marcas/` o a la guía de códigos, corre la prueba y anota el resultado; después ya no sirve como prueba honesta.
+
 ## Cómo agregar un caso
 
 **Sin saber git:** abre un *issue* con la plantilla [**Compartir un caso real**](https://github.com/balvanera66-ctrl/diagnostico-auto-ia/issues/new?template=compartir-caso.yml) y completa el formulario. Alguien lo pasa a esta carpeta.
