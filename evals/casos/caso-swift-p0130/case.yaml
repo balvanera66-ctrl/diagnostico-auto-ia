@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: caso-swift-p0130
+expected_outcome: |
+  Servofreno (booster) con fuga de vacío; la sonda estaba bien.

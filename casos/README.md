@@ -34,6 +34,15 @@ Para qué sirven:
 
   Desde esta corrida, estos 11 casos ya pueden pasar a la skill.
 
+  **Segunda tanda (`--tag casos-nuevos-2`):** 5 casos que **todavía no están enlazados a la skill**:
+  - Mitsubishi Eclipse Cross 2018 P0171
+  - Mitsubishi Montero 3.8 P0171/P0174
+  - Suzuki Swift 2008 P0130
+  - Suzuki Swift diésel P0697
+  - Chevrolet Silverado 2019 diésel P2463
+
+  Igual que la primera tanda: primero se corre la prueba y se anota el resultado, y después se pasan a `marcas/`.
+
 ## Cómo agregar un caso
 
 **Sin saber git:** abre un *issue* con la plantilla [**Compartir un caso real**](https://github.com/balvanera66-ctrl/diagnostico-auto-ia/issues/new?template=compartir-caso.yml) y completa el formulario. Alguien lo pasa a esta carpeta.

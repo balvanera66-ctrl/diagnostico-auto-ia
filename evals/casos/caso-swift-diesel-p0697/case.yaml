@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: caso-swift-diesel-p0697
+expected_outcome: |
+  Sensor de presión del DPF en corto, jalando la referencia de 5 V.
