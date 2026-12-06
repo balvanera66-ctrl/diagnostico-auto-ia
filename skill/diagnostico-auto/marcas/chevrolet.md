@@ -46,6 +46,18 @@ Fallas típicas reportadas en talleres. Salvo las marcadas como **Confirmado**, 
 |---|---|---|---|
 | P0128 | Termostato trabado abierto | El motor no llega a unos 90 °C en datos en vivo; un termómetro infrarrojo en la manguera superior del radiador marca lo mismo (el sensor está bien) | Confirmado: [caso](../../../casos/chevrolet-silverado-2014-2018-p0128.md) |
 
+## Cruze (1.8 L)
+
+| Código o síntoma | Causa típica | Cómo confirmarla | Estado |
+|---|---|---|---|
+| P0011 y P0016, traqueteo metálico unos segundos al arrancar en frío | Engranes (sprockets) de distribución variable con el seguro interno gastado | Empezar por aceite y filtro nuevos. Si hay traqueteo al arrancar en frío, sospecha de los engranes antes que del solenoide o del sensor del árbol de levas: en el caso, cambiar esas dos piezas no resolvió (🏪) | Confirmado: [caso](../../../casos/chevrolet-cruze-2012-p0011-p0016.md) |
+
+## Impala (2014)
+
+| Código o síntoma | Causa típica | Cómo confirmarla | Estado |
+|---|---|---|---|
+| P0455 | Tapa del tanque de repuesto genérico que no apoya en el sello del cuello de llenado | Revisar la tapa primero: que sea la correcta para el modelo y que asiente en el sello | Confirmado: [caso](../../../casos/chevrolet-impala-2014-p0455.md) |
+
 ## Datos oficiales (NHTSA)
 
 Datos de la NHTSA (mercado de EE. UU.), consultados el 1 de diciembre de 2026. Los llamados se citan como **[F4: campaña]** y las quejas como **[F5]** (ver [fuentes](../referencias/fuentes.md)). Un llamado aplica solo a ciertos números de serie: el dueño lo confirma con su VIN en la agencia.

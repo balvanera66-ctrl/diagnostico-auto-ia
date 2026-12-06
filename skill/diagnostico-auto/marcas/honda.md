@@ -16,6 +16,13 @@ Datos de la NHTSA (mercado de EE. UU.), consultados el 1 de diciembre de 2026. L
 | 21V215000 | 2019 | La bomba de combustible de baja presión puede fallar | El motor se apaga andando |
 | 16V074000 | 2016 (motor 2.0) | Pistones armados sin el seguro del perno, o con el seguro mal puesto | Ruido de motor y daño del cilindro; el motor se puede trabar |
 
+## CR-V (2007–2011, 2.4 L)
+
+| Código o síntoma | Causa típica | Cómo confirmarla | Estado |
+|---|---|---|---|
+| P0171 | Ducto de admisión rajado entre el MAF y el cuerpo de aceleración. La rajadura puede estar por abajo, donde no se ve | Revisar todo el ducto, también por debajo, doblándolo un poco para que se abra la grieta | Confirmado: [caso](../../../casos/honda-cr-v-2007-p0171.md) |
+| P0171 con ajuste corto muy alto (cerca de +47 %) | Booster (servofreno) con fuga de vacío | Pinzar la manguera de vacío del booster: si las rpm bajan y el ajuste vuelve a lo normal, la fuga está en el booster. Rociar limpiador sobre el booster: si el ajuste corto cambia mucho, entra aire por ahí | Confirmado: [caso](../../../casos/honda-cr-v-2009-p0171.md) |
+
 ## CR-V (2012–2019)
 
 **Quejas de dueños [F5]:** 7520. El **motor** es el sistema más reportado (25 %); después, eléctrico (16 %), combustible (13 %) y frenado automático de emergencia (13 %).

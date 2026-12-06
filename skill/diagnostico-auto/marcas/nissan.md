@@ -7,7 +7,7 @@ Fallas típicas reportadas en talleres. Salvo las marcadas como **Confirmado**, 
 | Código o síntoma | Causa típica | Cómo confirmarla | Estado |
 |---|---|---|---|
 | Ralentí alto o inestable después de limpiar el cuerpo de aceleración o desconectar la batería | Falta el **aprendizaje de ralentí** (Idle Air Volume Learning) | Hacer el procedimiento de aprendizaje del manual de servicio, con el motor caliente; si el ralentí se normaliza, era eso | Sin verificar |
-| P0011 (sincronización de válvulas, banco 1) | Aceite bajo, sucio o de viscosidad incorrecta; después, la válvula solenoide del VVT | Revisar nivel y estado del aceite antes de cualquier pieza; cambiar aceite y volver a leer | Sin verificar |
+| P0011 (sincronización de válvulas, banco 1) | Aceite bajo, sucio o de viscosidad incorrecta; después, la válvula solenoide del VVT | Revisar nivel y estado del aceite antes de cualquier pieza; cambiar aceite y volver a leer | Confirmado en el Altima 2014: el aceite sucio trabó el solenoide ([caso](../../../casos/nissan-altima-2014-p0011.md)) |
 
 ## Versa, March y Sentra con transmisión CVT (aprox. 2012 en adelante)
 
@@ -30,6 +30,12 @@ Fallas típicas reportadas en talleres. Salvo las marcadas como **Confirmado**, 
 | Código o síntoma | Causa típica | Cómo confirmarla | Estado |
 |---|---|---|---|
 | P0171 con ralentí alto (unas 1000 rpm) | La manguera de vacío pequeña junto al cuerpo de aceleración, que va al múltiple de admisión, se agrieta | Quitar la cubierta del motor y revisarla con el motor en marcha: se ven las grietas y se oye la succión | Confirmado: [caso](../../../casos/nissan-sentra-2017-p0171.md) |
+
+## Altima (2014, 2.5 L)
+
+| Código o síntoma | Causa típica | Cómo confirmarla | Estado |
+|---|---|---|---|
+| P0011, arranca y se apaga al minuto; acelerado anda irregular y sin fuerza | Solenoide de distribución variable de **admisión** trabado por aceite sucio | El motor tiene tres solenoides iguales (bloqueo intermedio, admisión y escape): asegúrate de cuál cambias. Sacar el de admisión y darle corriente: si la bobina responde y la válvula no se mueve, está trabado. Sin código de circuito (P0075), la bobina está bien y la falla es mecánica | Confirmado: [caso](../../../casos/nissan-altima-2014-p0011.md) |
 
 ## Datos oficiales (NHTSA)
 

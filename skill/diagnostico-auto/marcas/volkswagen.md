@@ -1,6 +1,6 @@
 # Volkswagen
 
-Fallas típicas reportadas en talleres. Todas están **sin verificar** con casos del proyecto: úsalas para ordenar sospechas y confírmalas con pruebas.
+Fallas típicas reportadas en talleres. Salvo las marcadas como **Confirmado**, están **sin verificar** con casos del proyecto: úsalas para ordenar sospechas y confírmalas con pruebas.
 
 ## Jetta A4 / Clásico (2.0 L 8 válvulas) y Jetta A6 / Bora (2.5 L 5 cilindros)
 
@@ -10,6 +10,18 @@ Fallas típicas reportadas en talleres. Todas están **sin verificar** con casos
 | P0171 | Sistema de ventilación del cárter (válvula PCV o mangueras de respiración) roto, que deja entrar aire falso | Ajustes altos en ralentí que bajan a 2500 rpm; revisar las mangueras del cárter y la válvula PCV. En el 2.5 L, la válvula PCV es una causa frecuente | Sin verificar |
 | P0300 o P030x | Bobinas de encendido (bloque en el 2.0 L, una por cilindro en el 2.5 L) | Intercambiar la bobina (2.5 L) y ver si el fallo se muda de cilindro; revisar fallos por cilindro en el modo 06 | Sin verificar |
 | P0441 / P0455 (EVAP) | Tapa del tanque o válvula de purga del canister | Revisar la tapa primero; después, que la válvula de purga cierre bien | Sin verificar |
+
+## Jetta 2.0 L (2006–2010)
+
+| Código o síntoma | Causa típica | Cómo confirmarla | Estado |
+|---|---|---|---|
+| P0171 | Válvula PCV dañada que deja entrar aire sin medir | La revisión visual puede no mostrar nada. Prueba de humo en la admisión: sale humo por la válvula PCV | Confirmado: [caso](../../../casos/volkswagen-jetta-2006-2010-p0171.md) |
+
+## Jetta 2.0 L (2012)
+
+| Código o síntoma | Causa típica | Cómo confirmarla | Estado |
+|---|---|---|---|
+| P0300 con P0301, tironeo, check engine que parpadea, olor a gasolina | Cable de bujía dañado que da chispa débil | El contador de fallos por cilindro muestra que falla uno solo. Lámpara de chispa primero en la torre de la bobina y después en la punta del cable: si en la bobina la chispa es fuerte y en la punta del cable es débil, es el cable. Medir su resistencia no lo delata: falla con carga | Confirmado: [caso](../../../casos/volkswagen-jetta-2012-p0300-p0301.md) |
 
 ## Datos oficiales (NHTSA)
 

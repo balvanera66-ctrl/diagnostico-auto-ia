@@ -53,6 +53,12 @@ Datos de la NHTSA (mercado de EE. UU.), consultados el 1 de diciembre de 2026. L
 |---|---|---|---|
 | U0100 y no da marcha, sobre todo después de trabajos de carrocería | Conector de la PCM mal encajado · humedad en la caja de fusibles | Con la llave en ON, la luz check engine debe encenderse al instante; si no, la PCM no comunica. Revisar que su conector esté bien encajado | Confirmado: [caso](../../../casos/ford-transit-u0100.md) |
 
+## Taurus (2006, 3.0 L V6)
+
+| Código o síntoma | Causa típica | Cómo confirmarla | Estado |
+|---|---|---|---|
+| P0420 con el motor andando bien | Catalizador agotado | Con el motor caliente, a unas 2000 rpm por varios minutos: si la sonda trasera copia a la delantera (misma frecuencia y amplitud), el catalizador ya no guarda oxígeno. Antes de cambiarlo, confirmar que no haya fallos de encendido que lo vuelvan a dañar. Si también sale P1000, faltan monitores por correr y pueden aparecer otros códigos | Confirmado: [caso](../../../casos/ford-taurus-2006-p0420.md) |
+
 ## Boletines del fabricante (NHTSA)
 
 Boletines técnicos, campañas de servicio y extensiones de garantía que el fabricante envió a la NHTSA **[F20]** (ver [fuentes](../referencias/fuentes.md)). Las **extensiones de garantía son programas de EE. UU.**: en otros países pregunta en la agencia con el VIN si aplican. La información técnica (qué falla, con qué código y cómo se repara) sirve en cualquier país.
