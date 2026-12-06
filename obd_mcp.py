@@ -41,12 +41,30 @@ def _conexion():
     return _conn
 
 
+def _consultar(cmd):
+    """Consulta al auto. python-OBD no lanza error si el adaptador se desconecta a medio camino:
+    devuelve una respuesta vacía, que se confundiría con "sin códigos" o "no soportado".
+    Por eso, si la respuesta viene vacía y se perdió la conexión, reconecta una vez y repite."""
+    c = _conexion()
+    r = c.query(cmd)
+    if r.is_null() and not c.is_connected():
+        try:
+            c = _conexion()
+        except RuntimeError as e:
+            raise RuntimeError(f"Se perdió la conexión con el adaptador a medio camino. {e}") from e
+        r = c.query(cmd)
+        if r.is_null() and not c.is_connected():
+            raise RuntimeError("Se perdió la conexión con el adaptador otra vez al repetir la lectura. "
+                               "Revisa que el adaptador esté bien enchufado y no se mueva; "
+                               "si es WiFi o Bluetooth, acércate al auto.")
+    return r
+
+
 def _leer(nombre):
     cmd = obd.commands[nombre]
-    c = _conexion()
-    if not c.supports(cmd):
+    if not _conexion().supports(cmd):
         return None
-    r = c.query(cmd)
+    r = _consultar(cmd)
     return None if r.is_null() else r.value
 
 
@@ -131,7 +149,7 @@ def grabar_datos(segundos: int = 10, sensores: list[str] | None = None) -> dict:
     inicio = time.monotonic()
     while time.monotonic() - inicio < segundos:
         for n in soportados:
-            r = c.query(obd.commands[n])
+            r = _consultar(obd.commands[n])
             if not r.is_null() and hasattr(r.value, "magnitude"):  # solo valores numéricos
                 series[n].append(float(r.value.magnitude))
                 unidades[n] = str(r.value.units)
@@ -170,7 +188,7 @@ def leer_pruebas_monitores() -> dict:
     for cmd in obd.commands[6]:
         if not cmd or cmd.name.startswith("MIDS_") or not c.supports(cmd):
             continue
-        r = c.query(cmd)
+        r = _consultar(cmd)
         if r.is_null():
             continue
         if cmd.name.startswith("MONITOR_MISFIRE_CYLINDER_"):
@@ -222,7 +240,7 @@ def borrar_codigos_falla(confirmar: bool = False) -> dict:
             "Esto borra los códigos, el freeze frame y reinicia los monitores de emisiones. "
             "No repara nada: si la falla sigue, el código vuelve. Motor apagado y llave en ON. "
             "Pide confirmación al usuario y vuelve a llamar con confirmar=True.")}
-    r = _conexion().query(obd.commands.CLEAR_DTC)
+    r = _consultar(obd.commands.CLEAR_DTC)
     return {"borrado": not r.is_null(),
             "nota": "Vuelve a leer los códigos para verificar que se borraron."}
 
