@@ -39,5 +39,5 @@ Para qué sirven:
 - **Solo casos con la causa confirmada.** La falla se fue después de la reparación y los códigos no volvieron. Un "creo que era…" todavía no es un caso, pero puedes contarlo en un *issue* para pedir ayuda.
 - **Lo que no era también cuenta.** Si se cambiaron piezas que no resolvieron nada, anótalo: evita que otros gasten en lo mismo.
 - **Copia los datos tal como salieron**, con sus unidades y en qué condiciones se tomaron (motor frío o caliente, ralentí o 2500 rpm). Un dato sin condiciones sirve poco.
-- **En *Verificación* di qué se comprobó:** si hubo prueba después de la reparación o solo se ubicó la falla (con humo, agua, burbujas o la pieza a la vista). Escribe con tus palabras.
+- **Casos tomados de videos públicos:** en *Fuente* van el canal, el título y el enlace. En *Verificación* se dice lo que el video muestra: si se ve la prueba después de la reparación o solo la falla ubicada (con humo, agua, burbujas o la pieza a la vista). Se resume con palabras propias, sin copiar la transcripción.
 - **Nada de datos personales:** sin VIN completo (con los primeros 10 caracteres alcanza), patentes ni nombres.

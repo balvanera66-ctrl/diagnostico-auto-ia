@@ -13,7 +13,7 @@ Fallas típicas reportadas en talleres. Salvo las marcadas como **Confirmado**, 
 
 | Código o síntoma | Causa típica | Cómo confirmarla | Estado |
 |---|---|---|---|
-| P17F0 / P17F1 (códigos de Nissan para la CVT), vibración o patinamiento al arrancar | Fluido CVT degradado o bajo, desgaste interno de la CVT o software desactualizado | Revisar nivel y estado del fluido (solo el fluido CVT original especificado); consultar en la agencia si hay actualización de software. Si persiste, diagnóstico de transmisión en taller especializado | Significado del código: sin verificar. La extensión de garantía de la CVT es fuente oficial (boletín 10176204) |
+| P17F0 / P17F1 (códigos de Nissan para la CVT), vibración o patinamiento al arrancar | Fluido CVT degradado o bajo, desgaste interno de la CVT o software desactualizado | Revisar nivel y estado del fluido (solo el fluido CVT original especificado); consultar en la agencia si hay actualización de software. Si persiste, diagnóstico de transmisión en taller especializado | Significado del código: sin verificar. La extensión de garantía de la CVT es fuente oficial **[F20: 10176204]** |
 
 **Notas:** los códigos P17xx de Nissan son del fabricante. El ELM327 genérico puede leerlos si la computadora del motor los reporta, pero el diagnóstico completo de la CVT necesita un escáner con acceso al módulo de transmisión.
 
@@ -31,13 +31,13 @@ Fallas típicas reportadas en talleres. Salvo las marcadas como **Confirmado**, 
 |---|---|---|---|
 | P0171 con ralentí alto (unas 1000 rpm) | La manguera de vacío pequeña junto al cuerpo de aceleración, que va al múltiple de admisión, se agrieta | Quitar la cubierta del motor y revisarla con el motor en marcha: se ven las grietas y se oye la succión | Confirmado: [caso](../../../casos/nissan-sentra-2017-p0171.md) |
 
-## Llamados a revisión y quejas
+## Datos oficiales (NHTSA)
 
-Llamados a revisión y quejas de dueños del mercado de EE. UU., al 1 de diciembre de 2026. Un llamado aplica solo a ciertos números de serie: el dueño lo confirma con su VIN en la agencia.
+Datos de la NHTSA (mercado de EE. UU.), consultados el 1 de diciembre de 2026. Los llamados se citan como **[F4: campaña]** y las quejas como **[F5]** (ver [fuentes](../referencias/fuentes.md)). Un llamado aplica solo a ciertos números de serie: el dueño lo confirma con su VIN en la agencia.
 
 ### Versa (2012–2019)
 
-**Quejas:** 1420. El **tren motriz** (la CVT, en la mayoría) es el sistema más reportado: 33 %. Bolsas de aire 22 %, motor 14 %. Esto respalda la sección de la CVT de arriba.
+**Quejas [F5]:** 1420. El **tren motriz** (la CVT, en la mayoría) es el sistema más reportado: 33 %. Bolsas de aire 22 %, motor 14 %. Esto respalda la sección de la CVT de arriba.
 
 | Campaña | Años | Qué falla | Qué notaría el dueño |
 |---|---|---|---|
@@ -48,7 +48,7 @@ Además hay **9 llamados de bolsas de aire** en estos años, el número más alt
 
 ### Sentra (2013–2019)
 
-**Quejas:** 2283. El **tren motriz** aparece en el **42 %** de las quejas; después, motor (16 %) y eléctrico (12 %).
+**Quejas [F5]:** 2283. El **tren motriz** aparece en el **42 %** de las quejas; después, motor (16 %) y eléctrico (12 %).
 
 | Campaña | Años | Qué falla | Qué notaría el dueño |
 |---|---|---|---|
@@ -56,9 +56,9 @@ Además hay **9 llamados de bolsas de aire** en estos años, el número más alt
 
 Además hay **6 llamados de bolsas de aire** en estos años.
 
-## Boletines del fabricante
+## Boletines del fabricante (NHTSA)
 
-Boletines técnicos, campañas de servicio y extensiones de garantía del fabricante. Las **extensiones de garantía son programas de EE. UU.**: en otros países pregunta en la agencia con el VIN si aplican. La información técnica (qué falla, con qué código y cómo se repara) sirve en cualquier país.
+Boletines técnicos, campañas de servicio y extensiones de garantía que el fabricante envió a la NHTSA **[F20]** (ver [fuentes](../referencias/fuentes.md)). Las **extensiones de garantía son programas de EE. UU.**: en otros países pregunta en la agencia con el VIN si aplican. La información técnica (qué falla, con qué código y cómo se repara) sirve en cualquier país.
 
 ### Versa y Sentra
 

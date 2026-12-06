@@ -52,4 +52,8 @@ La válvula PCV dejaba pasar aire de más a la admisión, sin que lo midiera el 
 
 ## Verificación
 
-Al anular la PCV, el MAF medido y el calculado se igualaron, y eso confirma la causa. Según el taller, el cambio de la PCV resolvió la falla, pero no hay datos registrados después de la reparación.
+Al anular la PCV, el MAF medido y el calculado se igualaron, y eso confirma la causa. El video dice que el cambio de la PCV resolvió la falla, pero no muestra los datos después de la reparación.
+
+## Fuente
+
+Video de Eurotaller Churich: *Chevrolet Tracker / Trax 1.8 P0171 SOLUTION!!!* <https://www.youtube.com/watch?v=QwUck3pQ8WE>.

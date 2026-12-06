@@ -2,17 +2,17 @@
 
 Las dos marcas comparten motores (por ejemplo, el 2.0 Nu MPI), así que van juntas.
 
-Llamados a revisión y quejas de dueños del mercado de EE. UU., al 1 de diciembre de 2026. Un llamado aplica solo a ciertos números de serie: el dueño lo confirma con su VIN en la agencia.
+Datos de la NHTSA (mercado de EE. UU.), consultados el 1 de diciembre de 2026. Los llamados se citan como **[F4: campaña]** y las quejas como **[F5]** (ver [fuentes](../referencias/fuentes.md)). Un llamado aplica solo a ciertos números de serie: el dueño lo confirma con su VIN en la agencia.
 
-**Patrón de las marcas:** en los cuatro modelos, el **motor** es el sistema con más quejas, y la proporción de quejas que mencionan **incendio** es alta (por ejemplo, 60 de 472 en el Rio). Ante ruidos de motor, consumo de aceite o una luz de presión de aceite, tómalo en serio y revisa los llamados con el VIN.
+**Patrón de las marcas:** en los cuatro modelos, el **motor** es el sistema con más quejas, y la proporción de quejas que mencionan **incendio** es alta (por ejemplo, 60 de 472 en el Rio). Ante ruidos de motor, consumo de aceite o una luz de presión de aceite, tómalo en serio y revisa los llamados con el VIN **[F5]**.
 
 ## Hyundai Accent (2012–2019)
 
-**Quejas:** 668. Motor 29 %, frenos 20 %, bolsas de aire 19 %. 49 quejas mencionan incendio. Sin llamados de motor o transmisión en este periodo.
+**Quejas [F5]:** 668. Motor 29 %, frenos 20 %, bolsas de aire 19 %. 49 quejas mencionan incendio. Sin llamados de motor o transmisión en este periodo.
 
 ## Hyundai Elantra (2011–2019)
 
-**Quejas:** 4730. Motor 30 %, frenos 14 %, eléctrico 13 %, dirección 13 %. 98 quejas mencionan incendio.
+**Quejas [F5]:** 4730. Motor 30 %, frenos 14 %, eléctrico 13 %, dirección 13 %. 98 quejas mencionan incendio.
 
 | Campaña | Años | Qué falla | Qué notaría el dueño |
 |---|---|---|---|
@@ -20,11 +20,11 @@ Llamados a revisión y quejas de dueños del mercado de EE. UU., al 1 de diciemb
 
 ## Kia Rio (2012–2019)
 
-**Quejas:** 472. Motor 41 %, frenos 18 %, bolsas de aire 16 %. 60 quejas mencionan incendio (13 %). Sin llamados de motor o transmisión en este periodo.
+**Quejas [F5]:** 472. Motor 41 %, frenos 18 %, bolsas de aire 16 %. 60 quejas mencionan incendio (13 %). Sin llamados de motor o transmisión en este periodo.
 
 ## Kia Forte (2014–2019)
 
-**Quejas:** 1309. El motor aparece en el **47 %** de las quejas. 73 mencionan incendio.
+**Quejas [F5]:** 1309. El motor aparece en el **47 %** de las quejas. 73 mencionan incendio.
 
 | Campaña | Años | Qué falla | Qué notaría el dueño |
 |---|---|---|---|
@@ -37,9 +37,9 @@ Llamados a revisión y quejas de dueños del mercado de EE. UU., al 1 de diciemb
 |---|---|---|---|
 | P0442 / P0456 que siguen después de cambiar la tapa y las válvulas del EVAP; olor a gasolina | La brida plástica de la bomba de combustible se agrieta porque el anillo de traba metálico se oxida | Prueba de humo en el cánister; después, por la tapa bajo el asiento trasero, agua con jabón en la brida con el tanque a muy baja presión: si hay burbujas, está ahí | Confirmado: [caso](../../../casos/hyundai-sonata-2011-p0442-p0456.md) |
 
-## Boletines del fabricante
+## Boletines del fabricante (NHTSA)
 
-Boletines técnicos, campañas de servicio y extensiones de garantía del fabricante. Las **extensiones de garantía son programas de EE. UU.**: en otros países pregunta en la agencia con el VIN si aplican. La información técnica (qué falla, con qué código y cómo se repara) sirve en cualquier país.
+Boletines técnicos, campañas de servicio y extensiones de garantía que el fabricante envió a la NHTSA **[F20]** (ver [fuentes](../referencias/fuentes.md)). Las **extensiones de garantía son programas de EE. UU.**: en otros países pregunta en la agencia con el VIN si aplican. La información técnica (qué falla, con qué código y cómo se repara) sirve en cualquier país.
 
 ### Hyundai Elantra
 

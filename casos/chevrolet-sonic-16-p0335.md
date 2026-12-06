@@ -2,7 +2,7 @@
 
 ## Auto
 
-- **Marca y modelo:** Chevrolet Sonic (podría ser un Cruze 2013 con el mismo motor 1.6)
+- **Marca y modelo:** Chevrolet Sonic (el narrador dice también "Cruze 2013"; el título del video dice Sonic 1.6)
 - **Año:** —
 - **Motor:** 1.6 L 4 cilindros
 - **Transmisión:** automática
@@ -48,3 +48,7 @@ Sensor de posición del cigüeñal (CKP) sin señal.
 ## Verificación
 
 Con el sensor nuevo arrancó rápido, el escáner marcó unas 830 rpm en ralentí, la lámpara de pulsos mostró la señal y la luz check engine se apagó.
+
+## Fuente
+
+Video de Diagnóstico Avanzado: *Chevrolet Sonic 1.6 | P0335 | slow to start | diagnosis and repair*. <https://www.youtube.com/watch?v=S83h7eJSKRU>.

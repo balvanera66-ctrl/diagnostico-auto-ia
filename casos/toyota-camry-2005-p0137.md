@@ -46,3 +46,7 @@ Fuga en el tubo de escape antes de la sonda trasera (B1S2).
 ## Verificación
 
 Después de reparar el escape, en datos en vivo la sonda trasera variaba su voltaje con normalidad y los ajustes de combustible estaban en rango.
+
+## Fuente
+
+Video de Jonny Rodriguez: *How to fix P0137 code 2005 Toyota Camry exhaust pipe leak easy fix*. <https://www.youtube.com/watch?v=mCOR0lXMROE>.

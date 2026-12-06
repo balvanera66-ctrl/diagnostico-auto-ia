@@ -45,4 +45,8 @@ Mangueras del cánister partidas.
 
 ## Verificación
 
-La fuga se ubicó a la vista. No hay prueba registrada después de la reparación.
+La fuga se ubicó a la vista. El video no muestra la prueba después de la reparación.
+
+## Fuente
+
+Video de Moore Projects: *P0455 Evap leak Jeep Liberty 2002 2007*. <https://www.youtube.com/watch?v=IMVGDKQZA3Q>.

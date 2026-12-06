@@ -1,14 +1,14 @@
 # Honda
 
-Llamados a revisión y quejas de dueños del mercado de EE. UU., al 1 de diciembre de 2026. Un llamado aplica solo a ciertos números de serie: el dueño lo confirma con su VIN en la agencia.
+Datos de la NHTSA (mercado de EE. UU.), consultados el 1 de diciembre de 2026. Los llamados se citan como **[F4: campaña]** y las quejas como **[F5]** (ver [fuentes](../referencias/fuentes.md)). Un llamado aplica solo a ciertos números de serie: el dueño lo confirma con su VIN en la agencia.
 
-**Patrón de la marca:** varios llamados por **bomba de combustible dentro del tanque** que puede fallar (23V858000 cubre modelos de 2013 a 2023). Si un Honda se apaga andando o no arranca, revisa primero si el VIN tiene ese llamado: la reparación puede ser gratis (llamado 23V858000).
+**Patrón de la marca:** varios llamados por **bomba de combustible dentro del tanque** que puede fallar (23V858000 cubre modelos de 2013 a 2023). Si un Honda se apaga andando o no arranca, revisa primero si el VIN tiene ese llamado: la reparación puede ser gratis **[F4: 23V858000]**.
 
 ## Civic (2012–2019)
 
-**Quejas de dueños:** 4085. La **dirección** es el sistema más reportado (26 %), seguida de eléctrico (12 %), bolsas de aire (11 %) y tren motriz (11 %).
+**Quejas de dueños [F5]:** 4085. La **dirección** es el sistema más reportado (26 %), seguida de eléctrico (12 %), bolsas de aire (11 %) y tren motriz (11 %).
 
-**Llamados a revisión:**
+**Llamados a revisión [F4]:**
 
 | Campaña | Años | Qué falla | Qué notaría el dueño |
 |---|---|---|---|
@@ -18,13 +18,13 @@ Llamados a revisión y quejas de dueños del mercado de EE. UU., al 1 de diciemb
 
 ## CR-V (2012–2019)
 
-**Quejas de dueños:** 7520. El **motor** es el sistema más reportado (25 %); después, eléctrico (16 %), combustible (13 %) y frenado automático de emergencia (13 %).
+**Quejas de dueños [F5]:** 7520. El **motor** es el sistema más reportado (25 %); después, eléctrico (16 %), combustible (13 %) y frenado automático de emergencia (13 %).
 
 | Código o síntoma | Causa típica | Cómo confirmarla | Estado |
 |---|---|---|---|
-| Nivel de aceite que sube y huele a gasolina (motor 1.5 turbo, 2017–2018) | Gasolina que se mezcla con el aceite, sobre todo en climas fríos y viajes cortos | Revisar la varilla: nivel por encima del máximo y olor a gasolina; consultar en la agencia si hay actualización o garantía extendida | Sin verificar. Relacionado: boletín (boletín 10158735) (P0300–P0304/P0172 con actualización de software), que no menciona el aceite |
+| Nivel de aceite que sube y huele a gasolina (motor 1.5 turbo, 2017–2018) | Gasolina que se mezcla con el aceite, sobre todo en climas fríos y viajes cortos | Revisar la varilla: nivel por encima del máximo y olor a gasolina; consultar en la agencia si hay actualización o garantía extendida | Sin verificar (conocimiento general de taller). Relacionado: boletín **[F20: 10158735]** (P0300–P0304/P0172 con actualización de software), que no menciona el aceite |
 
-**Llamados a revisión:**
+**Llamados a revisión [F4]:**
 
 | Campaña | Años | Qué falla | Qué notaría el dueño |
 |---|---|---|---|
@@ -32,9 +32,9 @@ Llamados a revisión y quejas de dueños del mercado de EE. UU., al 1 de diciemb
 | 21V215000 | 2018–2019 | La bomba de combustible de baja presión puede fallar | El motor se apaga andando |
 | 17V305000 | 2015–2016 | Algunos motores de reemplazo se armaron con pistones equivocados | Poca fuerza; el motor se puede apagar |
 
-## Boletines del fabricante
+## Boletines del fabricante (NHTSA)
 
-Boletines técnicos, campañas de servicio y extensiones de garantía del fabricante. Las **extensiones de garantía son programas de EE. UU.**: en otros países pregunta en la agencia con el VIN si aplican. La información técnica (qué falla, con qué código y cómo se repara) sirve en cualquier país.
+Boletines técnicos, campañas de servicio y extensiones de garantía que el fabricante envió a la NHTSA **[F20]** (ver [fuentes](../referencias/fuentes.md)). Las **extensiones de garantía son programas de EE. UU.**: en otros países pregunta en la agencia con el VIN si aplican. La información técnica (qué falla, con qué código y cómo se repara) sirve en cualquier país.
 
 ### Civic 1.5 L y CR-V
 

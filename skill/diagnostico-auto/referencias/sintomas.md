@@ -1,12 +1,12 @@
 # Síntomas sin código
 
-Para cuando no hay escáner, no hay códigos o el problema está en un sistema que el OBD2 no vigila (frenos, suspensión, dirección, la mayoría de los ruidos).
+Para cuando no hay escáner, no hay códigos o el problema está en un sistema que el OBD2 no vigila (frenos, suspensión, dirección, la mayoría de los ruidos). Las citas **[F…]** están en [fuentes.md](fuentes.md); lo que no tiene cita es conocimiento general de taller.
 
 En cada síntoma: **lo urgente primero** (🔴), qué revisar, qué puede aportar el escáner si lo hay, y el veredicto más probable (💻 / 🔧 / 🏪). Pregunta lo que falte (desde cuándo, en frío o en caliente, a qué velocidad) solo si cambia el diagnóstico.
 
 ## Luces del tablero
 
-El color dice la gravedad:
+El color dice la gravedad **[F16]**:
 - **Rojo:** problema grave o de seguridad. Dejar de manejar y llevarlo en grúa. Por ejemplo, la temperatura, la presión de aceite, la batería o los frenos.
 - **Amarillo o naranja:** hay que revisar o reparar pronto. Por ejemplo, el check engine fijo, el ABS o la presión de llantas.
 - **Verde o azul:** un sistema está funcionando (luces altas, crucero). No es una falla.
@@ -19,17 +19,17 @@ El check engine **parpadeando** es la excepción: es amarillo, pero se trata com
 
 | Qué pasa | Causas más probables | Qué revisar | Veredicto |
 |---|---|---|---|
-| No hace nada, hace un clic, o el motor gira muy lento | Batería descargada o gastada · bornes sulfatados o flojos · motor de arranque | Prende la luz interior y da marcha: si se apaga o baja mucho, la batería no tiene fuerza. Revisa y limpia los bornes. Una batería puede marcar 12.6 V y aun así no tener fuerza: la prueba de carga lo dice. Ver [batería](pruebas.md#batería-y-alternador) | 🔧 |
-| Ruido de giro sin que el motor se mueva, o rechinido | Motor de arranque o su engrane | — | 🏪 |
+| No hace nada, hace un clic, o el motor gira muy lento | Batería descargada o gastada · bornes sulfatados o flojos · motor de arranque **[F19]** | Prende la luz interior y da marcha: si se apaga o baja mucho, la batería no tiene fuerza. Revisa y limpia los bornes. Una batería puede marcar 12.6 V y aun así no tener fuerza: la prueba de carga lo dice **[F19]**. Ver [batería](pruebas.md#batería-y-alternador) | 🔧 |
+| Ruido de giro sin que el motor se mueva, o rechinido | Motor de arranque o su engrane **[F19]** | — | 🏪 |
 | El motor gira normal pero no enciende | Sin combustible (nivel, bomba) · sin chispa · inmovilizador (la llave no es reconocida) · sensor del cigüeñal · motor ahogado | Revisa el nivel de gasolina primero. Fíjate si la luz de la llave o del candado parpadea (inmovilizador). Con la llave en ON, escucha si la bomba de combustible zumba unos segundos. No des marcha por mucho tiempo: descarga la batería | 🔧 → 🏪 |
 
 **Con escáner:** si al dar marcha el dato de RPM marca 0, el sensor del cigüeñal no da señal (P0335). Revisa también si hay un llamado a revisión por la bomba de combustible en [marcas/](../marcas/).
 
 ## Se calienta
 
-🔴 **Si la aguja llega al rojo o se enciende la luz de temperatura:** orillarse con las intermitentes, apagar el motor, bajarse y alejarse del camino, y pedir grúa. Agregar refrigerante y seguir manejando es peligroso: puede causar quemaduras graves y daños caros al motor. **Nunca abrir el tapón del radiador o del depósito con el motor caliente**: el sistema está a presión.
+🔴 **Si la aguja llega al rojo o se enciende la luz de temperatura:** orillarse con las intermitentes, apagar el motor, bajarse y alejarse del camino, y pedir grúa **[F17]**. Agregar refrigerante y seguir manejando es peligroso: puede causar quemaduras graves y daños caros al motor **[F17]**. **Nunca abrir el tapón del radiador o del depósito con el motor caliente**: el sistema está a presión.
 
-Otras señales de sobrecalentamiento: olor dulce (refrigerante que se quema), vapor bajo el cofre, refrigerante en el piso, y golpeteos o tics en el motor.
+Otras señales de sobrecalentamiento: olor dulce (refrigerante que se quema), vapor bajo el cofre, refrigerante en el piso, y golpeteos o tics en el motor **[F17]**.
 
 | Causas más probables | Qué revisar (con el motor frío) | Veredicto |
 |---|---|---|
@@ -41,11 +41,11 @@ Otras señales de sobrecalentamiento: olor dulce (refrigerante que se quema), va
 
 | Qué se ve | Qué significa | Veredicto |
 |---|---|---|
-| 🔴 **Humo o vapor saliendo del cofre** (no del escape) | Algo se fuga sobre una parte caliente, o el motor se sobrecalentó. Orillarse y revisar con cuidado. Si sale humo andando, pedir grúa | 🏪 |
-| Vapor blanco fino al arrancar en frío que desaparece en minutos | Condensación del escape. **Normal** | 💻 (nada que reparar) |
-| Humo blanco espeso, con olor dulce, que no se va | El motor quema anticongelante: típicamente la junta de cabeza; a veces la cabeza o el bloque agrietados. Puede verse espuma blanca debajo del tapón del aceite | 🏪 |
-| Humo azul o gris azulado | El motor quema aceite: sellos de válvula o anillos gastados. Revisar seguido el nivel de aceite | 🏪 |
-| Humo negro | Mezcla demasiado rica: filtro de aire tapado, sensores (O2, MAF) o inyectores | 🔧 → 🏪 |
+| 🔴 **Humo o vapor saliendo del cofre** (no del escape) | Algo se fuga sobre una parte caliente, o el motor se sobrecalentó. Orillarse y revisar con cuidado **[F16]**. Si sale humo andando, pedir grúa **[F15]** | 🏪 |
+| Vapor blanco fino al arrancar en frío que desaparece en minutos | Condensación del escape. **Normal** **[F18]** | 💻 (nada que reparar) |
+| Humo blanco espeso, con olor dulce, que no se va | El motor quema anticongelante: típicamente la junta de cabeza; a veces la cabeza o el bloque agrietados **[F15][F18]**. Puede verse espuma blanca debajo del tapón del aceite **[F18]** | 🏪 |
+| Humo azul o gris azulado | El motor quema aceite: sellos de válvula o anillos gastados **[F18]**. Revisar seguido el nivel de aceite | 🏪 |
+| Humo negro | Mezcla demasiado rica: filtro de aire tapado, sensores (O2, MAF) o inyectores **[F18]** | 🔧 → 🏪 |
 
 **Con escáner:** con humo negro, mira los ajustes de combustible (muy negativos = mezcla rica) y busca códigos P0172/P0175.
 
@@ -53,26 +53,26 @@ Otras señales de sobrecalentamiento: olor dulce (refrigerante que se quema), va
 
 | Olor | Causa probable | Qué hacer | Veredicto |
 |---|---|---|---|
-| 🔴 **Gasolina** (lejos de la gasolinera) | Fuga en mangueras, inyectores o regulador; a veces solo la tapa del tanque floja; o el EVAP | Revisar la tapa primero. Si no es eso, **no arrancar** hasta encontrar la fuga: riesgo de incendio. Lo mejor es la grúa | 🏪 |
-| 🔴 **Plástico o cable quemado** | Corto circuito, un componente eléctrico derretido, o una bolsa pegada al escape | Orillarse de inmediato | 🏪 |
-| 🔴 **Alfombra quemada** | Catalizador sobrecalentado (puede verse al rojo debajo del auto) | Orillarse de inmediato y pedir grúa. Casi siempre hay fallos de encendido detrás | 🏪 |
-| Dulce (como miel) | Fuga de anticongelante: adentro del auto, el radiador de la calefacción (se empañan los vidrios); afuera, mangueras, radiador o bomba | Revisar el nivel; un auto con fuga de refrigerante se puede sobrecalentar | 🔧 / 🏪 |
-| Huevo podrido | Catalizador que no trabaja bien o demasiado combustible | Diagnosticar también por qué falló el catalizador, o el nuevo durará poco | 🏪 |
-| Aceite quemado | Fuga de aceite sobre el escape o el motor; si fue justo después de un cambio de aceite, tapón, filtro o tapa flojos | Revisar el nivel de aceite; si sale humo del cofre andando, grúa | 🔧 / 🏪 |
-| Goma quemada | Banda que patina (con chirrido) o que roza una manguera | Detenerse y revisar las bandas: si se rompe, el motor se puede sobrecalentar | 🏪 |
-| Humedad (al usar el A/C o la calefacción) | Moho en la caja del evaporador; drenaje tapado | Cambiar el filtro de cabina y destapar el drenaje | 🔧 |
+| 🔴 **Gasolina** (lejos de la gasolinera) | Fuga en mangueras, inyectores o regulador; a veces solo la tapa del tanque floja; o el EVAP **[F15]** | Revisar la tapa primero. Si no es eso, **no arrancar** hasta encontrar la fuga: riesgo de incendio. Lo mejor es la grúa **[F15]** | 🏪 |
+| 🔴 **Plástico o cable quemado** | Corto circuito, un componente eléctrico derretido, o una bolsa pegada al escape **[F15]** | Orillarse de inmediato **[F15]** | 🏪 |
+| 🔴 **Alfombra quemada** | Catalizador sobrecalentado (puede verse al rojo debajo del auto) **[F15]** | Orillarse de inmediato y pedir grúa **[F15]**. Casi siempre hay fallos de encendido detrás | 🏪 |
+| Dulce (como miel) | Fuga de anticongelante: adentro del auto, el radiador de la calefacción (se empañan los vidrios); afuera, mangueras, radiador o bomba **[F15]** | Revisar el nivel; un auto con fuga de refrigerante se puede sobrecalentar **[F15]** | 🔧 / 🏪 |
+| Huevo podrido | Catalizador que no trabaja bien o demasiado combustible **[F15]** | Diagnosticar también por qué falló el catalizador, o el nuevo durará poco **[F15]** | 🏪 |
+| Aceite quemado | Fuga de aceite sobre el escape o el motor; si fue justo después de un cambio de aceite, tapón, filtro o tapa flojos **[F15]** | Revisar el nivel de aceite; si sale humo del cofre andando, grúa **[F15]** | 🔧 / 🏪 |
+| Goma quemada | Banda que patina (con chirrido) o que roza una manguera **[F15]** | Detenerse y revisar las bandas: si se rompe, el motor se puede sobrecalentar **[F15]** | 🏪 |
+| Humedad (al usar el A/C o la calefacción) | Moho en la caja del evaporador; drenaje tapado **[F15]** | Cambiar el filtro de cabina y destapar el drenaje | 🔧 |
 
 ## Fugas: el color del líquido
 
 | Color | Qué líquido es | Veredicto |
 |---|---|---|
-| Naranja brillante, amarillo o verde | Anticongelante: mangueras, radiador, bomba de agua, juntas. No ignorarla: puede sobrecalentar el motor | 🏪 |
-| Negro o café | Aceite de motor: sellos y juntas | 🔧 / 🏪 |
-| Rojo o café rojizo | Transmisión automática o dirección hidráulica | 🏪 |
-| Ámbar espeso y limpio | Transmisión manual o diferencial | 🏪 |
-| Transparente, como agua, debajo del lado del pasajero | Agua del aire acondicionado. **Normal** | 💻 (nada que reparar) |
+| Naranja brillante, amarillo o verde | Anticongelante: mangueras, radiador, bomba de agua, juntas **[F16]**. No ignorarla: puede sobrecalentar el motor | 🏪 |
+| Negro o café | Aceite de motor: sellos y juntas **[F16]** | 🔧 / 🏪 |
+| Rojo o café rojizo | Transmisión automática o dirección hidráulica **[F16]** | 🏪 |
+| Ámbar espeso y limpio | Transmisión manual o diferencial **[F16]** | 🏪 |
+| Transparente, como agua, debajo del lado del pasajero | Agua del aire acondicionado. **Normal** **[F16]** | 💻 (nada que reparar) |
 
-Una fuga grande: no manejar hasta revisarla.
+Una fuga grande: no manejar hasta revisarla **[F16]**.
 
 ## Ruidos
 
@@ -85,7 +85,7 @@ Una fuga grande: no manejar hasta revisarla.
 | Clic al girar el volante a fondo | Junta homocinética gastada | 🏪 |
 | Zumbido que aumenta con la velocidad | Rodamiento de rueda | 🏪 |
 | Traqueteo debajo del auto | Escape o protector suelto | 🔧 / 🏪 |
-| Tic o golpeteo con el motor caliente | Puede ser sobrecalentamiento o falta de lubricación | 🏪 |
+| Tic o golpeteo con el motor caliente | Puede ser sobrecalentamiento o falta de lubricación **[F17]** | 🏪 |
 
 ## Vibración
 

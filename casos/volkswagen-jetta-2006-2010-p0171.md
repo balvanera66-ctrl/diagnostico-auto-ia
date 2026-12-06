@@ -3,7 +3,7 @@
 ## Auto
 
 - **Marca y modelo:** Volkswagen Jetta
-- **Año:** 2006–2010 (año exacto desconocido)
+- **Año:** 2006–2010 (el video no dice el año exacto)
 - **Motor:** 2.0 L 4 cilindros
 - **Transmisión:** —
 - **Kilometraje:** —
@@ -46,3 +46,7 @@ Válvula PCV dañada, que dejaba entrar aire sin medir.
 ## Verificación
 
 En la prueba de manejo el auto anduvo bien, la luz no volvió y no aparecieron códigos.
+
+## Fuente
+
+Video de Serhii Chernetskyi: *P0171 System Too Lean Bank 1 VW Jetta 2.0 2006-2010 diagnosing, fixing. Real case*. <https://www.youtube.com/watch?v=CoAS3mmFMVY>.

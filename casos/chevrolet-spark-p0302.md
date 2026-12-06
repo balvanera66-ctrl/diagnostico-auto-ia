@@ -53,3 +53,7 @@ Bobina de encendido con el devanado de la salida 2-3 dañado: llegaba la orden, 
 ## Verificación
 
 Con la bobina nueva hubo chispa en los cuatro cilindros y el motor dejó de fallar. Se borraron los códigos. Después de unos 5 km de prueba no había códigos guardados, pendientes ni permanentes.
+
+## Fuente
+
+Video del taller Afinauto Automotriz (Morelia, México): *P0302 Code: How to diagnose and fix a Chevrolet Spark misfire!!* <https://www.youtube.com/watch?v=VKComqDTVDM>. El video muestra el diagnóstico, la reparación y la prueba final.

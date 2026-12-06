@@ -2,7 +2,7 @@
 
 ## Auto
 
-- **Marca y modelo:** camioneta Ford (modelo desconocido)
+- **Marca y modelo:** camioneta Ford (el video no dice el modelo)
 - **Año:** —
 - **Motor:** —
 - **Transmisión:** automática 4R70W, recién reconstruida
@@ -47,4 +47,8 @@ El paquete de solenoides nuevo venía abierto de fábrica en el solenoide A.
 
 ## Verificación
 
-La falla se ubicó midiendo: el solenoide A nuevo estaba abierto. No hay prueba registrada después del cambio. El taller recomienda medir los solenoides desde el conector de la caja antes de bajar el cárter.
+La falla se ubicó midiendo: el solenoide A nuevo estaba abierto. El video no muestra la prueba después del cambio. El autor recomienda medir los solenoides desde el conector de la caja antes de bajar el cárter.
+
+## Fuente
+
+Video de Driving Intelligence: *Diagnose & Repair Ford 4R70W Shift Solenoid: P0750 & P0755 Diagnostic Trouble Codes*. <https://www.youtube.com/watch?v=O9Rxch3zHHM>.

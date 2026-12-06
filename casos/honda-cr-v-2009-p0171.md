@@ -45,4 +45,8 @@ Booster (servofreno) con fuga de vacío.
 
 ## Verificación
 
-La fuga se ubicó con el pinzado de la manguera y con el limpiador. No hay registro de la reparación.
+La fuga se ubicó con el pinzado de la manguera y con el limpiador. El video no muestra la reparación.
+
+## Fuente
+
+Video de The Offroading Mechanic: *2009 Honda CRV P0171 system to lean from a leaking brake booster.* <https://www.youtube.com/watch?v=QGYvGo6rWro>.

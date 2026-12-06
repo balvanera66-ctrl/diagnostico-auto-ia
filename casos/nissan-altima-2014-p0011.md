@@ -49,3 +49,7 @@ Solenoide de distribución variable de admisión trabado por aceite sucio.
 ## Verificación
 
 Con el solenoide nuevo, el motor arranca en frío y se mantiene en ralentí parejo, sin apagarse; ya no anda irregular.
+
+## Fuente
+
+Video de G Auto Repair: *nissan Altima with p0011 code. runs rough, engine shuts off.* <https://www.youtube.com/watch?v=dpV9X2fIF7A>.

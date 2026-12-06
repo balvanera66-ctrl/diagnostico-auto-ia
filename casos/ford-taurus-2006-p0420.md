@@ -47,4 +47,8 @@ Catalizador del banco 1 agotado (el del banco 2, también débil).
 
 ## Verificación
 
-La falla se confirmó con las gráficas de las sondas y la prueba con propano. No hay registro del cambio. El taller advierte que P1000 significa que faltan monitores por correr, así que podrían aparecer otros códigos.
+La falla se confirmó con las gráficas de las sondas y la prueba con propano. El video no muestra el cambio. El autor advierte que P1000 significa que faltan monitores por correr, así que podrían aparecer otros códigos.
+
+## Fuente
+
+Video de ScannerDanner: *Diagnosing a catalyst efficiency code (P0420 or P0430)*. <https://www.youtube.com/watch?v=vyVnhCIMDnw>.

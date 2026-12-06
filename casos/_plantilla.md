@@ -62,3 +62,7 @@
 ## Verificación
 
 <!-- Cómo se confirmó: kilómetros recorridos sin que volviera el código, monitores completos, datos en vivo después de la reparación. -->
+
+## Fuente
+
+<!-- Quién lo diagnosticó: taller propio, mecánico, el dueño con ayuda de Claude, etc. -->

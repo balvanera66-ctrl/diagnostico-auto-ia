@@ -46,4 +46,8 @@ Cableado del sensor del árbol de levas dañado por el calor, con contacto inter
 
 ## Verificación
 
-La falla en el cable se ve con el multímetro al moverlo. No hay prueba registrada después de la reparación. El taller dice que lo mismo pasa con el sensor del cigüeñal.
+La falla en el cable se ve con el multímetro al moverlo. El video no muestra el auto después de la reparación. El taller dice que lo mismo pasa con el sensor del cigüeñal.
+
+## Fuente
+
+Video de Mecánica Casera MX: *DTC P0340 (a veces no es el sensor)*. <https://www.youtube.com/watch?v=IMbwVPuFBhQ>.

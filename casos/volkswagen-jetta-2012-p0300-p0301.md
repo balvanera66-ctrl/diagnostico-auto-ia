@@ -50,3 +50,7 @@ Cable de bujía del cilindro 1 dañado, que entregaba una chispa débil.
 ## Verificación
 
 Con el cable nuevo, el contador de fallos del cilindro 1 quedó en 0.
+
+## Fuente
+
+Video de Eli TheOBDTech: *(VW Jetta) Diagnosing a P0300 and P0301 misfires codes*. <https://www.youtube.com/watch?v=W0cgzlsj7yU>.

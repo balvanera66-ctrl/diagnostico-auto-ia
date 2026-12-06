@@ -49,3 +49,7 @@ Inyectores de inyección directa de los cilindros 2 y 3 que entregaban combustib
 ## Verificación
 
 Con los inyectores cambiados, los ajustes de combustible bajaron a lo normal y la luz no volvió.
+
+## Fuente
+
+Video de Ravi Fix: *How to troubleshoot P0172 system too rich fault in a GDI engine. Toyota C-HR*. <https://www.youtube.com/watch?v=KK0Zlr9Z8lo>.
