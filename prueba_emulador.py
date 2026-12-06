@@ -83,6 +83,58 @@ assert m06["fallos_por_cilindro"] == {"1": {"promedio_ultimos_10_ciclos": 0, "ci
 cat = m06["pruebas"][obd.commands.MONITOR_CATALYST_B1.desc][0]
 assert cat["resultado"] == "FALLA" and cat["prueba"] == "Prueba del fabricante 0x91", m06
 
+# Adaptador que se desconecta a medio camino: python-OBD devuelve una respuesta vacía sin error
+class AdaptadorCaido:
+    def supports(self, cmd):
+        return True
+
+    def query(self, cmd):
+        return OBDResponse()  # vacía
+
+    def is_connected(self):
+        return False
+
+
+rpm_ok = OBDResponse()
+rpm_ok.value, rpm_ok.messages = 800 * obd.Unit.rpm, ["simulado"]
+
+
+class AdaptadorBien(AdaptadorCaido):
+    def query(self, cmd):
+        return rpm_ok
+
+    def is_connected(self):
+        return True
+
+
+# se cae y al reconectar responde: la lectura sale bien en vez de "no soportado"
+conexiones = iter([AdaptadorCaido(), AdaptadorCaido(), AdaptadorBien()])
+m._conexion = lambda: next(conexiones)
+assert m._leer("RPM") == 800 * obd.Unit.rpm
+
+
+# se cae y no se puede reconectar: error claro en vez de datos vacíos
+def _sin_adaptador():
+    raise RuntimeError("No se pudo conectar al adaptador")
+
+
+conexiones = iter([AdaptadorCaido(), AdaptadorCaido()])
+m._conexion = lambda: next(conexiones, None) or _sin_adaptador()
+try:
+    m._leer("RPM")
+    raise AssertionError("debió avisar que se perdió la conexión")
+except RuntimeError as e:
+    assert "Se perdió la conexión" in str(e), e
+
+# reconecta pero se vuelve a caer: también error claro
+m._conexion = lambda: AdaptadorCaido()
+try:
+    m.leer_codigos_falla()
+    raise AssertionError("debió avisar que se perdió la conexión")
+except RuntimeError as e:
+    assert "otra vez" in str(e), e
+m._conexion = real
+
 for nombre, r in [("conexion", info), ("fallas", fallas), ("en vivo", vivo), ("freeze frame", ff), ("grabacion", grab), ("modo 06 simulado", m06)]:
     print(f"--- {nombre}\n{json.dumps(r, indent=2, ensure_ascii=False, default=str)}")
 print("OK: todas las herramientas respondieron")
