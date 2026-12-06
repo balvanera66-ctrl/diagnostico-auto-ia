@@ -6,7 +6,7 @@ Busca el código con Ctrl+F (o lee la sección del sistema). Las citas **[F…]*
 
 **Lo que más se repara, en orden** **[F7]**: catalizador, sonda O2, bobinas y bujías, MAF, tapa del tanque, válvula de purga del EVAP, bobinas, inyectores, termostato y reprogramación de la computadora. Antes de culpar a una pieza cara, descarta las de esta lista que sean más baratas.
 
-**Circuito "bajo" o "alto"** (*Low / High*): casi siempre significa un cable cortado o en corto, un conector suelto o el sensor muerto, no una falla del sistema que mide. Revisa primero el conector y el cableado.
+**Circuito "bajo" o "alto"** (*Low / High*): casi siempre significa un cable cortado o en corto, un conector suelto o el sensor muerto, no una falla del sistema que mide. Revisa primero el conector y el cableado: ver [sensores con multímetro](pruebas.md#sensores-con-multímetro).
 
 ## Mezcla y combustible
 

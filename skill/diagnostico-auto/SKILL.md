@@ -16,7 +16,7 @@ Lo que más ayuda, en orden: marca, modelo, año y motor · síntomas (qué nota
 
 ### 2. Lee el auto
 **Con el conector `diagnostico-obd`:**
-- `estado_conexion`: confirma la conexión y el voltaje. Con el motor apagado, menos de 12.2 V es batería baja, y eso genera códigos falsos, sobre todo los U y los P06xx.
+- `estado_conexion`: confirma la conexión y el voltaje. Con el motor apagado, menos de 12.2 V es batería baja, y eso genera códigos falsos, sobre todo los U y los P06xx. Si no conecta, sigue [si el escáner no conecta](referencias/otros-escaneres.md#si-el-escáner-no-conecta).
 - `leer_codigos_falla`: códigos guardados, pendientes, luz MIL y monitores.
 - `leer_freeze_frame`: en qué condiciones apareció la falla (frío o caliente, rpm, carga). Ayuda a reproducirla.
 - `leer_datos_en_vivo`: con el motor caliente en ralentí. Repítela a 2500 rpm si hace falta comparar.

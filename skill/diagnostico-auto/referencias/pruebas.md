@@ -12,6 +12,7 @@ Cada prueba dice quién la puede hacer: **🔧 Tú** (el dueño, con herramienta
 | [Limpieza del MAF](#limpieza-del-maf) | Mezcla pobre o P0101 por un MAF sucio | 🔧 |
 | [Limpieza del cuerpo de aceleración](#limpieza-del-cuerpo-de-aceleración) | Ralentí bajo o inestable | 🔧 |
 | [Sensores de temperatura en frío](#sensores-de-temperatura-en-frío) | Descubrir un sensor que miente | 🔧 |
+| [Sensores con multímetro](#sensores-con-multímetro) | Saber si un sensor, su cableado o su conector tiene la culpa de un código de circuito | 🔧 / 🏪 |
 | [Vacío del motor](#vacío-del-motor) | Ver si los cilindros sellan bien, sin desarmar | 🔧 / 🏪 |
 | [Compresión](#compresión) | Confirmar una causa mecánica (anillos, válvulas, junta) | 🏪 |
 | [Presión de combustible](#presión-de-combustible) | Bomba, filtro, regulador o inyectores | 🏪 |
@@ -87,6 +88,33 @@ Las pruebas de sonda O2, catalizador y ralentí con el escáner están en [datos
 1. Deja el auto parado toda la noche.
 2. Antes de arrancar, con la llave en ON, compara en el escáner `COOLANT_TEMP`, `INTAKE_TEMP` y `AMBIANT_AIR_TEMP`.
 3. Deben estar casi iguales (±5 °C). Si uno está muy distinto, ese sensor está mal o su cableado tiene un problema.
+
+## Sensores con multímetro
+
+**Para qué:** ante un código de circuito "bajo", "alto" o "sin señal", saber si falla el sensor o lo que le llega. Primero compara el dato en vivo con la realidad (temperatura, posición del pedal); después mide en el conector.
+**Necesitas:** multímetro digital y, de preferencia, el diagrama del auto. Mide por detrás del conector, sin perforar los cables.
+
+**Regla de los tres cables:** casi todos los sensores de la computadora tienen una **referencia de 5 V**, una **tierra** y una **señal**. Con la llave en ON y el sensor conectado:
+- **No hay 5 V en la referencia:** cable cortado o un sensor en corto que tumba la referencia de todos (P0641/P0651). No es el sensor que estás midiendo.
+- **Hay 5 V, la tierra está bien y la señal no se mueve:** es el sensor.
+- **La señal aparece y desaparece al mover el arnés:** es el conector o el cable.
+
+| Sensor | Qué medir | Valor normal (aproximado) | Quién |
+|---|---|---|---|
+| Temperatura del motor (ECT) y del aire (IAT, MAT) | Resistencia del sensor desconectado, o la señal conectado | En frío (unos 20 °C): 2–3 kΩ. Caliente (unos 85 °C): 200–400 Ω. Baja de forma pareja al calentar. Con un secador de pelo en la punta del IAT, la resistencia debe bajar sin saltos **[F21]** | 🔧 |
+| Acelerador (TPS) | Señal al abrir despacio la mariposa, llave en ON, motor apagado | Cerrado: 0.4–1 V. Abierto a fondo: 4–4.7 V. Sube parejo, sin caídas ni saltos | 🔧 |
+| Pedal del acelerador (APP) | Las dos señales del pedal | Las dos suben parejas al pisar; una suele ser la mitad de la otra o ir al revés, según la marca | 🏪 |
+| Presión del múltiple (MAP) | Señal con la llave en ON y en ralentí | Llave en ON: 4–4.8 V a nivel del mar (menos en altura). Ralentí: 1–1.5 V. Con una bomba de vacío manual, el voltaje baja al subir el vacío | 🔧 |
+| Caudal de aire (MAF) | Mejor con el escáner (g/s) | Ver [datos en vivo](datos-en-vivo.md): unos 1 g/s por litro de cilindrada en ralentí, y sube al acelerar | 🔧 |
+| Sonda O2 delantera (de zirconio) | Señal con el motor caliente, a 2500 rpm | Oscila entre 0.1 y 0.9 V varias veces por segundo. Las de banda ancha (A/F) no se miden así: usa el escáner | 🔧 |
+| Cigüeñal y árbol de levas, inductivo (2 cables) | Resistencia y voltaje alterno al dar marcha | Resistencia de unos cientos a 1500 Ω según el sensor; al dar marcha, voltaje alterno que sube con las rpm | 🏪 |
+| Cigüeñal y árbol de levas, de efecto Hall (3 cables) | Referencia, tierra y señal | Referencia de 5 o 12 V. Al girar el motor a mano despacio, la señal salta entre 0 V y la referencia. Fuera del motor, pasarle un metal o un imán por la punta cambia la señal **[F21]** | 🏪 |
+| Detonación (KS) | Conector, tierra del sensor y par de apriete | Casi todos son piezoeléctricos: no se prueban por resistencia. Revisar el conector, que no haya continuidad del cable al cuerpo del motor y que esté apretado al par de fábrica. Para ver la señal hace falta un osciloscopio | 🏪 |
+| Presión de aceite (OPS) | Manómetro mecánico en el lugar del sensor | Depende del motor; regla de taller: unos 10 psi por cada 1000 rpm con el motor caliente. Si el manómetro marca bien y el foco se enciende, es el sensor **[F21]** | 🏪 |
+| Velocidad de rueda (ABS) y del vehículo (VSS) | Comparar las velocidades de las ruedas en el escáner | Todas iguales al ir derecho. Si uno marca 0 o salta, revisar ese sensor, su cable y el anillo dentado. Los inductivos miden de unos cientos a 2000 Ω | 🔧 / 🏪 |
+| Presión del tanque (FTP) | Señal con la tapa del tanque abierta | Con la tapa abierta, el escáner debe marcar 0 de presión (unos 2.5 V en muchos modelos) | 🔧 |
+
+Los valores exactos cambian por marca y motor; si hay un dato de fábrica, ese manda. En internet circulan tablas con valores equivocados (por ejemplo, 50 Ω para el sensor de temperatura a 80 °C): si una medición no cuadra, compárala con otro auto igual o con el manual.
 
 ## Vacío del motor
 
