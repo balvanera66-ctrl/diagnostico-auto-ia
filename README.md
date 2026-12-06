@@ -126,3 +126,4 @@ Esta herramienta orienta el diagnóstico; no reemplaza a un mecánico. Las falla
 ## Licencia
 
 [MIT](LICENSE)
+[![M8ven Score](https://m8ven.ai/badge/mcp/balvanera66-ctrl-diagnostico-auto-ia-vjm4vs?v=5ece0d1b12efb54f469b1cd90344fd8e)](https://m8ven.ai/mcp/balvanera66-ctrl-diagnostico-auto-ia-vjm4vs?s=readme)
