@@ -1,6 +1,6 @@
 # Nissan
 
-Fallas típicas reportadas en talleres. Todas están **sin verificar** con casos del proyecto: úsalas para ordenar sospechas y confírmalas con pruebas.
+Fallas típicas reportadas en talleres. Salvo las marcadas como **Confirmado**, están **sin verificar** con casos del proyecto: úsalas para ordenar sospechas y confírmalas con pruebas.
 
 ## Generales de la marca
 
@@ -24,6 +24,12 @@ Fallas típicas reportadas en talleres. Todas están **sin verificar** con casos
 | Código o síntoma | Causa típica | Cómo confirmarla | Estado |
 |---|---|---|---|
 | Se apaga en caliente y no arranca hasta enfriarse (versiones con distribuidor) | Sensor de posición dentro del distribuidor | Ver si el tacómetro marca rpm al dar marcha cuando falla; si marca 0, el sensor no envía señal | Sin verificar |
+
+## Sentra (2013–2018, 4 cilindros)
+
+| Código o síntoma | Causa típica | Cómo confirmarla | Estado |
+|---|---|---|---|
+| P0171 con ralentí alto (unas 1000 rpm) | La manguera de vacío pequeña junto al cuerpo de aceleración, que va al múltiple de admisión, se agrieta | Quitar la cubierta del motor y revisarla con el motor en marcha: se ven las grietas y se oye la succión | Confirmado: [caso](../../../casos/nissan-sentra-2017-p0171.md) |
 
 ## Datos oficiales (NHTSA)
 

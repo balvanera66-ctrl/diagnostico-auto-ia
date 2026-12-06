@@ -100,7 +100,7 @@ Lee el archivo que corresponda **antes** de interpretar; la tabla dice cuándo. 
 | Archivo | Léelo cuando… |
 |---|---|
 | [referencias/codigos.md](referencias/codigos.md) | Hay códigos de falla: estructura de los códigos, **combinaciones con causa común** y atajos de las fallas más frecuentes. |
-| [referencias/codigos-comunes.md](referencias/codigos-comunes.md) | Hay un código concreto: qué significa, causas en orden, la prueba clave y el veredicto más probable de unos 45 códigos comunes. |
+| [referencias/codigos-comunes.md](referencias/codigos-comunes.md) | Hay un código concreto: qué significa, causas en orden, la prueba clave y el veredicto más probable de más de 100 códigos comunes, incluidos transmisión automática (P07xx) y comunicación entre módulos (U0xxx). |
 | [referencias/datos-en-vivo.md](referencias/datos-en-vivo.md) | Hay datos en vivo, freeze frame, grabaciones o modo 06: valores normales, cómo grabar y cómo leer las pruebas internas. |
 | [referencias/sintomas.md](referencias/sintomas.md) | No hay escáner, no hay códigos, o el problema es de un sistema que el OBD2 no vigila: no arranca, se calienta, humo, olores, fugas, ruidos, vibración, consumo alto, pierde fuerza, luces del tablero. |
 | [referencias/pruebas.md](referencias/pruebas.md) | Vas a pedir una prueba: cómo hacerla paso a paso, qué valores esperar, cuidados de seguridad y si la hace el dueño o el taller. |

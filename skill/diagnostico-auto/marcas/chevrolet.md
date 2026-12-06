@@ -1,6 +1,6 @@
 # Chevrolet
 
-Fallas típicas reportadas en talleres. Todas están **sin verificar** con casos del proyecto: úsalas para ordenar sospechas y confírmalas con pruebas.
+Fallas típicas reportadas en talleres. Salvo las marcadas como **Confirmado**, están **sin verificar** con casos del proyecto: úsalas para ordenar sospechas y confírmalas con pruebas.
 
 ## Aveo (2008–2017, 1.6 L 4 cilindros)
 
@@ -14,6 +14,36 @@ Fallas típicas reportadas en talleres. Todas están **sin verificar** con casos
 **Notas del modelo:**
 - La mayoría de las versiones mide la carga con un **sensor MAP** y no con un MAF. Si no aparece el dato `MAF`, es normal: guíate por `INTAKE_PRESSURE`.
 - El motor usa **banda de distribución**. Si el auto se apagó de golpe y no vuelve a arrancar, revisa la banda antes de dar marcha muchas veces.
+
+## Spark (motor de 4 cilindros, bobina doble)
+
+| Código o síntoma | Causa típica | Cómo confirmarla | Estado |
+|---|---|---|---|
+| P0302 (u otro P030x), tironeo | Bobina con un devanado dañado: una de sus dos salidas (1-4 o 2-3) deja de dar chispa | Compresión pareja; lámpara de chispa sin chispa en ese cilindro; en el conector de la bobina llegan alimentación y pulsos. Si llegan los pulsos y no sale chispa, es la bobina | Confirmado: [caso](../../../casos/chevrolet-spark-p0302.md) |
+
+## Sonic (1.6 L)
+
+| Código o síntoma | Causa típica | Cómo confirmarla | Estado |
+|---|---|---|---|
+| P0335, tarda en arrancar, tacómetro en 0 rpm con el motor en marcha | Sensor de posición del cigüeñal sin señal | Con la llave en ON, en el conector llegan 5 V y tierra; al dar marcha no hay pulsos | Confirmado: [caso](../../../casos/chevrolet-sonic-16-p0335.md) |
+
+## Malibu
+
+| Código o síntoma | Causa típica | Cómo confirmarla | Estado |
+|---|---|---|---|
+| P0340 que sigue después de cambiar el sensor | Cables del sensor del árbol de levas derretidos por el calor del motor | Medir los 5 V y la tierra en el conector moviendo el arnés: si el voltaje salta, es el cable | Confirmado: [caso](../../../casos/chevrolet-malibu-p0340.md) |
+
+## Tracker / Trax (1.8 L)
+
+| Código o síntoma | Causa típica | Cómo confirmarla | Estado |
+|---|---|---|---|
+| P0171 | Válvula PCV que deja pasar aire de más | En datos en vivo, el MAF medido queda muy por debajo del calculado. Tapar la entrada de la PCV en la admisión: si los dos valores se igualan, es la PCV. Una pista: al sacar la varilla del aceite se oye succión y el motor cambia | Confirmado: [caso](../../../casos/chevrolet-tracker-18-p0171.md) |
+
+## Silverado 1500 (2014–2018)
+
+| Código o síntoma | Causa típica | Cómo confirmarla | Estado |
+|---|---|---|---|
+| P0128 | Termostato trabado abierto | El motor no llega a unos 90 °C en datos en vivo; un termómetro infrarrojo en la manguera superior del radiador marca lo mismo (el sensor está bien) | Confirmado: [caso](../../../casos/chevrolet-silverado-2014-2018-p0128.md) |
 
 ## Datos oficiales (NHTSA)
 

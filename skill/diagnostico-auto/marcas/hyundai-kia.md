@@ -31,6 +31,12 @@ Datos de la NHTSA (mercado de EE. UU.), consultados el 1 de diciembre de 2026. L
 | 21V260000 | 2017–2018 (2.0 Nu MPI) | Partículas que se pegan dentro de la bomba de aceite y la hacen fallar | Luz de presión de aceite, ruido de motor, daño de motor; se puede apagar |
 | 20V750000 | 2014–2015 | Puede producirse un incendio en el compartimiento del motor | Olor a quemado o humo del cofre: detenerse de inmediato |
 
+## Hyundai Sonata (2011, 2.4 L)
+
+| Código o síntoma | Causa típica | Cómo confirmarla | Estado |
+|---|---|---|---|
+| P0442 / P0456 que siguen después de cambiar la tapa y las válvulas del EVAP; olor a gasolina | La brida plástica de la bomba de combustible se agrieta porque el anillo de traba metálico se oxida | Prueba de humo en el cánister; después, por la tapa bajo el asiento trasero, agua con jabón en la brida con el tanque a muy baja presión: si hay burbujas, está ahí | Confirmado: [caso](../../../casos/hyundai-sonata-2011-p0442-p0456.md) |
+
 ## Boletines del fabricante (NHTSA)
 
 Boletines técnicos, campañas de servicio y extensiones de garantía que el fabricante envió a la NHTSA **[F20]** (ver [fuentes](../referencias/fuentes.md)). Las **extensiones de garantía son programas de EE. UU.**: en otros países pregunta en la agencia con el VIN si aplican. La información técnica (qué falla, con qué código y cómo se repara) sirve en cualquier país.

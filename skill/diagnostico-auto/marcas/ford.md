@@ -24,6 +24,7 @@ Datos de la NHTSA (mercado de EE. UU.), consultados el 1 de diciembre de 2026. L
 |---|---|---|---|
 | Automático que tiembla, patina o duda al arrancar | Transmisión de doble embrague (PowerShift) | Diagnóstico con escáner del módulo de transmisión (🏪) | Fuente oficial **[F20: 10164604, 10199780]** (ver boletines abajo) |
 | Se apaga andando y no vuelve a arrancar (motor 2.0) | Válvula de purga del canister (EVAP) defectuosa | Ver llamado 18V735000 | Fuente oficial **[F4: 18V735000]** |
+| P0087, arranque largo, rpm que se disparan al encender, sin fuerza (2.0 inyección directa) | Bomba de combustible de alta presión, montada sobre el motor | Presión del riel real muy por debajo de la deseada en datos en vivo | Confirmado: [caso](../../../casos/ford-focus-2014-p0087.md) |
 
 **Llamados a revisión [F4]:**
 
@@ -33,6 +34,12 @@ Datos de la NHTSA (mercado de EE. UU.), consultados el 1 de diciembre de 2026. L
 | 26V369000 | 2012–2018 | Autos que recibieron mal la reparación del 18V735000 | Lo mismo: el motor se apaga de repente |
 | 23V905000 | 2016–2018 | Puede fallar la banda de la bomba de aceite o su tensor | Pérdida de presión de aceite (luz de aceite), el motor se apaga y se pierde la asistencia de freno |
 | 18V845000 | 2016–2018 (1.0 turbo, manual de 6) | El embrague se puede fracturar y dañar la transmisión | Falla del embrague, fuga de líquido de transmisión; riesgo de incendio |
+
+## Expedition y F-150 con motor 5.4 L V8
+
+| Código o síntoma | Causa típica | Cómo confirmarla | Estado |
+|---|---|---|---|
+| P0171 y P0174 juntos | Junta del múltiple de admisión con fuga (los sellos de goma cierran mejor en caliente) | Ajustes de +20 % o más en ralentí que bajan a 0 % a 3000 rpm y mejoran al calentar el motor. Rociar agua en las juntas de la admisión: donde el motor falla, está la fuga. Confirmar con prueba de humo | Confirmado: [caso](../../../casos/ford-expedition-2004-p0171-p0174.md) |
 
 ## Boletines del fabricante (NHTSA)
 
