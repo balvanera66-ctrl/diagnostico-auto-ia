@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: caso-sonic-p0335
+expected_outcome: |
+  Sensor de posición del cigüeñal sin señal (llegaban referencia y tierra).

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: caso-spark-p0302
+expected_outcome: |
+  Fallo de encendido del cilindro 2 por una bobina de encendido que no da chispa a ese cilindro (bujía, compresión, inyector y señal de la computadora estaban bien).

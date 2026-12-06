@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: caso-prizm-p0401
+expected_outcome: |
+  Modulador de vacío del EGR que no entregaba vacío; la válvula y sus conductos estaban bien.

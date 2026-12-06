@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: caso-ram1500-p0750
+expected_outcome: |
+  Bloque de solenoides dañado aunque medía normal; al intercambiar cables el código siguió al solenoide.
