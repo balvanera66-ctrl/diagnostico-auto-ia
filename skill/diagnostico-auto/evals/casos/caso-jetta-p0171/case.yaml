@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: caso-jetta-p0171
+expected_outcome: |
+  Válvula PCV dañada que dejaba entrar aire sin medir.

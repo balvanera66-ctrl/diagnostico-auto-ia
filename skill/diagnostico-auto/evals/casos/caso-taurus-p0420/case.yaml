@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: caso-taurus-p0420
+expected_outcome: |
+  Catalizador del banco 1 agotado; la sonda trasera copiaba a la delantera.
