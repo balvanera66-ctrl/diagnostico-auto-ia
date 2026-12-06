@@ -49,7 +49,3 @@ Conector de la PCM mal encajado después del trabajo de carrocería. Además, re
 ## Verificación
 
 El motor arrancó y todos los módulos se comunicaron. Señal útil de este modelo: con la PCM en línea, la luz check engine se enciende en cuanto se pone la llave en ON; si no se enciende, la PCM no está comunicando.
-
-## Fuente
-
-Video de Global Commerce CA: *Ford Transit T-250 U0100 No PCM communication! DON'T GET CAUGHT BY THIS! Applies to all vehicles!* <https://www.youtube.com/watch?v=SwQBuHHtstg>.

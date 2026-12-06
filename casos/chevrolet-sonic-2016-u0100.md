@@ -44,8 +44,4 @@ Terminal de tierra (de ojo) con falso contacto.
 
 ## Verificación
 
-El video dice que con la tierra reparada quedaron la dirección y la comunicación. Es un video corto: no muestra el escaneo después de la reparación.
-
-## Fuente
-
-Video de serví profesión automotriz NAva: *código u0100 pérdida de comunicación en módulos Sonic 2016*. <https://www.youtube.com/watch?v=S3Fe3ozJwJs>.
+Según el taller, con la tierra reparada quedaron la dirección y la comunicación. No hay escaneo registrado después de la reparación.

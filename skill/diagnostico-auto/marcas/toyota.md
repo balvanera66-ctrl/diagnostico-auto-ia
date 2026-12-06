@@ -1,12 +1,12 @@
 # Toyota
 
-Datos de la NHTSA (mercado de EE. UU.), consultados el 1 de diciembre de 2026. Los llamados se citan como **[F4: campaña]** y las quejas como **[F5]** (ver [fuentes](../referencias/fuentes.md)). Un llamado aplica solo a ciertos números de serie: el dueño lo confirma con su VIN en la agencia.
+Llamados a revisión y quejas de dueños del mercado de EE. UU., al 1 de diciembre de 2026. Un llamado aplica solo a ciertos números de serie: el dueño lo confirma con su VIN en la agencia.
 
 ## Corolla (2012–2019)
 
-**Quejas de dueños [F5]:** 1891. Las **bolsas de aire** concentran el 40 % de las quejas; el tren motriz (10 %), lo eléctrico (8 %) y el control de velocidad (8 %) quedan muy por debajo. Pocas quejas de motor: si hay una falla de motor, conviene buscar primero causas comunes (mantenimiento, sensores) antes que un defecto del modelo.
+**Quejas de dueños:** 1891. Las **bolsas de aire** concentran el 40 % de las quejas; el tren motriz (10 %), lo eléctrico (8 %) y el control de velocidad (8 %) quedan muy por debajo. Pocas quejas de motor: si hay una falla de motor, conviene buscar primero causas comunes (mantenimiento, sensores) antes que un defecto del modelo.
 
-**Llamados a revisión [F4]:**
+**Llamados a revisión:**
 
 | Campaña | Años | Qué falla | Qué notaría el dueño |
 |---|---|---|---|
@@ -17,7 +17,7 @@ Además hay **6 llamados de bolsas de aire** en estos años: si el auto tiene un
 
 ## Yaris (2012–2018)
 
-**Quejas de dueños [F5]:** solo 86 en siete años, el número más bajo de los modelos revisados. El 40 % son de bolsas de aire. No hay llamados de motor ni de transmisión en este periodo; sí **4 de bolsas de aire**.
+**Quejas de dueños:** solo 86 en siete años, el número más bajo de los modelos revisados. El 40 % son de bolsas de aire. No hay llamados de motor ni de transmisión en este periodo; sí **4 de bolsas de aire**.
 
 ## Camry (2005)
 
@@ -25,9 +25,9 @@ Además hay **6 llamados de bolsas de aire** en estos años: si el auto tiene un
 |---|---|---|---|
 | P0137 | Fuga del tubo de escape antes de la sonda trasera | Revisar el escape delante de la sonda B1S2; con la fuga reparada, la sonda vuelve a variar normal | Confirmado: [caso](../../../casos/toyota-camry-2005-p0137.md) |
 
-## Boletines del fabricante (NHTSA)
+## Boletines del fabricante
 
-Boletines técnicos, campañas de servicio y extensiones de garantía que el fabricante envió a la NHTSA **[F20]** (ver [fuentes](../referencias/fuentes.md)). Las **extensiones de garantía son programas de EE. UU.**: en otros países pregunta en la agencia con el VIN si aplican. La información técnica (qué falla, con qué código y cómo se repara) sirve en cualquier país.
+Boletines técnicos, campañas de servicio y extensiones de garantía del fabricante. Las **extensiones de garantía son programas de EE. UU.**: en otros países pregunta en la agencia con el VIN si aplican. La información técnica (qué falla, con qué código y cómo se repara) sirve en cualquier país.
 
 ### Corolla
 

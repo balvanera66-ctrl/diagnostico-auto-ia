@@ -46,8 +46,4 @@ Codo de la manguera de la PCV roto atrás del múltiple de admisión: entraba ai
 
 ## Verificación
 
-La fuga se ubicó con humo. El video no muestra la reparación ni el ralentí después de ella.
-
-## Fuente
-
-Video de Dotterer's Auto Service (Robert Dotterer): *2007 Dodge Ram 4.7l - High Idle - P0507*. <https://www.youtube.com/watch?v=TAHt0SlRuP0>.
+La fuga se ubicó con humo. No hay registro de la reparación ni del ralentí después de ella.

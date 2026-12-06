@@ -50,7 +50,3 @@ Bomba de combustible de alta presión que no levantaba presión.
 ## Verificación
 
 Con la bomba nueva, la presión real siguió a la deseada, el arranque fue normal y las rpm ya no se dispararon. Se borró el código y en la prueba de manejo la luz no volvió.
-
-## Fuente
-
-Video de L8R-HP: *2014 Ford Focus Low Fuel Pressure P0087 Fixed*. <https://www.youtube.com/watch?v=BiocKI4GCUE>. El video muestra los datos antes y después.

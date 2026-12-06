@@ -46,8 +46,4 @@ Modulador de vacío del EGR que no entregaba vacío al acelerar.
 
 ## Verificación
 
-El modulador se identificó con las pruebas. El video no muestra la reparación ni que el código no volviera.
-
-## Fuente
-
-Video de Gary Mijangos: *P0401 Toyota Corolla diagnosis testing EGR system*. <https://www.youtube.com/watch?v=UeGDiBMbHk0>.
+El modulador se identificó con las pruebas. No hay registro de la reparación ni de que el código no volviera.

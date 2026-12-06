@@ -45,8 +45,4 @@ Ducto de admisión rajado después del MAF.
 
 ## Verificación
 
-La rajadura se ubicó a la vista. El video no muestra la prueba después del cambio.
-
-## Fuente
-
-Video de Dos Tornillos y Una Tuerca: *Código P0171 Honda CR-V 2007 – Causa REAL y Cómo Repararlo Fácil (Motor 2.4)*. <https://www.youtube.com/watch?v=5AxiP3eoLns>.
+La rajadura se ubicó a la vista. No hay prueba registrada después del cambio.

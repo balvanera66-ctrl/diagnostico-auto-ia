@@ -47,8 +47,4 @@ Fuga en la brida plástica de la bomba de combustible, arriba del tanque. El ani
 
 ## Verificación
 
-La fuga se ubicó con humo y con burbujas. El video no muestra la reparación. El taller dice que es una falla común en autos con tanque y bomba de plástico y anillo de traba metálico, sobre todo donde se usa sal en las calles.
-
-## Fuente
-
-Video de South Main Auto LLC: *Hyundai Sonata - Parts Cannon Fail EVAP Leak*. <https://www.youtube.com/watch?v=kABvo_de9Gs>.
+La fuga se ubicó con humo y con burbujas. No hay registro de la reparación. El taller dice que es una falla común en autos con tanque y bomba de plástico y anillo de traba metálico, sobre todo donde se usa sal en las calles.

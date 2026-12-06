@@ -52,8 +52,4 @@ La junta inferior del múltiple de admisión fugaba de los dos lados. Sus sellos
 
 ## Verificación
 
-La prueba con agua y la de humo marcaron el mismo lugar. El video no muestra la reparación ni los datos después de ella.
-
-## Fuente
-
-Video de ScannerDanner (Paul Danner): *System Too Lean (P0171, P0174) - Vacuum Leak Quick Test - Ford 5.4*. <https://www.youtube.com/watch?v=h8rxpfRvHf8>.
+La prueba con agua y la de humo marcaron el mismo lugar. No hay registro de la reparación ni de los datos después de ella.

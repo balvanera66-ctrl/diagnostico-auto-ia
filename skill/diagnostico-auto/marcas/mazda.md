@@ -1,12 +1,12 @@
 # Mazda
 
-Datos de la NHTSA (mercado de EE. UU.), consultados el 1 de diciembre de 2026. Los llamados se citan como **[F4: campaña]** y las quejas como **[F5]** (ver [fuentes](../referencias/fuentes.md)). Un llamado aplica solo a ciertos números de serie: el dueño lo confirma con su VIN en la agencia.
+Llamados a revisión y quejas de dueños del mercado de EE. UU., al 1 de diciembre de 2026. Un llamado aplica solo a ciertos números de serie: el dueño lo confirma con su VIN en la agencia.
 
 ## Mazda3 (2012–2019)
 
-**Quejas de dueños [F5]:** 983, repartidas sin un sistema dominante: eléctrico 20 %, frenos 12 %, tren motriz 10 %, motor 10 %.
+**Quejas de dueños:** 983, repartidas sin un sistema dominante: eléctrico 20 %, frenos 12 %, tren motriz 10 %, motor 10 %.
 
-**Llamados a revisión [F4]** (todos pueden hacer que el motor se apague):
+**Llamados a revisión** (todos pueden hacer que el motor se apague):
 
 | Campaña | Años | Qué falla | Qué notaría el dueño |
 |---|---|---|---|
@@ -15,9 +15,9 @@ Datos de la NHTSA (mercado de EE. UU.), consultados el 1 de diciembre de 2026. L
 | 17V745000 | 2018 | Resorte de válvula de escape equivocado que puede romperse | El motor se apaga; si el resorte se rompe, es una reparación mecánica (🏪) |
 | 14V173000 | 2014 (motor 2.5 con frenado regenerativo) | Con lluvia fuerte o charcos profundos, la banda del alternador puede patinar y la computadora deja de cargar, creyendo que el sistema de carga falló | Después de lluvia: mala aceleración, se pierde la asistencia de dirección y el limpiaparabrisas, el motor se puede apagar |
 
-## Boletines del fabricante (NHTSA)
+## Boletines del fabricante
 
-Boletines técnicos, campañas de servicio y extensiones de garantía que el fabricante envió a la NHTSA **[F20]** (ver [fuentes](../referencias/fuentes.md)). Las **extensiones de garantía son programas de EE. UU.**: en otros países pregunta en la agencia con el VIN si aplican. La información técnica (qué falla, con qué código y cómo se repara) sirve en cualquier país.
+Boletines técnicos, campañas de servicio y extensiones de garantía del fabricante. Las **extensiones de garantía son programas de EE. UU.**: en otros países pregunta en la agencia con el VIN si aplican. La información técnica (qué falla, con qué código y cómo se repara) sirve en cualquier país.
 
 ### Mazda3
 

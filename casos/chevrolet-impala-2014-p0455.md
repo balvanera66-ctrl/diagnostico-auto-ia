@@ -45,8 +45,4 @@ Tapa del tanque genérica que no sellaba.
 
 ## Verificación
 
-La fuga se ubicó a la vista. El video no muestra la prueba después del cambio.
-
-## Fuente
-
-Video de Hidalgo Motors Co TV: *P0455: EVAP LARGE LEAK DETECTED FIXED FAST & EASY 2007-2017 CHEVY IMPALA - THIS IS HOW WE FIXED IT!* <https://www.youtube.com/watch?v=C4wf-OeUUqI>.
+La fuga se ubicó a la vista. No hay prueba registrada después del cambio.

@@ -46,15 +46,15 @@ Fallas típicas reportadas en talleres. Salvo las marcadas como **Confirmado**, 
 |---|---|---|---|
 | P0128 | Termostato trabado abierto | El motor no llega a unos 90 °C en datos en vivo; un termómetro infrarrojo en la manguera superior del radiador marca lo mismo (el sensor está bien) | Confirmado: [caso](../../../casos/chevrolet-silverado-2014-2018-p0128.md) |
 
-## Datos oficiales (NHTSA)
+## Llamados a revisión y quejas
 
-Datos de la NHTSA (mercado de EE. UU.), consultados el 1 de diciembre de 2026. Los llamados se citan como **[F4: campaña]** y las quejas como **[F5]** (ver [fuentes](../referencias/fuentes.md)). Un llamado aplica solo a ciertos números de serie: el dueño lo confirma con su VIN en la agencia.
+Llamados a revisión y quejas de dueños del mercado de EE. UU., al 1 de diciembre de 2026. Un llamado aplica solo a ciertos números de serie: el dueño lo confirma con su VIN en la agencia.
 
 ### Aveo (2008–2011 en EE. UU.)
 
-En EE. UU. el Aveo se vendió hasta 2011; los años 2012–2017 del Aveo latinoamericano no tienen datos en la NHTSA. Es probable que sea la misma generación, pero verifica que el motor coincida.
+En EE. UU. el Aveo se vendió hasta 2011; los años 2012–2017 del Aveo latinoamericano no tienen datos de llamados en EE. UU.. Es probable que sea la misma generación, pero verifica que el motor coincida.
 
-**Quejas [F5]:** 475. Eléctrico 26 %, bolsas de aire 21 %, motor 21 %.
+**Quejas:** 475. Eléctrico 26 %, bolsas de aire 21 %, motor 21 %.
 
 | Campaña | Años | Qué falla | Qué notaría el dueño |
 |---|---|---|---|
@@ -62,11 +62,11 @@ En EE. UU. el Aveo se vendió hasta 2011; los años 2012–2017 del Aveo latinoa
 
 ### Spark (2013–2019)
 
-**Quejas [F5]:** 501. Tren motriz 25 %, motor 21 %, eléctrico 19 %. Sin llamados de motor o transmisión en este periodo; sí **3 de bolsas de aire**.
+**Quejas:** 501. Tren motriz 25 %, motor 21 %, eléctrico 19 %. Sin llamados de motor o transmisión en este periodo; sí **3 de bolsas de aire**.
 
 ### Cruze (2011–2019)
 
-**Quejas [F5]:** 3730. El **motor** aparece en el 34 % de las quejas; después, eléctrico (20 %) y tren motriz (18 %). 83 quejas mencionan incendio.
+**Quejas:** 3730. El **motor** aparece en el 34 % de las quejas; después, eléctrico (20 %) y tren motriz (18 %). 83 quejas mencionan incendio.
 
 | Campaña | Años | Qué falla | Qué notaría el dueño |
 |---|---|---|---|
@@ -75,9 +75,9 @@ En EE. UU. el Aveo se vendió hasta 2011; los años 2012–2017 del Aveo latinoa
 
 Además hay **7 llamados de bolsas de aire** en estos años.
 
-## Boletines del fabricante (NHTSA)
+## Boletines del fabricante
 
-Boletines técnicos, campañas de servicio y extensiones de garantía que el fabricante envió a la NHTSA **[F20]** (ver [fuentes](../referencias/fuentes.md)). Las **extensiones de garantía son programas de EE. UU.**: en otros países pregunta en la agencia con el VIN si aplican. La información técnica (qué falla, con qué código y cómo se repara) sirve en cualquier país.
+Boletines técnicos, campañas de servicio y extensiones de garantía del fabricante. Las **extensiones de garantía son programas de EE. UU.**: en otros países pregunta en la agencia con el VIN si aplican. La información técnica (qué falla, con qué código y cómo se repara) sirve en cualquier país.
 
 ### Cruze
 

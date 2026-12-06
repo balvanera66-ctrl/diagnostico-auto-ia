@@ -1,16 +1,16 @@
 # Ford
 
-Datos de la NHTSA (mercado de EE. UU.), consultados el 1 de diciembre de 2026. Los llamados se citan como **[F4: campaña]** y las quejas como **[F5]** (ver [fuentes](../referencias/fuentes.md)). Un llamado aplica solo a ciertos números de serie: el dueño lo confirma con su VIN en la agencia.
+Llamados a revisión y quejas de dueños del mercado de EE. UU., al 1 de diciembre de 2026. Un llamado aplica solo a ciertos números de serie: el dueño lo confirma con su VIN en la agencia.
 
 ## Fiesta (2011–2019)
 
-**Quejas de dueños [F5]:** 3177. El **tren motriz** aparece en el **47 %** de las quejas, seguido del motor (16 %). La transmisión es, por lejos, el sistema más reportado del modelo.
+**Quejas de dueños:** 3177. El **tren motriz** aparece en el **47 %** de las quejas, seguido del motor (16 %). La transmisión es, por lejos, el sistema más reportado del modelo.
 
 | Código o síntoma | Causa típica | Cómo confirmarla | Estado |
 |---|---|---|---|
-| Automático que tiembla, patina o duda al arrancar | Transmisión automática de doble embrague (PowerShift): embragues o módulo de control | Diagnóstico con escáner que lea el módulo de transmisión, en agencia o taller de transmisiones (🏪) | Fuente oficial **[F20: 10164604, 10199780]** (ver boletines abajo) |
+| Automático que tiembla, patina o duda al arrancar | Transmisión automática de doble embrague (PowerShift): embragues o módulo de control | Diagnóstico con escáner que lea el módulo de transmisión, en agencia o taller de transmisiones (🏪) | Fuente oficial (boletines 10164604, 10199780) (ver boletines abajo) |
 
-**Llamados a revisión [F4]:**
+**Llamados a revisión:**
 
 | Campaña | Años | Qué falla | Qué notaría el dueño |
 |---|---|---|---|
@@ -18,15 +18,15 @@ Datos de la NHTSA (mercado de EE. UU.), consultados el 1 de diciembre de 2026. L
 
 ## Focus (2012–2018)
 
-**Quejas de dueños [F5]:** 12 562, el número más alto de los modelos revisados. El **tren motriz** aparece en el **49 %**; después, motor (17 %), dirección (13 %) y combustible (11 %).
+**Quejas de dueños:** 12 562, el número más alto de los modelos revisados. El **tren motriz** aparece en el **49 %**; después, motor (17 %), dirección (13 %) y combustible (11 %).
 
 | Código o síntoma | Causa típica | Cómo confirmarla | Estado |
 |---|---|---|---|
-| Automático que tiembla, patina o duda al arrancar | Transmisión de doble embrague (PowerShift) | Diagnóstico con escáner del módulo de transmisión (🏪) | Fuente oficial **[F20: 10164604, 10199780]** (ver boletines abajo) |
-| Se apaga andando y no vuelve a arrancar (motor 2.0) | Válvula de purga del canister (EVAP) defectuosa | Ver llamado 18V735000 | Fuente oficial **[F4: 18V735000]** |
+| Automático que tiembla, patina o duda al arrancar | Transmisión de doble embrague (PowerShift) | Diagnóstico con escáner del módulo de transmisión (🏪) | Fuente oficial (boletines 10164604, 10199780) (ver boletines abajo) |
+| Se apaga andando y no vuelve a arrancar (motor 2.0) | Válvula de purga del canister (EVAP) defectuosa | Ver llamado 18V735000 | Fuente oficial (llamado 18V735000) |
 | P0087, arranque largo, rpm que se disparan al encender, sin fuerza (2.0 inyección directa) | Bomba de combustible de alta presión, montada sobre el motor | Presión del riel real muy por debajo de la deseada en datos en vivo | Confirmado: [caso](../../../casos/ford-focus-2014-p0087.md) |
 
-**Llamados a revisión [F4]:**
+**Llamados a revisión:**
 
 | Campaña | Años | Qué falla | Qué notaría el dueño |
 |---|---|---|---|
@@ -53,9 +53,9 @@ Datos de la NHTSA (mercado de EE. UU.), consultados el 1 de diciembre de 2026. L
 |---|---|---|---|
 | U0100 y no da marcha, sobre todo después de trabajos de carrocería | Conector de la PCM mal encajado · humedad en la caja de fusibles | Con la llave en ON, la luz check engine debe encenderse al instante; si no, la PCM no comunica. Revisar que su conector esté bien encajado | Confirmado: [caso](../../../casos/ford-transit-u0100.md) |
 
-## Boletines del fabricante (NHTSA)
+## Boletines del fabricante
 
-Boletines técnicos, campañas de servicio y extensiones de garantía que el fabricante envió a la NHTSA **[F20]** (ver [fuentes](../referencias/fuentes.md)). Las **extensiones de garantía son programas de EE. UU.**: en otros países pregunta en la agencia con el VIN si aplican. La información técnica (qué falla, con qué código y cómo se repara) sirve en cualquier país.
+Boletines técnicos, campañas de servicio y extensiones de garantía del fabricante. Las **extensiones de garantía son programas de EE. UU.**: en otros países pregunta en la agencia con el VIN si aplican. La información técnica (qué falla, con qué código y cómo se repara) sirve en cualquier país.
 
 ### Fiesta y Focus con transmisión DPS6 (PowerShift)
 

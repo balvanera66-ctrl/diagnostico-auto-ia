@@ -47,7 +47,3 @@ Bloque de solenoides de la transmisión dañado.
 ## Verificación
 
 Con el bloque nuevo, el dueño manejó el Jeep una semana en carretera de montaña sin fallas.
-
-## Fuente
-
-Video de Codemans auto: *This is How to Fix Code P0750 LR Solenoid Circuit Jeep Wrangler JK*. <https://www.youtube.com/watch?v=B4WkIaWSynQ>.

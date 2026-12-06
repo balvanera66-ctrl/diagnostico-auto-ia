@@ -47,8 +47,4 @@ Engranes (sprockets) de distribución variable dañados, con el seguro interno g
 
 ## Verificación
 
-Con los engranes nuevos se acabó el traqueteo al arrancar (el video compara el sonido antes y después). El autor recomienda empezar por aceite y filtro nuevos, y sospechar de los engranes si hay traqueteo al arrancar en frío. Menciona un boletín de GM sobre el canal de aceite plástico del engrane.
-
-## Fuente
-
-Video de Mr95Kenny: *Chevy Cruze 1.8 P0011 P0016 VVT Sprocket, Solenoid, Sensor fix*. <https://www.youtube.com/watch?v=bflRYYFrFz8>.
+Con los engranes nuevos se acabó el traqueteo al arrancar (se comparó el sonido antes y después). El taller recomienda empezar por aceite y filtro nuevos, y sospechar de los engranes si hay traqueteo al arrancar en frío. Menciona un boletín de GM sobre el canal de aceite plástico del engrane.

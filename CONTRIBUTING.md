@@ -35,7 +35,6 @@ La carpeta [`skill/diagnostico-auto/`](skill/diagnostico-auto/) es lo que Claude
 | `referencias/pruebas.md` | Pruebas paso a paso: qué se necesita, pasos, cómo leer el resultado y cuidados. |
 | `referencias/escaner-o-mecanico.md` | Qué se resuelve con el escáner y qué va al mecánico. |
 | `referencias/otros-escaneres.md` | Nombres y unidades de otros escáneres. |
-| `referencias/fuentes.md` | Lista numerada de fuentes ([F1], [F2]…) que respaldan los datos. |
 | `marcas/<marca>.md` | Fallas típicas por modelo. Lee [`marcas/README.md`](skill/diagnostico-auto/marcas/README.md) para el formato y los estados ("sin verificar" / "confirmado"). |
 
 Puedes agregar:
@@ -48,7 +47,6 @@ Puedes agregar:
 Reglas:
 - Escribe en español claro, como se lo explicarías a un cliente del taller.
 - Solo información que hayas comprobado o que venga de una fuente confiable (agencia de gobierno, fabricante, manual de taller, boletín técnico).
-- **Cita la fuente**: agrégala en `referencias/fuentes.md` con el siguiente número libre y márcala en el texto como **[F4]**, **[F5]**… Lo que no tenga fuente se marca como "conocimiento general de taller".
 - Pon cada cosa en su archivo. Si agregas un archivo nuevo, enlázalo desde la tabla "Archivos de referencia" de `SKILL.md`, para que Claude sepa cuándo leerlo.
 - Las pruebas automáticas revisan que los enlaces de la skill no estén rotos.
 

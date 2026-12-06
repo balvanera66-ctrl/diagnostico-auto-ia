@@ -45,8 +45,4 @@ Manguera de vacío agrietada junto al cuerpo de aceleración: entraba aire sin p
 
 ## Verificación
 
-La fuga se veía y se oía. El video dice que con la manguera nueva se acaba la falla, pero no muestra la prueba después de la reparación. Según el taller, esta falla se repite en los Sentra de 2013 a 2018 más o menos.
-
-## Fuente
-
-Video de RV Automotriz: *Solution to code p0171 Sentra 2017*. <https://www.youtube.com/watch?v=iNBrCkslKlI>.
+La fuga se veía y se oía. Según el taller, con la manguera nueva se acaba la falla, pero no hay prueba registrada después de la reparación. Según el taller, esta falla se repite en los Sentra de 2013 a 2018 más o menos.

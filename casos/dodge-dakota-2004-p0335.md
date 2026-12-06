@@ -46,7 +46,3 @@ Falso contacto en el conector del sensor de posición del cigüeñal.
 ## Verificación
 
 Con el conector nuevo, la señal del cigüeñal aparecía de inmediato al dar marcha y el motor arrancaba al primer intento, varias veces seguidas.
-
-## Fuente
-
-Video de Mr Cheech Diagnostic Solutions: *2004 Dodge Dakota P0335 WON'T START/TAKES A LONG TIME TO START CRANKSHAFT SENSOR*. <https://www.youtube.com/watch?v=K1Xqch1MDJk>.

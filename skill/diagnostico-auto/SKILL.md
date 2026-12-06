@@ -106,7 +106,6 @@ Lee el archivo que corresponda **antes** de interpretar; la tabla dice cuándo. 
 | [referencias/pruebas.md](referencias/pruebas.md) | Vas a pedir una prueba: cómo hacerla paso a paso, qué valores esperar, cuidados de seguridad y si la hace el dueño o el taller. |
 | [referencias/escaner-o-mecanico.md](referencias/escaner-o-mecanico.md) | Siempre, antes de dar el veredicto: qué ve y qué no ve el escáner, señales de falla mecánica y cómo armar el resumen para el mecánico. |
 | [referencias/otros-escaneres.md](referencias/otros-escaneres.md) | Los datos vienen copiados o fotografiados de otro escáner: equivalencias de nombres y unidades. |
-| [referencias/fuentes.md](referencias/fuentes.md) | Quieres saber de dónde sale un dato citado como [F1], [F2]… |
 | [marcas/](marcas/) | Sabes la marca del auto: abre su archivo (por ejemplo `marcas/nissan.md`; Hyundai y Kia están juntas en `marcas/hyundai-kia.md`), si existe, para ver las fallas típicas, los llamados a revisión y las quejas de sus modelos. |
 
 ## Reglas

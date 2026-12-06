@@ -3,7 +3,7 @@
 ## Auto
 
 - **Marca y modelo:** Chevrolet Silverado 1500
-- **Año:** 2014–2018 (el video no dice el año exacto)
+- **Año:** 2014–2018 (año exacto desconocido)
 - **Motor:** —
 - **Transmisión:** —
 - **Kilometraje:** —
@@ -47,7 +47,3 @@ Termostato trabado abierto: el refrigerante circulaba por el radiador desde el a
 ## Verificación
 
 En la prueba de manejo el motor llegó a su temperatura normal y la luz no volvió a encender.
-
-## Fuente
-
-Video de Serhii Chernetskyi: *P0128 Coolant Thermostat Issue Chevrolet Silverado 1500 2014-2018 diagnosing, fixing. Real case*. <https://www.youtube.com/watch?v=YIrUqGfHC_M>. El video narra el diagnóstico, la reparación y la prueba de manejo.

@@ -50,7 +50,3 @@ Cable de alimentación de la TCM cortado dentro del arnés, al parecer por el go
 ## Verificación
 
 El escaneo después de la reparación muestra comunicación con la TCM y ningún código.
-
-## Fuente
-
-Video de JustWingingIt: *GMC Terrain Lost Communication with TCM: Diagnosing DTC U0101*. <https://www.youtube.com/watch?v=GwxK9rOFynM>.

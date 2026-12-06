@@ -46,8 +46,4 @@ Fusible del módulo del ABS fundido.
 
 ## Verificación
 
-Las luces de ABS y control de tracción no volvieron, y en la prueba de manejo el ABS y el control de tracción funcionaron. El autor aclara que no siempre es tan sencillo, pero que los fusibles son el primer paso.
-
-## Fuente
-
-Video de Boosted7761: *U0121 FIX! No Communication with ABS Module Chrysler 300, Dodge Charger, Magnum, Challenger and more*. <https://www.youtube.com/watch?v=uyMbYbH7X4o>.
+Las luces de ABS y control de tracción no volvieron, y en la prueba de manejo el ABS y el control de tracción funcionaron. El taller aclara que no siempre es tan sencillo, pero que los fusibles son el primer paso.
