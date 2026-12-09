@@ -50,6 +50,14 @@ Para qué sirven:
 
   Desde esta corrida, estos 5 casos ya pueden pasar a la skill.
 
+  **Tercera tanda (`--tag casos-nuevos-3`):** 4 casos que **todavía no están enlazados a la skill**. Son las primeras de Renault y Seat, y el primer "no arranca" con el auto identificado:
+  - Seat Ibiza 2007, no acelera (pedal del acelerador)
+  - Seat Ibiza 2012 P1545/P0123/P0223
+  - Renault Duster 2013, sensor de árbol de levas
+  - Renault Logan, gira pero no arranca
+
+  El del Seat Ibiza 2012 no muestra el auto reparado, solo la falla ubicada (ver el caso). Igual que las otras tandas: primero se corre la prueba y se anota el resultado, y después se pasan a `marcas/`.
+
 ## Cómo agregar un caso
 
 **Sin saber git:** abre un *issue* con la plantilla [**Compartir un caso real**](https://github.com/balvanera66-ctrl/diagnostico-auto-ia/issues/new?template=compartir-caso.yml) y completa el formulario. Alguien lo pasa a esta carpeta.
