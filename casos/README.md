@@ -58,6 +58,15 @@ Para qué sirven:
 
   El del Seat Ibiza 2012 no muestra el auto reparado, solo la falla ubicada (ver el caso). Igual que las otras tandas: primero se corre la prueba y se anota el resultado, y después se pasan a `marcas/`.
 
+  **Resultado de la prueba honesta (9 de diciembre de 2026, una corrida por caso, $1.84):**
+  - Con la skill y sin ella aprobaron 2 de 4. En promedio, la skill no marcó diferencia.
+  - **Renault Duster:** con la skill, 3 de 3; sin ella, 2 de 3. La respuesta sin la skill no pidió ver la señal del sensor de levas con osciloscopio.
+  - **Seat Ibiza 2012:** 3 de 3 en los dos brazos. Las dos respuestas pidieron medir la masa y el mando en el conector en lugar de cambiar otra vez el cuerpo.
+  - **Seat Ibiza 2007:** con la skill, 2 de 3; sin ella, 3 de 3. La respuesta con la skill pidió medir la masa en el pedal, pero no consideró una falla dentro de la computadora: solo sugirió revisar si le entró anticongelante al conector.
+  - **Renault Logan:** 2 de 3 en los dos brazos. Las dos respuestas pusieron la computadora como último paso, después del sensor de cigüeñal y los relés, y ninguna tomó como pista que no dejara borrar los códigos (la de sin la skill dijo que eso es normal si la falla sigue). No se cambió ningún criterio después de ver el resultado.
+
+  Desde esta corrida, estos 4 casos ya pueden pasar a la skill. Lo que le falta a la skill es lo que muestran el Logan y el Ibiza 2007: si con el cableado bueno falta una masa o un mando de la computadora, la culpable puede ser la computadora, y en algunas marcas (Renault) una computadora que no deja borrar códigos puede estar bloqueada.
+
 ## Cómo agregar un caso
 
 **Sin saber git:** abre un *issue* con la plantilla [**Compartir un caso real**](https://github.com/balvanera66-ctrl/diagnostico-auto-ia/issues/new?template=compartir-caso.yml) y completa el formulario. Alguien lo pasa a esta carpeta.
