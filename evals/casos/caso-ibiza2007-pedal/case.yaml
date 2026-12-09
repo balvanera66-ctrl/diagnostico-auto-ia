@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: caso-ibiza2007-pedal
+expected_outcome: |
+  Pista rota dentro de la computadora: no llegaba la masa de sensores al pedal del acelerador.

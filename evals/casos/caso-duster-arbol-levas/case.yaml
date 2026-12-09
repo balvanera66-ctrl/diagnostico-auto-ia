@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: caso-duster-arbol-levas
+expected_outcome: |
+  Una lámina de la rueda (reluctor) del árbol de levas estaba doblada; el sensor y su cableado estaban bien.
