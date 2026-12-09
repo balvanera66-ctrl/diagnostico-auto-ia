@@ -23,7 +23,9 @@ El check engine **parpadeando** es la excepción: es amarillo, pero se trata com
 | Ruido de giro sin que el motor se mueva, o rechinido | Motor de arranque o su engrane **[F19]** | — | 🏪 |
 | El motor gira normal pero no enciende | Sin combustible (nivel, bomba) · sin chispa · inmovilizador (la llave no es reconocida) · sensor del cigüeñal · motor ahogado | Revisa el nivel de gasolina primero. Fíjate si la luz de la llave o del candado parpadea (inmovilizador). Con la llave en ON, escucha si la bomba de combustible zumba unos segundos. No des marcha por mucho tiempo: descarga la batería | 🔧 → 🏪 |
 
-**Con escáner:** si al dar marcha el dato de RPM marca 0, el sensor del cigüeñal no da señal (P0335). Revisa también si hay un llamado a revisión por la bomba de combustible en [marcas/](../marcas/).
+**Con escáner:** si al dar marcha el dato de RPM marca 0, el sensor del cigüeñal no da señal (P0335).
+
+**Sin chispa y sin pulso de inyectores a la vez:** busca lo que comparten: rpm al dar marcha (sensor del cigüeñal), fusibles y relé principal, alimentaciones y masas de la computadora, e inmovilizador. Si todo está bien, sospecha de la computadora. En algunos Renault la computadora se bloquea para protegerse, y una pista es que no deja borrar los códigos ([caso](../../../casos/renault-logan-no-arranca.md)). Revisa también si hay un llamado a revisión por la bomba de combustible en [marcas/](../marcas/).
 
 ## Se calienta
 
