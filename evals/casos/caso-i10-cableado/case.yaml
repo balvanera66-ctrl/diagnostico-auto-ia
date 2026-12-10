@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: caso-i10-cableado
+expected_outcome: |
+  Empalmes y cables del arnés del motor podridos por agua y barro, y conectores sucios o flojos (sensor de cigüeñal, TPS, MAP). Se reparó el cableado; no se cambió ningún sensor ni la computadora.

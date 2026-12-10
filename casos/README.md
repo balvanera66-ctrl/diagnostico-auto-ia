@@ -75,6 +75,14 @@ Para qué sirven:
 
   En los dos Fiat y en el Peugeot P0123 el video no muestra una prueba en la calle, solo que los códigos se borraron y los datos en vivo después de la reparación (ver cada caso). Igual que las otras tandas: primero se corre la prueba y se anota el resultado, y después se pasan a `marcas/`.
 
+  **Quinta tanda (`--tag casos-nuevos-5`):** 4 casos de Hyundai y Kia que **todavía no están enlazados a la skill**:
+  - Kia Picanto 1.0 2016, ralentí inestable sin códigos (válvula del variador de escape)
+  - Kia Picanto 1.2 2018 C1622, dirección dura (cable del sensor de velocidad)
+  - Hyundai i10, TPS con entrada alta (cable de masa quebrado)
+  - Hyundai i10, se acelera solo o se apaga (arnés del motor podrido)
+
+  En el Picanto 2016 el video no muestra la prueba en la calle, y en el i10 que se apaga quedó sin reparar una fuga en el escape que afecta a la sonda (ver cada caso). Igual que las otras tandas: primero la prueba honesta, después `marcas/`.
+
 ## Cómo agregar un caso
 
 **Sin saber git:** abre un *issue* con la plantilla [**Compartir un caso real**](https://github.com/balvanera66-ctrl/diagnostico-auto-ia/issues/new?template=compartir-caso.yml) y completa el formulario. Alguien lo pasa a esta carpeta.

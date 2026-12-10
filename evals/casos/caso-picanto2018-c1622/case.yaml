@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: caso-picanto2018-c1622
+expected_outcome: |
+  El cable del sensor de velocidad de la rueda delantera derecha (el que lee la computadora del motor, sin ABS) estaba roto por un golpe; se reparó. El módulo de la dirección estaba bien.
