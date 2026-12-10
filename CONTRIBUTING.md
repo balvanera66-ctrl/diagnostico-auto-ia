@@ -8,7 +8,7 @@
 
 1. Instala el proyecto siguiendo el [README](README.md).
 2. Escanea tu auto con Claude.
-3. Agrega una fila en [COMPATIBILIDAD.md](COMPATIBILIDAD.md) con tu auto, tu adaptador y qué funcionó. Si no sabes usar git, abre un *issue* con esos datos y alguien lo agrega.
+3. Agrega una fila en [COMPATIBILIDAD.md](COMPATIBILIDAD.md) con tu auto, tu adaptador y qué funcionó. Si no sabes usar git, llena el formulario [Probé en mi auto](https://github.com/balvanera66-ctrl/diagnostico-auto-ia/issues/new?template=compatibilidad.yml) y alguien lo agrega.
 
 **No publiques tu VIN completo**: con los primeros 10 caracteres alcanza.
 
@@ -70,10 +70,7 @@ El conector es [`obd_mcp.py`](obd_mcp.py) y usa [python-OBD](https://github.com/
 
 ## Reportar un error
 
-Abre un *issue* con:
-- Auto (marca, modelo, año, motor) y adaptador.
-- Sistema operativo.
-- Lo que pediste y lo que pasó (copia el mensaje de error).
+Llena el formulario [Reportar un error](https://github.com/balvanera66-ctrl/diagnostico-auto-ia/issues/new?template=reportar-error.yml). Pide el auto y el adaptador, el sistema operativo, lo que pediste y lo que pasó (con el mensaje de error completo).
 
 ## Seguridad
 

@@ -1,0 +1,107 @@
+name: Probé en mi auto
+description: Cuenta qué funcionó del conector con tu auto y tu adaptador, para la tabla de compatibilidad.
+title: "[Compatibilidad] Marca Modelo Año"
+labels: ["compatibilidad"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ¡Gracias por probar! Con estos datos alguien agrega tu auto a [COMPATIBILIDAD.md](https://github.com/balvanera66-ctrl/diagnostico-auto-ia/blob/main/COMPATIBILIDAD.md).
+        No pongas el VIN completo (alcanza con los primeros 10 caracteres) ni la patente.
+  - type: input
+    id: auto
+    attributes:
+      label: Auto
+      description: Marca, modelo, año y motor.
+      placeholder: Nissan Versa 2015, 1.6 L
+    validations:
+      required: true
+  - type: input
+    id: adaptador
+    attributes:
+      label: Adaptador
+      description: Marca o modelo del ELM327, como dice la caja o el anuncio.
+      placeholder: ELM327 v1.5 genérico, Vgate iCar Pro, OBDLink MX+…
+    validations:
+      required: true
+  - type: dropdown
+    id: conexion
+    attributes:
+      label: Conexión
+      options:
+        - Bluetooth
+        - USB
+        - WiFi
+    validations:
+      required: true
+  - type: input
+    id: sistema
+    attributes:
+      label: Sistema operativo
+      placeholder: Windows 11, macOS 15, Ubuntu 24.04…
+  - type: input
+    id: protocolo
+    attributes:
+      label: Protocolo
+      description: El que muestra estado_conexion, si lo viste.
+      placeholder: ISO 15765-4 (CAN 11/500)
+  - type: dropdown
+    id: codigos
+    attributes:
+      label: Leer códigos
+      options:
+        - "✅ funciona"
+        - "⚠️ funciona a medias"
+        - "❌ no funciona"
+        - "— no lo probé"
+    validations:
+      required: true
+  - type: dropdown
+    id: vivo
+    attributes:
+      label: Datos en vivo
+      options:
+        - "✅ funciona"
+        - "⚠️ funciona a medias"
+        - "❌ no funciona"
+        - "— no lo probé"
+    validations:
+      required: true
+  - type: dropdown
+    id: freeze
+    attributes:
+      label: Freeze frame
+      options:
+        - "✅ funciona"
+        - "⚠️ funciona a medias"
+        - "❌ no funciona"
+        - "— no lo probé"
+    validations:
+      required: true
+  - type: dropdown
+    id: modo06
+    attributes:
+      label: Modo 06
+      options:
+        - "✅ funciona"
+        - "⚠️ funciona a medias"
+        - "❌ no funciona"
+        - "— no lo probé"
+    validations:
+      required: true
+  - type: dropdown
+    id: borrar
+    attributes:
+      label: Borrar códigos
+      options:
+        - "✅ funciona"
+        - "⚠️ funciona a medias"
+        - "❌ no funciona"
+        - "— no lo probé"
+    validations:
+      required: true
+  - type: textarea
+    id: notas
+    attributes:
+      label: Notas
+      description: Lo que no funcionó y el mensaje de error, datos que faltaban, o si el modo 06 mostró los fallos por cilindro.
