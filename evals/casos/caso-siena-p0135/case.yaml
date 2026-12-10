@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: caso-siena-p0135
+expected_outcome: |
+  El calentador interno de la sonda de oxígeno antes del catalizador estaba abierto; la computadora sí mandaba el calentador. Se cambió la sonda.

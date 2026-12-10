@@ -67,6 +67,14 @@ Para qué sirven:
 
   Desde esta corrida, estos 4 casos ya pueden pasar a la skill. Lo que le falta a la skill es lo que muestran el Logan y el Ibiza 2007: si con el cableado bueno falta una masa o un mando de la computadora, la culpable puede ser la computadora, y en algunas marcas (Renault) una computadora que no deja borrar códigos puede estar bloqueada.
 
+  **Cuarta tanda (`--tag casos-nuevos-4`):** 4 casos que **todavía no están enlazados a la skill**. Son los primeros de Peugeot y Fiat:
+  - Peugeot 206 1.4 2006, código del MAP (conector suelto y cable rozado)
+  - Peugeot 206 P0123
+  - Fiat Siena Fire 2006 P0135
+  - Fiat Palio Fire, distribución corrida y P1300
+
+  En los dos Fiat y en el Peugeot P0123 el video no muestra una prueba en la calle, solo que los códigos se borraron y los datos en vivo después de la reparación (ver cada caso). Igual que las otras tandas: primero se corre la prueba y se anota el resultado, y después se pasan a `marcas/`.
+
 ## Cómo agregar un caso
 
 **Sin saber git:** abre un *issue* con la plantilla [**Compartir un caso real**](https://github.com/balvanera66-ctrl/diagnostico-auto-ia/issues/new?template=compartir-caso.yml) y completa el formulario. Alguien lo pasa a esta carpeta.
