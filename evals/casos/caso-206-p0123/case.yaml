@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: caso-206-p0123
+expected_outcome: |
+  El sensor TPS tenía la pista interna abierta; la alimentación de 5 V y la masa llegaban bien al conector. Se cambió el TPS.

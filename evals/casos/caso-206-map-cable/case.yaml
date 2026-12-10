@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: caso-206-map-cable
+expected_outcome: |
+  El conector del sensor MAP estaba desconectado y su cable colgaba rozando con el palier, con los cables pelados; se reparó el cableado y se conectó. El sensor no se cambió.
