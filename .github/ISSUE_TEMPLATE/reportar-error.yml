@@ -1,0 +1,49 @@
+name: Reportar un error
+description: Algo del conector o de la skill no funciona como debería.
+title: "[Error] Qué falla, en pocas palabras"
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Antes de abrirlo, mira la sección [Si no conecta](https://github.com/balvanera66-ctrl/diagnostico-auto-ia/blob/main/README.md#si-no-conecta) del README.
+        No pongas el VIN completo, la patente ni claves.
+  - type: input
+    id: auto
+    attributes:
+      label: Auto y adaptador
+      description: Marca, modelo, año y motor; adaptador y conexión (Bluetooth, USB o WiFi). Si no hubo auto, pon "sin auto".
+      placeholder: Ford Focus 2014, 2.0 L; ELM327 Bluetooth
+    validations:
+      required: true
+  - type: input
+    id: sistema
+    attributes:
+      label: Sistema operativo
+      placeholder: Windows 11, macOS 15, Ubuntu 24.04…
+    validations:
+      required: true
+  - type: dropdown
+    id: instalacion
+    attributes:
+      label: Cómo lo instalaste
+      options:
+        - Como plugin de Claude Code
+        - Instalación manual
+    validations:
+      required: true
+  - type: textarea
+    id: pedido
+    attributes:
+      label: Qué pediste
+      description: Lo que le escribiste a Claude o lo que intentabas hacer.
+    validations:
+      required: true
+  - type: textarea
+    id: paso
+    attributes:
+      label: Qué pasó
+      description: Lo que pasó en lugar de lo esperado. Copia el mensaje de error completo.
+      render: text
+    validations:
+      required: true
