@@ -25,7 +25,7 @@ El check engine **parpadeando** es la excepción: es amarillo, pero se trata com
 
 **Con escáner:** si al dar marcha el dato de RPM marca 0, el sensor del cigüeñal no da señal (P0335).
 
-**Sin chispa y sin pulso de inyectores a la vez:** busca lo que comparten: rpm al dar marcha (sensor del cigüeñal), fusibles y relé principal, alimentaciones y masas de la computadora, e inmovilizador. Si todo está bien, sospecha de la computadora. En algunos Renault la computadora se bloquea para protegerse, y una pista es que no deja borrar los códigos ([caso](../../../casos/renault-logan-no-arranca.md)). Revisa también si hay un llamado a revisión por la bomba de combustible en [marcas/](../marcas/).
+**Sin chispa y sin pulso de inyectores a la vez:** busca lo que comparten: rpm al dar marcha (sensor del cigüeñal), fusibles y relé principal, alimentaciones y masas de la computadora, e inmovilizador. Si todo está bien, sospecha de la computadora y confírmalo con [¿es la computadora?](pruebas.md#es-la-computadora) En algunos Renault la computadora se bloquea para protegerse, y una pista es que no deja borrar los códigos ([caso](../../../casos/renault-logan-no-arranca.md)). Revisa también si hay un llamado a revisión por la bomba de combustible en [marcas/](../marcas/).
 
 ## Se calienta
 
