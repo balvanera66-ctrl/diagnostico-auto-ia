@@ -100,7 +100,7 @@ Busca el código con Ctrl+F (o lee la sección del sistema). Las citas **[F…]*
 | P0562 / P0563 | Voltaje del sistema bajo / alto | Batería · bornes · alternador · regulador | Con el motor en marcha: 13.5–14.7 V | 🔧 |
 | P0620–P0622 | Control del alternador (campo) | Conector del alternador · alternador · cableado | Medir el voltaje con el motor en marcha (13.5–14.7 V) | 🔧 → 🏪 |
 | P0641 / P0651 / P0697 | Voltaje de referencia de 5 V de los sensores (A / B / C) abierto o en corto | Un sensor en corto que tumba la referencia · cable rozado **[F21]** | Suelen aparecer varios códigos de sensores a la vez: desconectar los sensores uno por uno hasta que vuelvan los 5 V ([caso](../../../casos/suzuki-swift-diesel-p0697.md)) | 🏪 |
-| P0601 / P0606 | Error interno de la computadora (memoria / procesador) | Voltaje inestable · computadora dañada · software | Descartar primero batería y masas; después, agencia (reprogramación o cambio) | 🏪 |
+| P0601 / P0606 | Error interno de la computadora (memoria / procesador) | Voltaje inestable · computadora dañada · software | Descartar primero batería y masas ([¿es la computadora?](pruebas.md#es-la-computadora)); después, agencia (reprogramación o cambio) | 🏪 |
 
 ## Transmisión automática
 

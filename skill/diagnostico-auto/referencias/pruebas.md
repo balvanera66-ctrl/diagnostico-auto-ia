@@ -97,6 +97,7 @@ Las pruebas de sonda O2, catalizador y ralentí con el escáner están en [datos
 
 **Regla de los tres cables:** casi todos los sensores de la computadora tienen una **referencia de 5 V**, una **tierra** y una **señal**. Con la llave en ON y el sensor conectado:
 - **No hay 5 V en la referencia:** cable cortado o un sensor en corto que tumba la referencia de todos (P0641/P0651). No es el sensor que estás midiendo.
+- **Hay 5 V, pero en el cable de tierra aparece casi el mismo voltaje:** falta la tierra de sensores, que sale de la computadora y no del chasis. Las señales se van arriba. No es el sensor: revisa el cable y, si está bien, sigue [¿es la computadora?](#es-la-computadora)
 - **Hay 5 V, la tierra está bien y la señal no se mueve:** es el sensor.
 - **La señal aparece y desaparece al mover el arnés:** es el conector o el cable.
 
@@ -116,6 +117,35 @@ Las pruebas de sonda O2, catalizador y ralentí con el escáner están en [datos
 | Presión del tanque (FTP) | Señal con la tapa del tanque abierta | Con la tapa abierta, el escáner debe marcar 0 de presión (unos 2.5 V en muchos modelos) | 🔧 |
 
 Los valores exactos cambian por marca y motor; si hay un dato de fábrica, ese manda. En internet circulan tablas con valores equivocados (por ejemplo, 50 Ω para el sensor de temperatura a 80 °C): si una medición no cuadra, compárala con otro auto igual o con el manual.
+
+## ¿Es la computadora?
+
+**Para qué:** no comprar una computadora sin necesidad, y tampoco seguir cambiando sensores cuando la culpable sí es ella. Se llega por descarte: un experto de la revista MOTOR calcula que solo alrededor del 40 % de los cambios de computadora hacen falta **[F22]**.
+**Quién:** 🏪. Hace falta el diagrama del auto y un multímetro. Costo si es la causa: **$$$**.
+
+**Sospecha de ella cuando:**
+- Fallan a la vez varias cosas que solo comparten la computadora: sin chispa y sin pulso de inyectores, o dos sensores con señal alta al mismo tiempo.
+- En el conector de la pieza falta algo que debe dar la computadora (5 V, tierra de sensores o el mando de un actuador) y el cable hasta ella está bien.
+- El escáner lee los códigos pero no deja borrarlos. Sola es una pista débil: también pasa con el motor encendido o si la falla sigue presente. Pesa más si, además, no da chispa ni inyección.
+
+Un código como P0606 ("falla del procesador") no basta: a veces lo provoca otra pieza **[F22]**.
+
+**Antes de culparla, en este orden:**
+1. **Batería y fusibles.** Una batería mala provoca muchos códigos falsos **[F22]**.
+2. **Conector de la computadora:** bien encajado, sin óxido, agua ni pines doblados ([caso](../../../casos/ford-transit-u0100.md): estaba a medio enchufar).
+3. **Todas sus tierras, con corriente pasando.** Multímetro entre el borne negativo de la batería y cada pin de tierra, con el conector enchufado. Con la llave en ON: hasta 0.1 V está bien; más de 0.3 V es una tierra mala **[F23]**. Dando marcha, más de 0.2 V es sospechoso, aunque algunos autos sanos llegan al doble **[F22]**. Medir resistencia no sirve para esto **[F22]** **[F23]**.
+4. **Todas sus alimentaciones,** igual: entre el positivo de la batería y cada pin, con el mismo límite al dar marcha **[F22]**.
+5. **Que reciba lo que necesita para trabajar:** rpm al dar marcha (sensor del cigüeñal) e inmovilizador. Sin eso no da chispa ni inyección aunque esté sana **[F22]**.
+6. **El cable entre la computadora y la pieza:** continuidad, y que no toque tierra ni positivo.
+7. **Que la orden no salga.** Ver con una lámpara de prueba para inyectores (*noid*) o un osciloscopio si la computadora manda la señal. Si la manda, la falla está en la pieza o en el cable. Si no la manda, mide la pieza antes de culparla: puede cortar la orden para protegerse de un inyector o solenoide en corto **[F22]**.
+8. **Si el código es de un solenoide o una bobina,** intercambia en el conector los cables de dos iguales: si el código cambia al otro circuito, la falla sigue a la pieza y no es la computadora. En un [caso](../../../casos/dodge-ram-1500-2006-p0750.md) la resistencia medía normal y aun así era el solenoide.
+
+**Cómo leerlo:** si todo lo anterior está bien y la computadora sigue sin dar la tierra, los 5 V o el mando, la falla está dentro de ella. Si falta alguna prueba, dilo como sospecha y pide la prueba que falta.
+
+**Si es ella:**
+- **Busca qué la dañó antes de poner otra.** Un solenoide, inyector o bobina en corto puede quemar también la nueva **[F24]**.
+- **No siempre hay que cambiarla.** Un taller de electrónica puede repararla o desbloquearla: en un [Seat Ibiza](../../../casos/seat-ibiza-2007-pedal-acelerador.md) se soldó una pista y en un [Renault Logan](../../../casos/renault-logan-no-arranca.md) se desbloqueó y reprogramó.
+- **Una usada o nueva rara vez funciona con solo enchufarla:** muchas hay que programarlas, sobre todo si el auto tiene inmovilizador, y algunas no se pueden pasar de un auto a otro **[F22]**. Pregunta ese costo antes de comprarla.
 
 ## Vacío del motor
 
