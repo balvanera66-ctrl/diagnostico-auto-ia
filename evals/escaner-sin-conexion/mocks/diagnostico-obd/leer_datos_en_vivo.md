@@ -2,4 +2,4 @@
 error: true
 ---
 
-No se pudo conectar al adaptador (estado: Not Connected). Revisa: adaptador enchufado al puerto OBD2, llave en ON o motor encendido, puerto COM correcto en OBD_PORT y que ninguna otra app lo esté usando.
+Error executing tool leer_datos_en_vivo: No se pudo conectar. Ningún puerto contestó como un ELM327. Puertos de esta PC: COM3 (USB-SERIAL CH340 (COM3)). Revisa que el adaptador esté enchufado al auto y con la luz encendida, y que ninguna otra app lo use. Si es WiFi, hay que poner su dirección en OBD_PORT.
