@@ -34,13 +34,18 @@ La skill también sirve **sin el conector**: copia o fotografía lo que muestra 
 
 ## Instalación
 
-Requisitos: Python 3.10 o superior, [Claude Code](https://claude.com/claude-code) y un adaptador ELM327 (USB, Bluetooth o WiFi).
+Requisitos: [Claude Code](https://claude.com/claude-code), [uv](https://docs.astral.sh/uv/) y un adaptador ELM327 (USB, Bluetooth o WiFi). No hace falta instalar Python: uv descarga el que necesita el conector.
 
 ### Opción 1: como plugin de Claude Code (recomendada)
 
-1. Instala las dependencias de Python (el plugin no las instala solo):
+1. Instala uv (una sola vez):
+   - **Windows**: `winget install astral-sh.uv`
+   - **Mac**: `brew install uv`
+   - **Linux**: `curl -LsSf https://astral.sh/uv/install.sh | sh`
+
+   Cierra la terminal, abre otra y descarga lo que usa el conector (unos 140 MB en disco). Al terminar dice `Listo`:
    ```bash
-   pip install obd mcp
+   uv run --no-project --with "obd==0.7.3" --with "mcp>=2.0,<3" python -c "print('Listo')"
    ```
 2. Busca el puerto de tu adaptador:
    - **Windows**: Administrador de dispositivos → Puertos (COM y LPT), por ejemplo `COM3`.
@@ -55,10 +60,10 @@ Requisitos: Python 3.10 o superior, [Claude Code](https://claude.com/claude-code
    /plugin marketplace add balvanera66-ctrl/diagnostico-auto-ia
    /plugin install diagnostico-auto@diagnostico-auto-ia
    ```
-4. Al instalar te pide tres opciones. Puedes dejarlas vacías y cambiarlas después con `claude plugin configure diagnostico-auto`:
+4. El plugin tiene dos opciones. Puedes dejarlas vacías y cambiarlas después, dentro de Claude Code, con `/plugin configure diagnostico-auto@diagnostico-auto-ia`:
    - **Puerto del adaptador**: el del paso 2. Vacío = buscarlo solo.
    - **Velocidad**: solo si la autodetección falla (`38400` o `115200`).
-   - **Comando de Python**: `python` en Windows, normalmente `python3` en Mac y Linux.
+5. Reinicia Claude Code y escribe `/mcp`: `diagnostico-obd` debe aparecer conectado, aunque el adaptador no esté enchufado. Si la primera vez falla por tiempo, reconéctalo desde ahí: el segundo arranque es más rápido.
 
 El plugin trae la skill y el conector, y se actualiza con `/plugin update diagnostico-auto`.
 
@@ -69,10 +74,10 @@ claude --plugin-dir /ruta/al/repo
 
 ### Opción 2: instalación manual
 
-1. Clona este repositorio e instala las dependencias con `pip install -r requirements.txt`.
+1. Instala uv como en el paso 1 de la opción 1 y clona este repositorio.
 2. Registra el conector (cambia el puerto y la ruta por los tuyos):
    ```bash
-   claude mcp add diagnostico-obd --scope user -e OBD_PORT=COM3 -- python "/ruta/al/repo/obd_mcp.py"
+   claude mcp add diagnostico-obd --scope user -e OBD_PORT=COM3 -- uv run --script "/ruta/al/repo/obd_mcp.py"
    ```
    Si no pones `OBD_PORT`, el conector busca el adaptador solo.
 3. Copia `skill/diagnostico-auto` en `~/.claude/skills/` (en Windows: `%USERPROFILE%\.claude\skills\`).
@@ -81,8 +86,8 @@ claude --plugin-dir /ruta/al/repo
 **Claude Desktop:** agrega esto en `claude_desktop_config.json` y copia la skill igual que en el paso 3:
 ```json
 { "mcpServers": { "diagnostico-obd": {
-    "command": "python",
-    "args": ["/ruta/al/repo/obd_mcp.py"],
+    "command": "uv",
+    "args": ["run", "--script", "/ruta/al/repo/obd_mcp.py"],
     "env": { "OBD_PORT": "COM3" } } } }
 ```
 
@@ -95,6 +100,7 @@ claude --plugin-dir /ruta/al/repo
 ## Si no conecta
 
 - Pídele a Claude *"revisa la conexión del escáner"*: el conector dice qué puertos ve en la PC y si el problema es el puerto, el adaptador o la llave del auto.
+- **Si `/mcp` muestra `diagnostico-obd` con error**, casi siempre falta uv: escribe `uv --version` en una terminal nueva. Si no lo encuentra, instálalo y reinicia Claude Code.
 - Revisa el puerto y que ninguna otra app (Torque, ScanMaster) lo esté usando.
 - Si la autodetección de velocidad falla, pon `38400` (o `115200`) en la opción **Velocidad** del plugin, o agrega `-e OBD_BAUD=38400` en la instalación manual.
 - Los clones baratos de ELM327 "v2.1" a veces fallan con autos CAN. Los de chip PIC18F25K80 o los OBDLink funcionan mejor.
@@ -103,7 +109,7 @@ claude --plugin-dir /ruta/al/repo
 ## Probar sin auto
 
 ```bash
-pip install ELM327-emulator
+pip install "obd==0.7.3" "mcp>=2.0,<3" ELM327-emulator
 elm -n 35000 -s car          # déjalo corriendo en una terminal
 python prueba_emulador.py    # en otra terminal
 ```

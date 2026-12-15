@@ -1,5 +1,5 @@
 """Prueba el conector sin auto, contra el emulador ELM327.
-1) pip install ELM327-emulator   2) en otra terminal: elm -n 35000 -s car
+1) pip install "obd==0.7.3" "mcp>=2.0,<3" ELM327-emulator   2) en otra terminal: elm -n 35000 -s car
 3) python prueba_emulador.py
 """
 import json
