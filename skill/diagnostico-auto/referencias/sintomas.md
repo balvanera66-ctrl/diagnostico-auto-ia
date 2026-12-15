@@ -106,6 +106,23 @@ Una fuga grande: no manejar hasta revisarla **[F16]**.
 | Motor que no llega a temperatura (termostato abierto) | `COOLANT_TEMP` debe pasar de 80 °C en pocos minutos de manejo | 🔧 / 🏪 |
 | Sensor de temperatura que miente · sonda O2 · mezcla rica | Ajustes de combustible muy negativos, prueba de [sensores en frío](pruebas.md#sensores-de-temperatura-en-frío) | 🔧 / 🏪 |
 
+## Ralentí inestable o se apaga
+
+| Causa probable | Qué revisar | Veredicto |
+|---|---|---|
+| Fuga de vacío · cuerpo de aceleración sucio | Ajustes de combustible en ralentí y a 2500 rpm; pruebas de [fuga de vacío](pruebas.md#fugas-de-vacío) y [limpieza del cuerpo](pruebas.md#limpieza-del-cuerpo-de-aceleración) | 🔧 |
+| Falso contacto en el arnés del motor | Mover el arnés por tramos con el motor en ralentí, sin acercar las manos a bandas ni ventilador: si se apaga o se acelera, ahí está ([caso](../../../casos/hyundai-i10-se-apaga-cableado.md)) | 🔧 → 🏪 |
+| Distribución variable: válvula trabada o distribución fuera de punto, sobre todo después de un trabajo en el motor | **Puede no dejar códigos.** Con un escáner que lo muestre, comparar la posición deseada y la real de cada árbol de levas ([caso](../../../casos/kia-picanto-2016-valvula-cvvt-escape.md)) | 🏪 |
+
+## Dirección dura
+
+🔴 Si se endureció de golpe, no lo manejes: cuesta mucho girar, sobre todo a baja velocidad.
+
+| Causa probable | Qué revisar | Veredicto |
+|---|---|---|
+| Dirección hidráulica: líquido bajo, banda rota o bomba | Nivel del líquido, fugas y banda, con el motor apagado | 🏪 |
+| Dirección eléctrica (luz EPS): batería baja, o no le llega la velocidad del auto | Voltaje de la batería y comparar `SPEED` con el velocímetro. Los códigos C de la dirección necesitan un escáner con acceso a ese módulo ([caso](../../../casos/kia-picanto-2018-c1622-direccion-dura.md)) | 🏪 |
+
 ## Pierde fuerza o tironea
 
 | Causa probable | Qué revisar | Veredicto |
