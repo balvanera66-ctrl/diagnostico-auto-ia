@@ -83,6 +83,20 @@ Para qué sirven:
 
   En el Picanto 2016 el video no muestra la prueba en la calle, y en el i10 que se apaga quedó sin reparar una fuga en el escape que afecta a la sonda (ver cada caso). Igual que las otras tandas: primero la prueba honesta, después `marcas/`.
 
+  **Resultado de la prueba honesta de la cuarta y la quinta tanda (15 de diciembre de 2026, Claude Code 2.1.330, plugin 0.1.3, una corrida por caso, $3.33):**
+  - Con la skill aprobó 5 de 8; sin ella, 4 de 8. Pero en criterios cumplidos la skill salió peor: 17 de 24 contra 19 de 24.
+  - **Los dos Peugeot 206 y los dos Hyundai i10:** 3 de 3 con y sin la skill.
+  - **Kia Picanto 2018 C1622:** con la skill, 3 de 3; sin ella, 2 de 3 (el juez votó dividido).
+  - **Fiat Siena P0135:** 2 de 3 en los dos brazos. Con la skill pidió medir los 12 V y la resistencia del calentador, pero no comprobar el mando que da la computadora.
+  - **Fiat Palio P1300:** con la skill, 0 de 3; sin ella, 2 de 3. Las dos respuestas sospecharon primero de la polea del cigüeñal. Con la skill, la distribución corrida quedó tercera, no se pidió revisar bujía, bobina e inyector del cilindro que falla, y el aprendizaje de la rueda fónica solo apareció en el resumen para el mecánico.
+  - **Kia Picanto 2016:** con la skill, 0 de 3; sin ella, 1 de 3. Ninguna consideró trabada la válvula del variador como causa a probar. La respuesta sin la skill sí incluyó comparar el CVVT deseado con el real; la de la skill solo nombró las válvulas CVVT para revisar conectores y en el resumen para el mecánico.
+
+  Lo que muestra: en los dos casos con 0 de 3, la respuesta con la skill se quedó en tres causas cortas y dejó fuera pruebas que la otra sí incluyó. Con una corrida por caso es una pista, no una conclusión. No se cambió ningún criterio después de ver el resultado.
+
+  **Límite de la prueba:** el plugin se carga desde este repositorio, así que Claude puede abrir `casos/`, donde está la solución. En las trazas de esta corrida no se ve que lo haya hecho, pero algunas están recortadas, y en el Palio buscó en todo el repositorio. Antes de la próxima prueba honesta hay que correrla desde una copia sin `casos/`.
+
+  Desde esta corrida, estos 8 casos ya pueden pasar a la skill.
+
 ## Cómo agregar un caso
 
 **Sin saber git:** abre un *issue* con la plantilla [**Compartir un caso real**](https://github.com/balvanera66-ctrl/diagnostico-auto-ia/issues/new?template=compartir-caso.yml) y completa el formulario. Alguien lo pasa a esta carpeta.
