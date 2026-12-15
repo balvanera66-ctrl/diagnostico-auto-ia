@@ -94,6 +94,7 @@ claude --plugin-dir /ruta/al/repo
 
 ## Si no conecta
 
+- Pídele a Claude *"revisa la conexión del escáner"*: el conector dice qué puertos ve en la PC y si el problema es el puerto, el adaptador o la llave del auto.
 - Revisa el puerto y que ninguna otra app (Torque, ScanMaster) lo esté usando.
 - Si la autodetección de velocidad falla, pon `38400` (o `115200`) en la opción **Velocidad** del plugin, o agrega `-e OBD_BAUD=38400` en la instalación manual.
 - Los clones baratos de ELM327 "v2.1" a veces fallan con autos CAN. Los de chip PIC18F25K80 o los OBDLink funcionan mejor.

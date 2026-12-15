@@ -115,7 +115,7 @@ assert m._leer("RPM") == 800 * obd.Unit.rpm
 
 # se cae y no se puede reconectar: error claro en vez de datos vacíos
 def _sin_adaptador():
-    raise RuntimeError("No se pudo conectar al adaptador")
+    raise m.ToolError("No se pudo conectar al adaptador")
 
 
 conexiones = iter([AdaptadorCaido(), AdaptadorCaido()])
@@ -123,7 +123,7 @@ m._conexion = lambda: next(conexiones, None) or _sin_adaptador()
 try:
     m._leer("RPM")
     raise AssertionError("debió avisar que se perdió la conexión")
-except RuntimeError as e:
+except m.ToolError as e:
     assert "Se perdió la conexión" in str(e), e
 
 # reconecta pero se vuelve a caer: también error claro
@@ -131,7 +131,7 @@ m._conexion = lambda: AdaptadorCaido()
 try:
     m.leer_codigos_falla()
     raise AssertionError("debió avisar que se perdió la conexión")
-except RuntimeError as e:
+except m.ToolError as e:
     assert "otra vez" in str(e), e
 
 # Respuestas crudas del adaptador, leídas con el decodificador real de python-OBD
@@ -181,6 +181,84 @@ assert "no informó" in _con(CAN, m.leer_freeze_frame)["nota"]
 assert _con(CAN, m.borrar_codigos_falla, True, CLEAR_DTC="7E80144")["borrado"] is True
 for crudo in ("NO DATA", "7E8037F0422"):
     assert _con(CAN, m.borrar_codigos_falla, True, CLEAR_DTC=crudo)["borrado"] is None
+
+# Conexión: cada fallo se explica distinto, y el puerto se cierra para poder reintentar
+from types import SimpleNamespace
+from obd import OBDStatus
+
+
+def _puerto(nombre, desc="", vid=None, hwid=""):
+    return SimpleNamespace(device=nombre, description=desc, vid=vid, hwid=hwid)
+
+
+def _probar_conexion(puerto, en_pc, estados, abre=True):
+    """Conecta con puertos simulados. Devuelve (mensaje de error o None, puertos probados, puertos cerrados)."""
+    probados, cerrados = [], []
+
+    class ObdFalso:
+        def __init__(self, p, **_):
+            self.p = p
+            probados.append(p)
+
+        def status(self):
+            return estados.get(self.p, OBDStatus.NOT_CONNECTED)
+
+        def is_connected(self):
+            return self.status() == OBDStatus.CAR_CONNECTED
+
+        def close(self):
+            cerrados.append(self.p)
+
+    antes = m._conn, obd.OBD, m.comports, m.try_port, os.environ["OBD_PORT"]
+    m._conn, obd.OBD, m.comports, m.try_port = None, ObdFalso, lambda: en_pc, lambda p: abre
+    os.environ["OBD_PORT"] = puerto
+    try:
+        m._conexion()
+        return None, probados, cerrados
+    except m.ToolError as e:
+        assert m._conn is None
+        return str(e), probados, cerrados
+    finally:
+        m._conn, obd.OBD, m.comports, m.try_port, os.environ["OBD_PORT"] = antes
+
+
+entrada = _puerto("COM5", "Bluetooth", hwid=r"BTHENUM\{00001101-0000-1000-8000-00805F9B34FB}_LOCALMFG&0000\7&1&0&000000000000_00000000")
+salida = _puerto("COM6", "Bluetooth", hwid=r"BTHENUM\{00001101-0000-1000-8000-00805F9B34FB}_LOCALMFG&0002\7&1&0&001DA5681234_C00000000")
+otro, usb = _puerto("COM1", "Puerto de comunicaciones"), _puerto("COM7", "USB-SERIAL CH340", vid=0x1A86)
+
+# la búsqueda sigue si un puerto no es el adaptador, y empieza por los más probables
+msj, probados, _ = _probar_conexion("", [otro, entrada, salida, usb], {"COM6": OBDStatus.CAR_CONNECTED})
+assert msj is None and probados == ["COM7", "COM6"], (msj, probados)
+msj, probados, _ = _probar_conexion("", [entrada, otro], {})
+assert probados == ["COM1", "COM5"] and "COM1 (Puerto de comunicaciones)" in msj, (msj, probados)
+assert "ningún puerto" in _probar_conexion("", [], {})[0]
+# puerto fijo: no existe, no abre, no contesta
+msj = _probar_conexion("COM3", [usb], {})[0]
+assert "COM3 no existe" in msj and "COM7 (USB-SERIAL CH340)" in msj, msj
+assert "no se pudo abrir" in _probar_conexion("com7", [usb], {}, abre=False)[0]
+assert "no contesta" in _probar_conexion("COM7", [usb], {})[0]
+assert "WiFi" in _probar_conexion("socket://192.168.0.10:35000", [], {})[0]
+# el adaptador responde pero el auto no
+msj, _, cerrados = _probar_conexion("COM7", [usb], {"COM7": OBDStatus.ELM_CONNECTED})
+assert "no recibe corriente" in msj and cerrados == ["COM7"], msj
+msj, _, cerrados = _probar_conexion("COM7", [usb], {"COM7": OBDStatus.OBD_CONNECTED})
+assert "llave en ON" in msj and cerrados == ["COM7"], msj
+
+# La explicación tiene que llegar a Claude: se comprueba con un cliente MCP
+import asyncio
+from mcp import Client
+
+
+async def _error_que_ve_claude():
+    async with Client(m.mcp) as cliente:
+        return await cliente.call_tool("estado_conexion", {})
+
+
+antes = m._conn, m.comports, os.environ["OBD_PORT"]
+m._conn, m.comports, os.environ["OBD_PORT"] = None, lambda: [], ""
+r = asyncio.run(_error_que_ve_claude())
+m._conn, m.comports, os.environ["OBD_PORT"] = antes
+assert r.is_error and "ningún puerto" in r.content[0].text, r
 
 for nombre, r in [("conexion", info), ("fallas", fallas), ("en vivo", vivo), ("freeze frame", ff), ("grabacion", grab), ("modo 06 simulado", m06)]:
     print(f"--- {nombre}\n{json.dumps(r, indent=2, ensure_ascii=False, default=str)}")

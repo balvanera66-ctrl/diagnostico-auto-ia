@@ -1,16 +1,20 @@
 """Conector MCP para leer la computadora del auto con un adaptador OBD2 ELM327.
 
 Puerto: variable de entorno OBD_PORT (ej. COM3, o socket://localhost:35000 para el emulador).
-Si no se define, python-OBD busca el adaptador solo.
+Si no se define, se prueban los puertos de la PC, primero los más probables.
 OBD_BAUD (opcional): velocidad fija, ej. 38400, si la autodetección falla.
 """
 import os
 import time
 
 import obd
+from obd import OBDStatus
 from obd.OBDResponse import StatusTest
 from obd.protocols.protocol_legacy import LegacyProtocol
+from obd.utils import try_port
 from mcp.server.mcpserver import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError  # el SDK le oculta a Claude el texto de cualquier otro error
+from serial.tools.list_ports import comports
 
 mcp = MCPServer("diagnostico-obd")
 _conn = None
@@ -44,18 +48,78 @@ SENSORES = [
 ]
 
 
+CHIPS_USB = {0x1A86, 0x10C4, 0x0403, 0x067B}  # CH340, CP210x, FTDI y PL2303: los de los cables ELM327
+
+
+def _prioridad(p):
+    """Orden para buscar el adaptador: USB conocido, Bluetooth de salida, otros y Bluetooth de entrada."""
+    if p.vid in CHIPS_USB:
+        return 0
+    if "BTHENUM" in p.hwid:  # Windows crea dos puertos por equipo; el de entrada tiene la dirección en ceros
+        return 3 if "&000000000000" in p.hwid else 1
+    return 2
+
+
+def _abrir(puerto, espera):
+    baud = os.environ.get("OBD_BAUD")  # vacío = autodetectar; el emulador (socket://) necesita 38400
+    return obd.OBD(puerto, baudrate=int(baud) if baud else None, timeout=espera)
+
+
+def _por_que_no_conecta(puerto, estado, puertos):
+    """Explica el fallo según hasta dónde llegó la conexión."""
+    if estado == OBDStatus.OBD_CONNECTED:
+        return (f"El adaptador ({puerto}) funciona y recibe corriente del auto, pero la computadora del auto no contesta. "
+                "Pon la llave en ON o enciende el motor y repite. Si sigue igual, puede ser un auto sin OBD2 "
+                "o un adaptador clon que no maneja su protocolo.")
+    if estado == OBDStatus.ELM_CONNECTED:
+        return (f"El adaptador ({puerto}) contesta, pero no recibe corriente del auto. "
+                "Empújalo bien en el puerto OBD2. Si sigue igual, revisa el fusible del encendedor o de accesorios.")
+    vistos = ", ".join(f"{p.device} ({p.description})" for p in puertos) or "ninguno"
+    if not puerto:
+        if not puertos:
+            return ("No veo ningún puerto serie en esta PC. Si el adaptador es USB, enchúfalo o instala su controlador "
+                    "(muchos usan CH340). Si es Bluetooth, emparéjalo primero. "
+                    "Si es WiFi, hay que poner su dirección en OBD_PORT, por ejemplo socket://192.168.0.10:35000.")
+        return (f"Ningún puerto contestó como un ELM327. Puertos de esta PC: {vistos}. "
+                "Revisa que el adaptador esté enchufado al auto y con la luz encendida, y que ninguna otra app lo use. "
+                "Si es WiFi, hay que poner su dirección en OBD_PORT.")
+    if "://" in puerto:
+        return (f"No hay respuesta en {puerto}. Si el adaptador es WiFi, conecta esta PC a la red del adaptador "
+                "y revisa la dirección y el puerto.")
+    existe = puerto.upper() in (p.device.upper() for p in puertos) or (puerto.startswith("/") and os.path.exists(puerto))
+    if not existe:
+        return (f"El puerto {puerto} no existe en esta PC. Puertos que sí hay: {vistos}. "
+                "Corrige OBD_PORT, o déjalo vacío para buscar el adaptador solo.")
+    if not try_port(puerto):
+        return (f"El puerto {puerto} existe, pero no se pudo abrir. Cierra otras apps que lo usen (Torque, ScanMaster). "
+                "Si es Bluetooth, revisa que el adaptador esté encendido y cerca. En Linux, revisa los permisos del puerto.")
+    return (f"El puerto {puerto} abre, pero no contesta un ELM327. Puede ser otro aparato (puertos de esta PC: {vistos}), "
+            "el adaptador sin corriente, o una velocidad distinta: prueba OBD_BAUD en 38400 o 115200.")
+
+
 def _conexion():
     global _conn
-    if _conn is None or not _conn.is_connected():
-        baud = os.environ.get("OBD_BAUD")  # vacío = autodetectar; el emulador (socket://) necesita 38400
-        _conn = obd.OBD(os.environ.get("OBD_PORT") or None, baudrate=int(baud) if baud else None, timeout=5)
-        if not _conn.is_connected():
-            raise RuntimeError(
-                f"No se pudo conectar al adaptador (estado: {_conn.status()}). "
-                "Revisa: adaptador enchufado al puerto OBD2, llave en ON o motor encendido, "
-                "puerto COM correcto en OBD_PORT y que ninguna otra app lo esté usando."
-            )
-    return _conn
+    if _conn is not None and _conn.is_connected():
+        return _conn
+    if _conn is not None:
+        _conn.close()
+        _conn = None
+    fijo = os.environ.get("OBD_PORT") or None
+    puertos = sorted(comports(), key=_prioridad)
+    # Se recorren aquí porque la búsqueda de python-OBD 0.7.3 se queda con el primer puerto, aunque no sea el adaptador.
+    # Al buscar se espera menos por puerto: uno que no contesta tarda 6 velocidades x la espera.
+    estado, puerto = OBDStatus.NOT_CONNECTED, fijo
+    for p in [fijo] if fijo else [p.device for p in puertos]:
+        c = _abrir(p, 5 if fijo else 2)
+        if c.is_connected():
+            _conn = c
+            return _conn
+        estado = c.status()
+        c.close()  # si queda abierto, el siguiente intento encuentra el puerto ocupado
+        if estado != OBDStatus.NOT_CONNECTED:  # es el adaptador; el problema está en el auto
+            puerto = p
+            break
+    raise ToolError("No se pudo conectar. " + _por_que_no_conecta(puerto, estado, puertos))
 
 
 def _consultar(cmd):
@@ -67,11 +131,11 @@ def _consultar(cmd):
     if r.is_null() and not c.is_connected():
         try:
             c = _conexion()
-        except RuntimeError as e:
-            raise RuntimeError(f"Se perdió la conexión con el adaptador a medio camino. {e}") from e
+        except ToolError as e:
+            raise ToolError(f"Se perdió la conexión con el adaptador a medio camino. {e}") from e
         r = c.query(cmd)
         if r.is_null() and not c.is_connected():
-            raise RuntimeError("Se perdió la conexión con el adaptador otra vez al repetir la lectura. "
+            raise ToolError("Se perdió la conexión con el adaptador otra vez al repetir la lectura. "
                                "Revisa que el adaptador esté bien enchufado y no se mueva; "
                                "si es WiFi o Bluetooth, acércate al auto.")
     return r
