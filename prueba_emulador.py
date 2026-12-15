@@ -133,7 +133,54 @@ try:
     raise AssertionError("debió avisar que se perdió la conexión")
 except RuntimeError as e:
     assert "otra vez" in str(e), e
-m._conexion = real
+
+# Respuestas crudas del adaptador, leídas con el decodificador real de python-OBD
+from obd.protocols import ISO_9141_2, ISO_15765_4_11bit_500k
+
+CAN = ISO_15765_4_11bit_500k(["7E8064100BE3FA813"])
+VIEJO = ISO_9141_2(["486B104100BE3EB81100"])  # anterior a CAN
+
+
+class AutoCrudo(AdaptadorBien):
+    def __init__(self, protocolo, **lineas):
+        self.protocolo, self.lineas = protocolo, lineas
+
+    def query(self, cmd):
+        return cmd(self.protocolo(self.lineas.get(cmd.name, "NO DATA").splitlines()))
+
+
+def _con(protocolo, herramienta, *args, **lineas):
+    m._conexion = lambda: AutoCrudo(protocolo, **lineas)
+    try:
+        return herramienta(*args)
+    finally:
+        m._conexion = real
+
+
+# "no hay códigos" y "no respondió" no se pueden confundir
+sano = _con(CAN, m.leer_codigos_falla, GET_DTC="7E8024300", GET_CURRENT_DTC="7E8024700")
+assert sano["codigos_guardados"] == [] and sano["codigos_pendientes"] == [] and "aviso" not in sano, sano
+con_falla = _con(CAN, m.leer_codigos_falla, GET_DTC="7E80443010171", GET_CURRENT_DTC="7E8024700")
+assert con_falla["codigos_guardados"][0]["codigo"] == "P0171" and "aviso" not in con_falla, con_falla
+viejo = _con(VIEJO, m.leer_codigos_falla, GET_DTC="486B104301710000000000", GET_CURRENT_DTC="486B104700000000000000")
+assert viejo["codigos_guardados"][0]["codigo"] == "P0171" and viejo["codigos_pendientes"] == [], viejo
+# pendientes en autos anteriores a CAN: un mensaje, y dos mensajes cuando hay más de 3 códigos
+viejo = _con(VIEJO, m.leer_codigos_falla, GET_CURRENT_DTC="486B104701710000000000")
+assert [c["codigo"] for c in viejo["codigos_pendientes"]] == ["P0171"], viejo
+viejo = _con(VIEJO, m.leer_codigos_falla, GET_CURRENT_DTC="486B104701710300030100\n486B104704200000000000")
+assert [c["codigo"] for c in viejo["codigos_pendientes"]] == ["P0171", "P0300", "P0301", "P0420"], viejo
+for crudo in ("NO DATA", "CAN ERROR", "7E8037F0322"):  # 7F = la computadora rechazó el pedido
+    mudo = _con(CAN, m.leer_codigos_falla, GET_DTC=crudo)
+    assert mudo["codigos_guardados"] is None and mudo["codigos_pendientes"] is None and "aviso" in mudo, mudo
+
+assert "No hay freeze frame" in _con(CAN, m.leer_freeze_frame, FREEZE_DTC="7E80441020000")["nota"]
+assert _con(CAN, m.leer_freeze_frame, FREEZE_DTC="7E80441020171")["codigo_que_lo_disparo"] == "P0171"
+assert "no informó" in _con(CAN, m.leer_freeze_frame)["nota"]
+
+# Borrar: solo True si la computadora lo confirma
+assert _con(CAN, m.borrar_codigos_falla, True, CLEAR_DTC="7E80144")["borrado"] is True
+for crudo in ("NO DATA", "7E8037F0422"):
+    assert _con(CAN, m.borrar_codigos_falla, True, CLEAR_DTC=crudo)["borrado"] is None
 
 for nombre, r in [("conexion", info), ("fallas", fallas), ("en vivo", vivo), ("freeze frame", ff), ("grabacion", grab), ("modo 06 simulado", m06)]:
     print(f"--- {nombre}\n{json.dumps(r, indent=2, ensure_ascii=False, default=str)}")

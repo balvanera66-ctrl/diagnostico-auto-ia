@@ -9,10 +9,27 @@ import time
 
 import obd
 from obd.OBDResponse import StatusTest
+from obd.protocols.protocol_legacy import LegacyProtocol
 from mcp.server.mcpserver import MCPServer
 
 mcp = MCPServer("diagnostico-obd")
 _conn = None
+
+_parse_legacy = LegacyProtocol.parse_message
+
+
+def _parse_con_pendientes(self, message):
+    """En autos anteriores a CAN, python-OBD 0.7.3 alinea los códigos guardados (0x43) pero no los
+    pendientes (0x47): un P0171 pendiente salía como C3100. Aquí se alinean igual."""
+    if any(f.data[0] != 0x47 for f in message.frames):
+        return _parse_legacy(self, message)
+    message.data = bytearray([0x47, 0x00])  # modo + byte de cantidad, como en CAN
+    for f in message.frames:
+        message.data += f.data[1:]
+    return True
+
+
+LegacyProtocol.parse_message = _parse_con_pendientes
 
 # Sensores que más sirven para diagnosticar; solo se leen los que el auto soporta.
 SENSORES = [
@@ -68,6 +85,12 @@ def _leer(nombre):
     return None if r.is_null() else r.value
 
 
+def _respondio(r, modo):
+    """True si la computadora aceptó el pedido (contesta con modo + 0x40).
+    python-OBD convierte un "NO DATA" o un rechazo en una lista vacía, igual que si no hubiera códigos."""
+    return any(msg.data[:1] == bytes([modo + 0x40]) for msg in r.messages)
+
+
 def _codigos(valor):
     return [{"codigo": cod, "descripcion": desc or "(sin descripción genérica: ver manual del fabricante)"}
             for cod, desc in (valor or [])]
@@ -98,13 +121,21 @@ def leer_codigos_falla() -> dict:
         for nombre, t in vars(estado).items():
             if isinstance(t, StatusTest) and t.available:
                 monitores[nombre] = "completo" if t.complete else "INCOMPLETO"
-    return {
+    guardados = _consultar(obd.commands.GET_DTC)
+    pendientes = _consultar(obd.commands.GET_CURRENT_DTC)
+    resultado = {
         "luz_check_engine": getattr(estado, "MIL", None),
         "cantidad_codigos": getattr(estado, "DTC_count", None),
-        "codigos_guardados": _codigos(_leer("GET_DTC")),
-        "codigos_pendientes": _codigos(_leer("GET_CURRENT_DTC")),
+        "codigos_guardados": _codigos(guardados.value) if _respondio(guardados, 0x03) else None,
+        "codigos_pendientes": _codigos(pendientes.value) if _respondio(pendientes, 0x07) else None,
         "monitores": monitores,
     }
+    if resultado["codigos_guardados"] is None or resultado["codigos_pendientes"] is None:
+        resultado["aviso"] = (
+            "La computadora no respondió a las listas que aparecen como null: NO significa que no haya códigos. "
+            "Revisa la llave en ON y el adaptador, y repite la lectura. Algunos autos anteriores a CAN (aprox. 2008) "
+            "no responden cuando no hay códigos: compáralo con cantidad_codigos y luz_check_engine.")
+    return resultado
 
 
 @mcp.tool()
@@ -217,10 +248,13 @@ def leer_freeze_frame() -> dict:
     """Lee el 'freeze frame' (modo 02): cómo estaba el motor en el momento exacto
     en que se guardó el código de falla."""
     datos = {}
-    disparador = _leer("FREEZE_DTC")
-    if not disparador or disparador[0] == "P0000":  # (codigo, descripcion)
+    disparador = _consultar(obd.commands.FREEZE_DTC)
+    if not _respondio(disparador, 0x01):
+        return {"nota": "El auto no informó si hay freeze frame (no respondió o no lo soporta). "
+                        "NO significa que no haya códigos."}
+    if not disparador.value or disparador.value[0] == "P0000":  # (codigo, descripcion)
         return {"nota": "No hay freeze frame guardado (no hay códigos confirmados)."}
-    datos["codigo_que_lo_disparo"] = disparador[0]
+    datos["codigo_que_lo_disparo"] = disparador.value[0]
     for nombre in SENSORES:
         if "DTC_" + nombre in obd.commands:
             v = _leer("DTC_" + nombre)
@@ -240,9 +274,11 @@ def borrar_codigos_falla(confirmar: bool = False) -> dict:
             "Esto borra los códigos, el freeze frame y reinicia los monitores de emisiones. "
             "No repara nada: si la falla sigue, el código vuelve. Motor apagado y llave en ON. "
             "Pide confirmación al usuario y vuelve a llamar con confirmar=True.")}
-    r = _consultar(obd.commands.CLEAR_DTC)
-    return {"borrado": not r.is_null(),
-            "nota": "Vuelve a leer los códigos para verificar que se borraron."}
+    if _respondio(_consultar(obd.commands.CLEAR_DTC), 0x04):
+        return {"borrado": True, "nota": "Vuelve a leer los códigos para verificar que se borraron."}
+    return {"borrado": None, "nota": (
+        "La computadora no confirmó el borrado. Vuelve a leer los códigos para saber si se borraron. "
+        "Si siguen ahí, repite con el motor apagado y la llave en ON.")}
 
 
 if __name__ == "__main__":
