@@ -37,6 +37,26 @@ Datos de la NHTSA (mercado de EE. UU.), consultados el 1 de diciembre de 2026. L
 |---|---|---|---|
 | P0442 / P0456 que siguen después de cambiar la tapa y las válvulas del EVAP; olor a gasolina | La brida plástica de la bomba de combustible se agrieta porque el anillo de traba metálico se oxida | Prueba de humo en el cánister; después, por la tapa bajo el asiento trasero, agua con jabón en la brida con el tanque a muy baja presión: si hay burbujas, está ahí | Confirmado: [caso](../../../casos/hyundai-sonata-2011-p0442-p0456.md) |
 
+## Hyundai i10 (gasolina, cuerpo de aceleración con cable)
+
+| Código o síntoma | Causa típica | Cómo confirmarla | Estado |
+|---|---|---|---|
+| TPS con entrada alta; el dato salta de repente a 94–100 % con la mariposa cerrada | Cable de **masa** del TPS quebrado por dentro. **No es el sensor** | Mirar el TPS en datos en vivo y mover el arnés del sensor: si salta, es el cable. Sin masa, la señal se va hacia los 5 V | Confirmado: [caso](../../../casos/hyundai-i10-tps-cable-masa.md) |
+| Se acelera solo, se apaga o no arranca, con muchos códigos de circuito a la vez (cigüeñal, TPS, sonda O2) | Arnés del motor con empalmes podridos por agua y barro, y conectores sucios o flojos. **No son los sensores ni la computadora** | Con el motor en marcha, mover el arnés por tramos, sobre todo cerca del TPS y del sensor del cigüeñal: si se apaga o se acelera, ahí está. Abrir la cubierta y revisar los empalmes | Confirmado: [caso](../../../casos/hyundai-i10-se-apaga-cableado.md) |
+
+**Notas del modelo:** los dos casos son taxis. Si alguien abrió el tornillo de tope de la mariposa para que no se apagara, hay que volver a regularlo después de reparar el cableado (en el caso, 700 a 800 rpm).
+
+## Kia Picanto (2016 1.0 y 2018 1.2, gasolina)
+
+| Código o síntoma | Causa típica | Cómo confirmarla | Estado |
+|---|---|---|---|
+| Ralentí muy inestable, pierde potencia y se apaga, peor en frío y con el aire o las luces, **sin códigos** (1.0 de 2016) | Válvula de control de aceite (OCV) del variador (CVVT) de escape trabada | Comparar en datos en vivo la posición **deseada y la real** de cada árbol de levas: en el caso, la de escape estaba a unos 23° de la deseada y la de admisión bien. Después, sacar la válvula y activarla con una fuente con límite de corriente: debe moverse y hacer clic. **La resistencia no alcanza**: la trabada medía 8.2 Ω, igual que la buena | Confirmado: [caso](../../../casos/kia-picanto-2016-valvula-cvvt-escape.md) |
+| Dirección dura, luz EPS encendida, C1622 en la dirección y un código del sensor de velocidad en el motor (1.2 de 2018) | Cable roto del sensor de velocidad de la rueda delantera derecha. **No es el motor ni el módulo de la dirección** | Comparar la velocidad que ven los dos módulos: en el caso, la dirección marcaba 250–255 km/h con el auto detenido y el motor 0 km/h andando. Seguir el cable del sensor desde la rueda, sobre todo si hubo un golpe de ese lado | Confirmado: [caso](../../../casos/kia-picanto-2018-c1622-direccion-dura.md) |
+
+**Notas del modelo:**
+- **Ralentí inestable después de un trabajo en la distribución:** también puede estar fuera de punto. Si las dos levas siguen a la posición deseada, el variador trabaja; si una sola queda lejos, prueba su válvula antes de desarmar la distribución.
+- **El 1.2 de 2018 del caso no tiene ABS:** el velocímetro usa otro sensor, así que puede marcar bien aunque la computadora del motor y la dirección no reciban velocidad. El módulo de la dirección no se lee con un ELM327 genérico.
+
 ## Boletines del fabricante (NHTSA)
 
 Boletines técnicos, campañas de servicio y extensiones de garantía que el fabricante envió a la NHTSA **[F20]** (ver [fuentes](../referencias/fuentes.md)). Las **extensiones de garantía son programas de EE. UU.**: en otros países pregunta en la agencia con el VIN si aplican. La información técnica (qué falla, con qué código y cómo se repara) sirve en cualquier país.
