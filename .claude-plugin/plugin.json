@@ -1,6 +1,6 @@
 {
   "name": "diagnostico-auto",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Diagnostica fallas de autos como un mecánico: lee códigos de falla, datos en vivo, freeze frame, grabaciones y modo 06 con un adaptador OBD2 ELM327, y los interpreta con una skill de diagnóstico.",
   "author": {
     "name": "Contribuidores de diagnostico-auto",
@@ -23,18 +23,12 @@
       "title": "Velocidad del adaptador",
       "description": "Solo si la autodetección falla: 38400 o 115200. Vacío = autodetectar.",
       "default": ""
-    },
-    "python": {
-      "type": "string",
-      "title": "Comando de Python",
-      "description": "Comando para ejecutar Python 3 con las dependencias instaladas (pip install obd mcp). Suele ser python en Windows y python3 en Mac y Linux.",
-      "default": "python"
     }
   },
   "mcpServers": {
     "diagnostico-obd": {
-      "command": "${user_config.python}",
-      "args": ["${CLAUDE_PLUGIN_ROOT}/obd_mcp.py"],
+      "command": "uv",
+      "args": ["run", "--script", "${CLAUDE_PLUGIN_ROOT}/obd_mcp.py"],
       "env": {
         "OBD_PORT": "${user_config.obd_port}",
         "OBD_BAUD": "${user_config.obd_baud}"

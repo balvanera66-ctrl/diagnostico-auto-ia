@@ -1,3 +1,7 @@
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["obd==0.7.3", "mcp>=2.0,<3"]  # obd fijo: el conector corrige fallos de esa versión
+# ///
 """Conector MCP para leer la computadora del auto con un adaptador OBD2 ELM327.
 
 Puerto: variable de entorno OBD_PORT (ej. COM3, o socket://localhost:35000 para el emulador).
