@@ -30,7 +30,7 @@ La skill también sirve **sin el conector**: copia o fotografía lo que muestra 
 | `grabar_datos` | Graba sensores varios segundos: mínimo, máximo, promedio y cruces de la sonda O2 (detecta sondas lentas, catalizador agotado y ralentí inestable) |
 | `leer_pruebas_monitores` | Pruebas internas de la computadora (modo 06): fallos de encendido por cilindro antes de que aparezca el código, y catalizador, sondas, EVAP y EGR con sus límites. En autos anteriores a CAN (aprox. 2008) no hay fallos por cilindro y las pruebas salen con número, sin nombre |
 | `leer_freeze_frame` | Cómo estaba el motor cuando apareció la falla |
-| `escanear_modulos` | Busca otros módulos (ABS, airbag, transmisión, carrocería) y lee sus códigos, sin borrar nada. Solo en autos CAN (aprox. 2008 en adelante) y GM con J1850 VPW, y solo los módulos que usan el método estándar. **Probado con respuestas simuladas, todavía no en un auto real** |
+| `escanear_modulos` | Busca otros módulos (ABS, airbag, transmisión, carrocería) y lee sus códigos, sin borrar nada. Solo en autos CAN (aprox. 2008 en adelante) y GM con J1850 VPW, y solo los módulos que usan el método estándar. **Probado con respuestas simuladas. Algunos adaptadores clon no dejan elegir el módulo: en ese caso lee solo el motor y lo avisa** |
 | `borrar_codigos_falla` | Borra los códigos, siempre pidiendo confirmación antes |
 
 ## Instalación

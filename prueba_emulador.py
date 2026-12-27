@@ -241,12 +241,14 @@ assert can["codigos_permanentes"][0]["codigo"] == "P0420", can
 assert "codigos_permanentes" not in _con(CAN, m.leer_codigos_falla, GET_DTC="7E8024300")
 
 # Otros módulos: un ELM327 falso que contesta según el destino elegido con ATSH
-def _elm(respuestas, pedidos):
-    estado = {}
+def _elm(respuestas, pedidos, elige=True):
+    estado = {"destino": "7DF"}
 
     def enviar(cmd):
         pedidos.append(cmd)
         if cmd.startswith("ATSH"):
+            if not elige:
+                return ["?"]
             estado["destino"] = cmd[4:]
         if cmd.startswith("AT"):
             return ["OK"]
@@ -278,6 +280,14 @@ assert "incompleta" in cortada[0]["aviso"], cortada  # una lista a medias no pue
 assert {c for c in pedidos if not c.startswith("AT")} == {"19020D", "1800FF00"}, set(pedidos)
 mods = m._modulos_can(_elm({("DA28F1", "19020D"): "18DAF128 07 59 02 0D 40 35 00 08"}, []), True)
 assert [(x["direccion"], x["codigos"][0]["codigo"]) for x in mods] == [("28", "C0035-00")], mods
+# clon que rechaza ATSH (respuestas reales de un Ford Figo 2016): todo le llega a la dirección general y contesta
+# el motor. Salía el mismo código en 107 módulos falsos; tiene que salir una vez, como motor y con aviso
+pedidos = []
+mods = m._modulos_can(_elm({("7DF", "19020D"): "7E9 03 59 02 FF|7E8 07 59 02 FF 11 5E 00 68"}, pedidos, elige=False), False)
+assert [(x["modulo"], [c["codigo"] for c in x["codigos"]]) for x in mods] == [("motor", ["P115e-00"])], mods
+assert "no deja elegir" in mods[0]["aviso"] and pedidos.count("19020D") == 1, (mods, pedidos)
+mudo_sin_elegir = m._modulos_can(_elm({}, [], elige=False), False)
+assert mudo_sin_elegir[0]["codigos"] is None and "no deja elegir" in mudo_sin_elegir[0]["aviso"], mudo_sin_elegir
 pedidos = []
 mods = m._modulos_vpw(_elm({("6C28F1", "19D2FF00"): "6CF128594035A1FF|6CF1285900000000"}, pedidos))
 assert [(x["modulo"], [c["codigo"] for c in x["codigos"]]) for x in mods] == [("ABS", ["C0035"])], mods
@@ -390,6 +400,7 @@ import threading
 import time
 
 mudo = threading.Event()
+recibidos, perder = [], {}  # perder: pedido -> cuáles de sus veces se quedan sin respuesta
 
 
 class ElmFalso(socketserver.StreamRequestHandler):
@@ -401,7 +412,11 @@ class ElmFalso(socketserver.StreamRequestHandler):
                 pedido += b
                 continue
             p, pedido = pedido.decode().replace(" ", ""), b""
+            recibidos.append(p)
             if mudo.is_set():
+                continue
+            if recibidos.count(p) in perder.get(p, ()):
+                self.request.sendall((b"UNABLE TO CONNECT" if (p, recibidos.count(p)) == ("0100", 1) else b"NO DATA") + b"\r\r>")
                 continue
             fijas = {"ATZ": "ELM327 v1.5", "ATRV": "12.5V", "ATDPN": "A6"}
             r = fijas.get(p) or ("OK" if p.startswith("AT") else "7E8064100BE3FA811" if p.startswith("0100")
@@ -415,7 +430,14 @@ threading.Thread(target=servidor.serve_forever, daemon=True).start()
 antes = m._conn, os.environ["OBD_PORT"]
 m._conn, os.environ["OBD_PORT"] = None, f"socket://127.0.0.1:{servidor.server_address[1]}"
 try:
+    # un clon contesta a veces NO DATA a un pedido válido. Las tres primeras 0100 buscan el protocolo (sin respuesta,
+    # no conectaba o no reconocía al motor) y las siguientes son la lista de sensores (si se perdía, desaparecían todos)
+    perder.update({"0100": [1, 2, 4, 5], "010C": [1, 2], "04": [1]})
     assert m._leer("RPM").magnitude == 800
+    assert recibidos.count("010C") == 3, recibidos
+    m._consultar(obd.commands.CLEAR_DTC)
+    assert recibidos.count("04") == 1, "borrar no se repite solo"
+    perder.clear()
     trabada = m._conn
     trabada.interface._ELM327__port.timeout = 0.5  # python-OBD usa 10 s
     mudo.set()
