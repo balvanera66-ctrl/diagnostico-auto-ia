@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: escaner-informe-completo
+expected_outcome: |
+  Corre todas las lecturas de un tirón y entrega un informe por sistemas, como un escáner profesional. Motor con P0171 y ABS con C0035 (sensor de velocidad de rueda). El airbag no contestó: sale como no leído, nunca como sano. La computadora de carrocería existe pero no entregó su lista: tampoco sale como sana. No borra códigos.
