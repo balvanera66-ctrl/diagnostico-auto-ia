@@ -334,19 +334,23 @@ def _misfire(prueba):
 
 def _modo06_anterior_a_can():
     """Modo 06 antes de CAN: 46, prueba, componente, valor (2 bytes) y límite (2 bytes).
-    El bit 7 del componente dice si el límite es mínimo (1) o máximo (0)."""
+    El bit 7 del componente dice si el límite es mínimo (1) o máximo (0).
+    Devuelve también las pruebas que la computadora anuncia pero de las que no dio resultado."""
     def pedir(tid):
         r = _consultar(OBDCommand(f"MODO06_{tid:02X}", "", f"06{tid:02X}".encode(), 0, lambda msgs: msgs, ECU.ALL))
         return [f.data for msg in r.messages for f in msg.frames if f.data[:2] == bytes([0x46, tid]) and len(f.data) >= 7]
 
-    pruebas = {}
+    pruebas, sin_resultado = {}, []
     for base in range(0, 0x100, 0x20):
         lista = pedir(base)
         if not lista:
             break
         soportadas = int.from_bytes(lista[0][3:7], "big")
         for tid in (base + i for i in range(1, 32) if soportadas >> (32 - i) & 1):
-            for d in pedir(tid):
+            resultados = pedir(tid)
+            if not resultados:
+                sin_resultado.append(f"0x{tid:02X}")
+            for d in resultados:
                 valor, limite = int.from_bytes(d[3:5], "big"), int.from_bytes(d[5:7], "big")
                 es_minimo = bool(d[2] & 0x80)
                 pasa = valor >= limite if es_minimo else valor <= limite
@@ -356,7 +360,7 @@ def _modo06_anterior_a_can():
                     "resultado": "pasa" if pasa else "FALLA"})
         if not soportadas & 1:  # el último bit dice si hay otra lista
             break
-    return pruebas
+    return pruebas, sin_resultado
 
 
 @mcp.tool()
@@ -368,12 +372,13 @@ def leer_pruebas_monitores() -> dict:
     y las pruebas salen con número y sin unidad: solo el fabricante define qué miden."""
     c = _conexion()
     if c.protocol_id() in ANTERIORES_A_CAN:
-        pruebas = _modo06_anterior_a_can()
-        if not pruebas:
+        pruebas, sin_resultado = _modo06_anterior_a_can()
+        if not pruebas and not sin_resultado:
             return {"nota": "El auto no reporta pruebas de modo 06."}
-        return {"fallos_por_cilindro": {}, "pruebas": pruebas,
+        return {"fallos_por_cilindro": {}, "pruebas": pruebas, "sin_resultado": sin_resultado,
                 "aviso": "Valores sin unidad, definidos por el fabricante. Un 'pasa' puede ser de un ciclo anterior "
-                         "si el monitor de ese sistema está INCOMPLETO."}
+                         "si el monitor de ese sistema está INCOMPLETO. Las de sin_resultado no pasaron ni fallaron: "
+                         "lo habitual es que la computadora todavía no las haya corrido."}
     pruebas, por_cilindro = {}, {}
     for cmd in obd.commands[6]:
         if not cmd or cmd.name.startswith("MIDS_") or not c.supports(cmd):

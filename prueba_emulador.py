@@ -215,6 +215,7 @@ clon = _con(CLON, m.leer_pruebas_monitores, MODO06_00="486B014600FF00000001", MO
             MODO06_58="486B0146588038002300\n486B014658013900C800\n486B0146580232003200")
 assert [(t["valor"], t["minimo"], t["maximo"], t["resultado"]) for t in clon["pruebas"]["Prueba del fabricante 0x58"]] == [
     ("14336", "8960", None, "pasa"), ("14592", None, "51200", "pasa"), ("12800", None, "12800", "pasa")], clon
+assert clon["sin_resultado"] == ["0x48"], clon  # la computadora la anuncia, pero todavía no la corrió
 clon = _con(VIEJO, m.leer_pruebas_monitores, MODO06_00="486B104600FF8000000000", MODO06_01="486B1046018010002300AA\n486B104601023300320000")
 assert [t["resultado"] for t in clon["pruebas"]["Prueba del fabricante 0x01"]] == ["FALLA", "FALLA"], clon
 assert "nota" in _con(CLON, m.leer_pruebas_monitores)

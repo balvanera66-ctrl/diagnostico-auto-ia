@@ -43,7 +43,7 @@ Una sola lectura no muestra si algo oscila, está lento o es inestable. Graba cu
 
 ## Pruebas internas (`leer_pruebas_monitores`, modo 06)
 
-La computadora prueba sus sistemas mientras el auto anda y guarda cada resultado con sus límites. El modo 06 muestra esos resultados aunque todavía no haya ningún código: sirve para ver una falla que está empezando. Cada marca reporta pruebas distintas. En autos anteriores a CAN (aprox. 2008) no hay fallos por cilindro y las pruebas salen con número y sin unidad: sirve ver si pasan o fallan, pero no adivines qué miden.
+La computadora prueba sus sistemas mientras el auto anda y guarda cada resultado con sus límites. El modo 06 muestra esos resultados aunque todavía no haya ningún código: sirve para ver una falla que está empezando. Cada marca reporta pruebas distintas. En autos anteriores a CAN (aprox. 2008) no hay fallos por cilindro y las pruebas salen con número y sin unidad: sirve ver si pasan o fallan, pero no adivines qué miden. Qué mide cada número lo define el fabricante para cada modelo y motor: la del Tracker 2002 2.5 L está en [chevrolet](../marcas/chevrolet.md). Las de `sin_resultado` no pasaron ni fallaron: lo habitual es que todavía no se hayan corrido, y para eso hay que manejar.
 
 **Fallos por cilindro (`fallos_por_cilindro`):**
 - **Compara los cilindros entre sí**, no con un número fijo. Los conteos dependen de la marca y de cómo se manejó el auto.
