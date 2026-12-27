@@ -15,6 +15,7 @@ import time
 import obd
 from obd import ECU, OBDCommand, OBDStatus
 from obd.decoders import dtc, parse_dtc
+from obd.elm327 import ELM327
 from obd.OBDResponse import StatusTest
 from obd.protocols.protocol_legacy import LegacyProtocol
 from obd.utils import try_port
@@ -67,6 +68,25 @@ def _parse_sin_control(self, frame):
 
 LegacyProtocol.sin_control = False
 LegacyProtocol.parse_frame = _parse_sin_control
+
+_read_elm = ELM327._ELM327__read
+
+
+def _read_o_desconectar(self, *args, **kwargs):
+    """Un ELM327 siempre contesta algo, aunque sea "NO DATA". Si se queda mudo, python-OBD 0.7.3 repite la espera
+    de 10 s unas 12 veces y devuelve vacío, como si el auto no tuviera el dato. Aquí el silencio cuenta como
+    conexión perdida: quien consulta reconecta y repite, o avisa si no pudo."""
+    puerto, inicio = self._ELM327__port, time.monotonic()
+    lineas = _read_elm(self, *args, **kwargs)
+    # 0.9: el reloj de Windows puede marcar un poco menos que la espera real
+    if puerto and not lineas and time.monotonic() - inicio >= puerto.timeout * 0.9:
+        self._ELM327__status = OBDStatus.NOT_CONNECTED
+        puerto.close()
+        self._ELM327__port = None
+    return lineas
+
+
+ELM327._ELM327__read = _read_o_desconectar
 
 # Sensores que más sirven para diagnosticar; solo se leen los que el auto soporta.
 SENSORES = [
@@ -131,7 +151,8 @@ def _por_que_no_conecta(puerto, estado, puertos):
         return (f"El puerto {puerto} existe, pero no se pudo abrir. Cierra otras apps que lo usen (Torque, ScanMaster). "
                 "Si es Bluetooth, revisa que el adaptador esté encendido y cerca. En Linux, revisa los permisos del puerto.")
     return (f"El puerto {puerto} abre, pero no contesta un ELM327. Puede ser otro aparato (puertos de esta PC: {vistos}), "
-            "el adaptador sin corriente, o una velocidad distinta: prueba OBD_BAUD en 38400 o 115200.")
+            "el adaptador sin corriente o trabado (desenchúfalo 10 segundos), "
+            "o una velocidad distinta: prueba OBD_BAUD en 38400 o 115200.")
 
 
 def _conexion():
@@ -185,7 +206,7 @@ def _consultar(cmd):
         r = c.query(cmd, force=True)
         if r.is_null() and not c.is_connected():
             raise ToolError("Se perdió la conexión con el adaptador otra vez al repetir la lectura. "
-                               "Revisa que el adaptador esté bien enchufado y no se mueva; "
+                               "Desenchufa el adaptador 10 segundos, vuelve a enchufarlo bien y repite; "
                                "si es WiFi o Bluetooth, acércate al auto.")
     return r
 
@@ -549,12 +570,13 @@ def escanear_modulos() -> dict:
 
     def enviar(cmd):
         # python-OBD 0.7.3 no ofrece una consulta cruda: la pública interpreta todo como respuesta del motor
-        return c.interface._ELM327__send(cmd.encode())
+        lineas = c.interface._ELM327__send(cmd.encode())
+        if not c.is_connected():
+            raise ToolError("Se perdió la conexión con el adaptador durante el escaneo. Revisa que esté bien enchufado y repite.")
+        return lineas
 
     try:
         modulos = _modulos_vpw(enviar) if protocolo == "2" else _modulos_can(enviar, protocolo in {"7", "9"})
-        if not c.is_connected():
-            raise ToolError("Se perdió la conexión con el adaptador durante el escaneo. Revisa que esté bien enchufado y repite.")
     finally:
         # deja el adaptador como estaba, apuntando al motor; reconectar por Bluetooth es más lento y a veces falla
         for at in ("ATSH" + {"2": "686AF1", "7": "DB33F1", "9": "DB33F1"}.get(protocolo, "7DF"), "ATCRA", "ATFCSM0", "ATST32"):
