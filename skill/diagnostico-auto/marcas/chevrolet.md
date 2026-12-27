@@ -40,6 +40,56 @@ Fallas típicas reportadas en talleres. Salvo las marcadas como **Confirmado**, 
 |---|---|---|---|
 | P0171 | Válvula PCV que deja pasar aire de más | En datos en vivo, el MAF medido queda muy por debajo del calculado. Tapar la entrada de la PCV en la admisión: si los dos valores se igualan, es la PCV. Una pista: al sacar la varilla del aceite se oye succión y el motor cambia | Confirmado: [caso](../../../casos/chevrolet-tracker-18-p0171.md) |
 
+## Tracker (2002, V6 2.5 L)
+
+Es la plataforma del Suzuki Grand Vitara, sin relación con la Tracker / Trax 1.8 L. Todo lo de esta sección sale de la hoja de GM para este modelo y motor **[F25]**: **no la uses en otro auto**, porque los números de las pruebas cambian.
+
+### Qué mide cada prueba del modo 06
+
+B1 y B2 son los bancos; S1 es la sonda delantera y S2 la trasera. El conector muestra el valor crudo: multiplícalo por la escala.
+
+| Prueba | Qué mide | Código | Escala |
+|---|---|---|---|
+| 0x42, 0x43 | Desgaste del catalizador, B1 y B2 | P0420, P0430 | ÷ 65536 |
+| 0x44 | Fuga pequeña del EVAP | P0442 | × 0.000047936 = mm² |
+| 0x45 | Fuga grande del EVAP | P0455 | (valor − 32768) × 0.001912 = mmHg |
+| 0x5C | Válvula de purga del EVAP | P0496 | × 0.001912 = mmHg |
+| 0x47, 0x48 | Voltaje mínimo y máximo, B1S1 | P0131, P0132, P1132 | × 0.0390625 = mV |
+| 0x53, 0x54 | Lo mismo, B2S1 | P0151, P0152 | × 0.0390625 = mV |
+| 0x4A, 0x56 | Sonda sin actividad, B1S1 y B2S1 | P0134, P0154 | × 0.0390625 = mV |
+| 0x49, 0x55 | Sonda lenta, B1S1 y B2S1 | P0133, P0153 | componente 0x00: ÷ 16384. El 0x01 es el periodo en ms, pero la hoja da escalas distintas para cada banco: no lo conviertas |
+| 0x4C, 0x58 | Voltaje de la sonda trasera, B1S2 y B2S2 (componente 0x02 = voltaje mínimo) | P0137, P0138; P0156, P0158 | × 0.0390625 = mV |
+| 0x59 | Voltaje de la sonda trasera, B2S2 | P0157 | × 0.0390625 = mV |
+| 0x4E, 0x4F, 0x5A, 0x5B | Corriente del calentador: B1S1, B1S2, B2S1, B2S2 | P0135, P0141, P0155, P0161 | × 0.15625 = mA (la hoja no da la unidad; se deduce de su límite, 10 000) |
+| 0x51 | Flujo de la EGR | P0401, P0402 | × 0.00061035 = mmHg |
+
+Ejemplo: 0x58, componente 0x02, valor 12800 = 500 mV, con límite máximo de 500 mV: pasa justo en el límite.
+
+### Cómo completar los monitores
+
+Si salen INCOMPLETOS, o hay pruebas en `sin_resultado`, no es una falla: falta manejar en estas condiciones. Siempre dentro del límite de velocidad y sin mirar el escáner al conducir.
+
+| Monitor | Condiciones |
+|---|---|
+| Catalizador | 70–130 km/h y 1750–3500 rpm estables, motor caliente |
+| Sondas delanteras | 30–120 km/h y 1300–4000 rpm, al menos 20 s con el acelerador quieto |
+| Sondas traseras | Soltar el acelerador unos segundos y dejar que el auto baje de velocidad solo |
+| EGR | 50–130 km/h y 1600–3500 rpm |
+| EVAP | Unos 13 minutos desde el arranque, 10–130 km/h, tanque sin llenar (menos de 56 L), aire de admisión entre −10 y 62 °C |
+
+En la práctica: arrancar y manejar unos 15 minutos, luego varios minutos en carretera a 80–100 km/h con el acelerador quieto, y soltarlo por completo unas cuantas veces. Después, leer **sin borrar los códigos**: borrar reinicia todo.
+
+### Códigos propios
+
+| Código | Qué indica |
+|---|---|
+| P1132, P1152 | Sonda delantera (B1, B2) en corto con su calentador |
+| P1450, P1451 | Sensor de presión barométrica |
+| P1500 | Circuito de la señal de arranque |
+| P1510 | Alimentación de respaldo de la computadora |
+
+La computadora del motor también maneja la transmisión automática: sus códigos (P0705, P0741, P0751, P1875 y otros) salen en `leer_codigos_falla`. El ABS y el airbag son módulos aparte.
+
 ## Silverado 1500 (2014–2018)
 
 | Código o síntoma | Causa típica | Cómo confirmarla | Estado |
