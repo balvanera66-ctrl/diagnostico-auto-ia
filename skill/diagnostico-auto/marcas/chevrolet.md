@@ -88,7 +88,10 @@ En la práctica: arrancar y manejar unos 15 minutos, luego varios minutos en car
 | P1500 | Circuito de la señal de arranque |
 | P1510 | Alimentación de respaldo de la computadora |
 
-La computadora del motor también maneja la transmisión automática: sus códigos (P0705, P0741, P0751, P1875 y otros) salen en `leer_codigos_falla`. El ABS y el airbag son módulos aparte.
+La computadora del motor también maneja la transmisión automática: sus códigos (P0705, P0741, P0751, P1875 y otros) salen en `leer_codigos_falla`. El ABS y el airbag son módulos aparte, y `escanear_modulos` no los alcanza en este auto (ISO 9141-2). Opciones:
+
+- Un escáner multimarca o de Suzuki, entrando como Chevrolet Tracker o como Suzuki Grand Vitara.
+- [SZ Viewer](https://malykh.com/soft/sz-viewer/), app para Suzuki que lee ABS y airbag por línea K con un ELM327. Su autor avisa que algunos clones "v1.5" no sirven y que, si el auto usa ISO 9141 antiguo, puede no conectar con algunos módulos. Sin probar en este modelo.
 
 ## Silverado 1500 (2014–2018)
 

@@ -9,10 +9,12 @@ Si no se define, se prueban los puertos de la PC, primero los más probables.
 OBD_BAUD (opcional): velocidad fija, ej. 38400, si la autodetección falla.
 """
 import os
+import re
 import time
 
 import obd
 from obd import ECU, OBDCommand, OBDStatus
+from obd.decoders import dtc, parse_dtc
 from obd.OBDResponse import StatusTest
 from obd.protocols.protocol_legacy import LegacyProtocol
 from obd.utils import try_port
@@ -77,6 +79,10 @@ SENSORES = [
     "OIL_TEMP", "FUEL_RAIL_PRESSURE_DIRECT", "FUEL_RAIL_PRESSURE_VAC",
     "BAROMETRIC_PRESSURE", "AMBIANT_AIR_TEMP", "WARMUPS_SINCE_DTC_CLEAR",
 ]
+# Todos los que define el modo 01, con los de arriba primero. Se quitan las listas internas y lo que leen otras herramientas.
+TODOS = SENSORES + [c.name for c in obd.commands[1] if c and c.name not in SENSORES
+                    and not c.name.startswith(("PIDS_", "STATUS", "FREEZE_DTC"))]
+PERMANENTES = OBDCommand("GET_PERMANENT_DTC", "Códigos permanentes", b"0A", 0, dtc, ECU.ALL)  # falta en python-OBD
 
 
 CHIPS_USB = {0x1A86, 0x10C4, 0x0403, 0x067B}  # CH340, CP210x, FTDI y PL2303: los de los cables ELM327
@@ -220,7 +226,8 @@ def estado_conexion() -> dict:
 
 @mcp.tool()
 def leer_codigos_falla() -> dict:
-    """Lee los códigos de falla guardados (modo 03), los pendientes (modo 07),
+    """Lee los códigos de falla guardados (modo 03), los pendientes (modo 07), los permanentes
+    (modo 0A, si el auto los tiene: siguen ahí después de borrar, hasta que la falla se repara),
     si la luz de 'check engine' está encendida y el estado de los monitores."""
     estado = _leer("STATUS")
     monitores = {}
@@ -237,6 +244,10 @@ def leer_codigos_falla() -> dict:
         "codigos_pendientes": _codigos(pendientes.value) if _respondio(pendientes, 0x07) else None,
         "monitores": monitores,
     }
+    if _conexion().protocol_id() not in ANTERIORES_A_CAN:
+        permanentes = _consultar(PERMANENTES)
+        if _respondio(permanentes, 0x0A):
+            resultado["codigos_permanentes"] = _codigos(permanentes.value)
     # Los autos anteriores a CAN no contestan la lista cuando está vacía; el contador sí dice que son 0.
     if (resultado["codigos_guardados"] is None and resultado["cantidad_codigos"] == 0
             and not resultado["luz_check_engine"] and _conexion().protocol_id() in ANTERIORES_A_CAN):
@@ -255,10 +266,10 @@ def leer_codigos_falla() -> dict:
 
 @mcp.tool()
 def leer_datos_en_vivo() -> dict:
-    """Toma una lectura de los sensores principales (RPM, temperatura, ajustes de combustible,
-    sondas O2, MAF, etc.). Solo devuelve los que el auto soporta."""
+    """Toma una lectura de todos los sensores del motor que el auto soporta (RPM, temperatura,
+    ajustes de combustible, sondas O2, MAF, etc.)."""
     datos = {}
-    for nombre in SENSORES:
+    for nombre in TODOS:
         v = _leer(nombre)
         if v is not None:
             datos[nombre] = str(v)
@@ -420,12 +431,137 @@ def leer_freeze_frame() -> dict:
     if not disparador.value or disparador.value[0] == "P0000":  # (codigo, descripcion)
         return {"nota": "No hay freeze frame guardado (no hay códigos confirmados)."}
     datos["codigo_que_lo_disparo"] = disparador.value[0]
-    for nombre in SENSORES:
+    for nombre in TODOS:
         if "DTC_" + nombre in obd.commands:
             v = _leer("DTC_" + nombre)
             if v is not None:
                 datos[nombre] = str(v)
     return datos
+
+
+MODULOS_CAN = {"7E0": "motor", "7E1": "transmisión (habitual)"}  # las demás direcciones las elige cada marca
+MODULOS_GM = {"10": "motor", "28": "ABS", "40": "carrocería (BCM)", "58": "airbag"}
+ESTADOS_DTC = {0x01: "presente ahora", 0x04: "pendiente", 0x08: "confirmado"}
+
+
+def _mensajes_can(lineas, largo_id):
+    """Une los cuadros CAN (ISO-TP) de cada módulo. Devuelve [(datos, completo)]."""
+    mensajes, abiertos = [], {}
+    for linea in lineas:
+        linea = linea.replace(" ", "")
+        if not re.fullmatch(rf"[0-9A-F]{{{largo_id}}}([0-9A-F]{{2}})+", linea):
+            continue  # NO DATA, CAN ERROR, etc.
+        quien, b = linea[:largo_id], bytes.fromhex(linea[largo_id:])
+        if b[0] >> 4 == 0:
+            mensajes.append((b[1:1 + b[0]], True))
+        elif b[0] >> 4 == 1 and len(b) > 1:
+            abiertos[quien] = ((b[0] & 0x0F) << 8 | b[1], bytearray(b[2:]))
+        elif b[0] >> 4 == 2 and quien in abiertos:
+            abiertos[quien][1].extend(b[1:])
+    return mensajes + [(bytes(d[:n]), len(d) >= n) for n, d in abiertos.values()]
+
+
+def _modulos_can(enviar, id_largo):
+    """Pide a cada dirección su lista de códigos: UDS 19 02 y, si no lo maneja, KWP 18 00. Solo lectura."""
+    # shortcut: en 11 bits solo direcciones 7x0-7x7 (las de casi todas las marcas); ampliar si aparece un auto con otras
+    if id_largo:
+        largo_id, dirs = 8, [f"{d:02X}" for d in range(1, 256) if d not in (0x33, 0xF1)]
+    else:
+        largo_id, dirs = 3, [f"{d:03X}" for d in range(0x700, 0x800) if not d & 8]
+        enviar("ATCF700")  # de fábrica solo deja pasar las respuestas del motor (7E8-7EF)
+        enviar("ATCM700")
+    enviar("ATST19")  # 100 ms de espera: un módulo contesta en 50
+
+    def pedir(cmd, fc):
+        mensajes = _mensajes_can(enviar(cmd), largo_id)
+        if not all(completo for _, completo in mensajes):
+            # lista larga: el módulo espera que le autoricen a mandar el resto
+            for at in ("ATFCSH" + fc, "ATFCSD300000", "ATFCSM1"):
+                enviar(at)
+            mensajes = _mensajes_can(enviar(cmd), largo_id)
+        servicio = int(cmd[:2], 16)
+        aceptado = [m for m in mensajes if m[0][:1] == bytes([servicio + 0x40])]
+        negado = [m for m in mensajes if m[0][:2] == bytes([0x7F, servicio])]
+        return (aceptado or negado or [(b"", True)])[0]
+
+    modulos = []
+    for d in dirs:
+        enviar(f"ATSHDA{d}F1" if id_largo else f"ATSH{d}")
+        fc = f"18DA{d}F1" if id_largo else d
+        datos, completo = pedir("19020D", fc)
+        if datos == b"\x7f\x19\x78":  # pidió más tiempo
+            enviar("ATSTFF")
+            datos, completo = pedir("19020D", fc)
+            enviar("ATST19")
+        if not datos:
+            continue
+        codigos = None
+        if datos[0] == 0x59:
+            codigos = [{"codigo": f"{cod[0]}-{datos[i + 2]:02X}",
+                        "estado": [t for bit, t in ESTADOS_DTC.items() if datos[i + 3] & bit]}
+                       for i in range(3, len(datos) - 3, 4) if (cod := parse_dtc(tuple(datos[i:i + 2])))]
+        else:
+            datos, completo = pedir("1800FF00", fc)
+            if datos[:1] == b"\x58":
+                codigos = [{"codigo": cod[0]} for i in range(2, len(datos) - 2, 3)
+                           if (cod := parse_dtc(tuple(datos[i:i + 2])))]
+        modulo = {"direccion": d, "codigos": codigos,
+                  "modulo": "motor" if id_largo and d == "10" else MODULOS_CAN.get(d, "sin identificar")}
+        if codigos is None:
+            modulo["aviso"] = "El módulo existe, pero no entregó sus códigos por el método estándar."
+        elif not completo:
+            modulo["aviso"] = "Lista incompleta: el adaptador cortó la respuesta. Puede haber más códigos."
+        modulos.append(modulo)
+    return modulos
+
+
+def _modulos_vpw(enviar):
+    """GM anterior a CAN (J1850 VPW): cada módulo contesta una línea por código, y 0000 cuando no hay más."""
+    modulos = []
+    for d, nombre in MODULOS_GM.items():
+        enviar(f"ATSH6C{d}F1")
+        lineas = [linea.replace(" ", "") for linea in enviar("19D2FF00")]
+        propias = [bytes.fromhex(linea) for linea in lineas if re.fullmatch(rf"6CF1{d}([0-9A-F]{{2}})+", linea)]
+        if not propias:
+            continue
+        listas = [b for b in propias if b[3:4] == b"\x59" and len(b) >= 6]
+        codigos = [{"codigo": cod[0]} for b in listas if (cod := parse_dtc(tuple(b[4:6])))]
+        modulos.append({"direccion": d, "modulo": nombre, "codigos": codigos if listas else None})
+    return modulos
+
+
+@mcp.tool()
+def escanear_modulos() -> dict:
+    """Busca otros módulos además del motor (ABS, airbag, transmisión, carrocería...) y lee sus códigos.
+    Solo lee: no borra ni cambia nada. Tarda alrededor de un minuto. Llave en ON y auto detenido.
+    Funciona en autos CAN (aprox. 2008 en adelante) y en GM con J1850 VPW; en los demás devuelve una nota.
+    No todos los módulos usan el método estándar: que uno no aparezca NO significa que esté sano."""
+    c = _conexion()
+    velocidad = _leer("SPEED")
+    if velocidad is not None and velocidad.magnitude > 0:
+        raise ToolError("El auto está en movimiento. Detenlo por completo antes de escanear los otros módulos.")
+    protocolo = c.protocol_id()
+    if protocolo in ANTERIORES_A_CAN - {"2"}:
+        return {"modulos": None, "nota": (
+            f"Este auto usa {c.protocol_name()}. Con ese protocolo cada marca lee el ABS y el airbag a su manera y no hay "
+            "un método público confirmado: hace falta un escáner de la marca o multimarca. Si la computadora del motor "
+            "también maneja la transmisión, sus códigos (P07xx) ya salen en leer_codigos_falla.")}
+
+    def enviar(cmd):
+        # python-OBD 0.7.3 no ofrece una consulta cruda: la pública interpreta todo como respuesta del motor
+        return c.interface._ELM327__send(cmd.encode())
+
+    try:
+        modulos = _modulos_vpw(enviar) if protocolo == "2" else _modulos_can(enviar, protocolo in {"7", "9"})
+        if not c.is_connected():
+            raise ToolError("Se perdió la conexión con el adaptador durante el escaneo. Revisa que esté bien enchufado y repite.")
+    finally:
+        # deja el adaptador como estaba, apuntando al motor; reconectar por Bluetooth es más lento y a veces falla
+        for at in ("ATSH" + {"2": "686AF1", "7": "DB33F1", "9": "DB33F1"}.get(protocolo, "7DF"), "ATCRA", "ATFCSM0", "ATST32"):
+            enviar(at)
+    return {"modulos": modulos, "aviso": (
+        "Solo aparecen los módulos que contestan el método estándar: que falte uno NO significa que esté sano. "
+        "Si uno sale con codigos null, existe pero no entregó su lista.")}
 
 
 @mcp.tool()

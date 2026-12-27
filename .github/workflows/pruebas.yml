@@ -14,13 +14,13 @@ jobs:
         with:
           python-version: "3.11"
       - name: Instalar dependencias
-        # shortcut: ELM327-emulator solo publica código fuente y su instalador usa pkg_resources,
-        # que setuptools 81+ quitó; quitar el límite cuando el emulador publique una versión que no lo use
+        # el instalador del emulador agrega GITHUB_RUN_NUMBER a su versión; pip la ve inconsistente
+        # y bajaba hasta la 3.0.3, que no contesta a la dirección general 7DF
         run: |
           pip install uv
           uv export --quiet --script obd_mcp.py --no-hashes > dependencias.txt  # la lista está en obd_mcp.py
-          pip install -r dependencias.txt "setuptools<81" wheel
-          pip install --no-build-isolation ELM327-emulator
+          pip install -r dependencias.txt
+          env -u GITHUB_RUN_NUMBER pip install ELM327-emulator==4.0.0
       - name: Revisar la skill
         run: |
           python - <<'EOF'

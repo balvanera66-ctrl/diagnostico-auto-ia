@@ -25,11 +25,12 @@ La skill también sirve **sin el conector**: copia o fotografía lo que muestra 
 | Herramienta | Qué hace |
 |---|---|
 | `estado_conexion` | Conecta y muestra el protocolo, el VIN y el voltaje de la batería |
-| `leer_codigos_falla` | Códigos guardados, pendientes, luz check engine y monitores |
-| `leer_datos_en_vivo` | RPM, temperatura, ajustes de combustible, sondas O2, MAF, etc. |
+| `leer_codigos_falla` | Códigos guardados, pendientes y permanentes, luz check engine y monitores |
+| `leer_datos_en_vivo` | Todos los sensores del motor que el auto soporta: RPM, temperatura, ajustes de combustible, sondas O2, MAF, etc. |
 | `grabar_datos` | Graba sensores varios segundos: mínimo, máximo, promedio y cruces de la sonda O2 (detecta sondas lentas, catalizador agotado y ralentí inestable) |
 | `leer_pruebas_monitores` | Pruebas internas de la computadora (modo 06): fallos de encendido por cilindro antes de que aparezca el código, y catalizador, sondas, EVAP y EGR con sus límites. En autos anteriores a CAN (aprox. 2008) no hay fallos por cilindro y las pruebas salen con número, sin nombre |
 | `leer_freeze_frame` | Cómo estaba el motor cuando apareció la falla |
+| `escanear_modulos` | Busca otros módulos (ABS, airbag, transmisión, carrocería) y lee sus códigos, sin borrar nada. Solo en autos CAN (aprox. 2008 en adelante) y GM con J1850 VPW, y solo los módulos que usan el método estándar. **Probado con respuestas simuladas, todavía no en un auto real** |
 | `borrar_codigos_falla` | Borra los códigos, siempre pidiendo confirmación antes |
 
 ## Instalación

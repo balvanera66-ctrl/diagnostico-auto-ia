@@ -9,7 +9,13 @@ El OBD2 nació para controlar emisiones. Vigila el catalizador, las sondas O2, l
 - **Lo que no tiene que ver con emisiones no genera códigos de motor**: frenos, suspensión, dirección, la mayoría de los ruidos, fugas de líquidos, carrocería. "Sin códigos" no significa "sin falla" **[F1]**.
 - **El escáner ve el síntoma, no siempre la causa.** Un P0302 dice que el cilindro 2 falla, pero no si es la bujía, el inyector o una válvula que no sella. Las causas mecánicas se confirman con pruebas físicas (compresión, vacío) que hace un mecánico **[F3]**.
 
-Además, un ELM327 genérico solo lee la computadora del motor. ABS, airbag y muchas transmisiones necesitan un escáner con acceso a esos módulos (conocimiento general de taller).
+Además, un ELM327 genérico está hecho para la computadora del motor. El conector intenta leer otros módulos con `escanear_modulos` (ABS, airbag, transmisión, carrocería), con estos límites:
+
+- **Autos CAN (aprox. 2008 en adelante):** aparecen los módulos que usan el método estándar. Los que usan uno propio de la marca, o están detrás de una pasarela que bloquea, no aparecen.
+- **GM anterior a CAN con J1850 VPW:** motor, ABS, carrocería y airbag.
+- **Los demás autos anteriores a CAN (ISO 9141-2, KWP, J1850 PWM):** no se puede; hace falta un escáner de la marca o multimarca.
+
+Un módulo que no aparece, o que sale con `codigos` en null, **no está comprobado**: dilo así, nunca "el ABS está bien". Con la luz de ABS o de airbag encendida, si el módulo no aparece, va a un escáner con acceso (🏪).
 
 ## Los tres veredictos
 

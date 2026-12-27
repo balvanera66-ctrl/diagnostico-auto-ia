@@ -17,6 +17,7 @@ assert isinstance(fallas["codigos_guardados"], list), fallas
 
 vivo = m.leer_datos_en_vivo()
 assert "RPM" in vivo, vivo
+assert set(vivo) - set(m.SENSORES) and not any(n.startswith(("PIDS_", "STATUS")) for n in vivo), vivo  # lee todos
 
 ff = m.leer_freeze_frame()
 
@@ -36,6 +37,14 @@ assert m.borrar_codigos_falla()["borrado"] is False  # sin confirmar no borra
 
 # Modo 06: el emulador no lo soporta, así que debe avisar en vez de fallar
 assert "nota" in m.leer_pruebas_monitores()
+
+# Escaneo de módulos de punta a punta; después el adaptador queda como estaba
+_leer = m._leer
+m._leer = lambda n: None if n == "SPEED" else _leer(n)  # el auto del emulador va a 10 km/h
+otros = m.escanear_modulos()
+m._leer = _leer
+assert "modulos" in otros, otros
+assert "RPM" in m.leer_datos_en_vivo() and m.leer_codigos_falla()["cantidad_codigos"] == fallas["cantidad_codigos"]
 
 # Modo 06 con un auto falso: cilindro 3 fallando y catalizador fuera de límite
 import obd
@@ -158,6 +167,9 @@ class AutoCrudo(AdaptadorBien):
     def protocol_id(self):
         return self.protocolo.ELM_ID
 
+    def protocol_name(self):
+        return self.protocolo.ELM_NAME
+
 
 def _con(protocolo, herramienta, *args, **lineas):
     m._conexion = lambda: AutoCrudo(protocolo, **lineas)
@@ -222,6 +234,61 @@ assert "nota" in _con(CLON, m.leer_pruebas_monitores)
 # con byte de control todo sigue igual
 normal = _con(VIEJO, m.leer_datos_en_vivo, COOLANT_TEMP="486B1041055059")
 assert normal["COOLANT_TEMP"].startswith("40 "), normal
+
+# códigos permanentes (modo 0A): solo en CAN, y solo si el auto contesta
+can = _con(CAN, m.leer_codigos_falla, GET_DTC="7E8024300", GET_PERMANENT_DTC="7E8044A010420")
+assert can["codigos_permanentes"][0]["codigo"] == "P0420", can
+assert "codigos_permanentes" not in _con(CAN, m.leer_codigos_falla, GET_DTC="7E8024300")
+
+# Otros módulos: un ELM327 falso que contesta según el destino elegido con ATSH
+def _elm(respuestas, pedidos):
+    estado = {}
+
+    def enviar(cmd):
+        pedidos.append(cmd)
+        if cmd.startswith("ATSH"):
+            estado["destino"] = cmd[4:]
+        if cmd.startswith("AT"):
+            return ["OK"]
+        r = respuestas.get((estado["destino"], cmd), "NO DATA")
+        if "ATFCSM1" in pedidos:  # con control de flujo llega el mensaje entero
+            r = respuestas.get((estado["destino"], cmd, "completo"), r)
+        return r.split("|")
+    return enviar
+
+
+pedidos = []
+mods = m._modulos_can(_elm({
+    ("7E0", "19020D"): "7E8 03 59 02 0D",                                   # motor sin códigos
+    ("760", "19020D"): "768 03 7F 19 78|768 07 59 02 0D 40 35 1F 09",       # "espera" y luego C0035
+    ("7B0", "19020D"): "7B8 10 0B 59 02 0D 90 01 11",                       # largo: hace falta control de flujo
+    ("7B0", "19020D", "completo"): "7B8 10 0B 59 02 0D 90 01 11|7B8 21 08 C1 00 00 04 00 00",
+    ("720", "19020D"): "728 03 7F 19 11", ("720", "1800FF00"): "728 05 58 01 91 23 E0",  # KWP: B1123
+    ("740", "19020D"): "748 03 7F 19 11", ("740", "1800FF00"): "748 03 7F 18 11",        # no deja leer
+}, pedidos), False)
+mods = {x["direccion"]: x for x in mods}
+assert set(mods) == {"7E0", "760", "7B0", "720", "740"}, mods
+assert mods["7E0"]["codigos"] == [] and mods["7E0"]["modulo"] == "motor", mods
+assert mods["760"]["codigos"] == [{"codigo": "C0035-1F", "estado": ["presente ahora", "confirmado"]}], mods
+assert [c["codigo"] for c in mods["7B0"]["codigos"]] == ["B1001-11", "U0100-00"], mods
+assert mods["720"]["codigos"][0]["codigo"] == "B1123" and mods["740"]["codigos"] is None, mods
+cortada = m._modulos_can(_elm({("7B0", "19020D"): "7B8 10 0B 59 02 0D 90 01 11"}, []), False)
+assert "incompleta" in cortada[0]["aviso"], cortada  # una lista a medias no puede pasar por completa
+# solo lectura: nada de borrar (04, 14), escribir, reiniciar ni cambiar de sesión
+assert {c for c in pedidos if not c.startswith("AT")} == {"19020D", "1800FF00"}, set(pedidos)
+mods = m._modulos_can(_elm({("DA28F1", "19020D"): "18DAF128 07 59 02 0D 40 35 00 08"}, []), True)
+assert [(x["direccion"], x["codigos"][0]["codigo"]) for x in mods] == [("28", "C0035-00")], mods
+pedidos = []
+mods = m._modulos_vpw(_elm({("6C28F1", "19D2FF00"): "6CF128594035A1FF|6CF1285900000000"}, pedidos))
+assert [(x["modulo"], [c["codigo"] for c in x["codigos"]]) for x in mods] == [("ABS", ["C0035"])], mods
+assert {c for c in pedidos if not c.startswith("AT")} == {"19D2FF00"}
+# protocolos sin método público, y auto en movimiento
+assert "transmisión" in _con(CLON, m.escanear_modulos)["nota"]
+try:
+    _con(CAN, m.escanear_modulos, SPEED="7E803410D28")
+    raise AssertionError("debió negarse con el auto en movimiento")
+except m.ToolError as e:
+    assert "movimiento" in str(e), e
 
 # Borrar: solo True si la computadora lo confirma
 assert _con(CAN, m.borrar_codigos_falla, True, CLEAR_DTC="7E80144")["borrado"] is True
@@ -333,6 +400,6 @@ r = asyncio.run(_error_que_ve_claude())
 m._conn, m.comports, os.environ["OBD_PORT"] = antes
 assert r.is_error and "ningún puerto" in r.content[0].text, r
 
-for nombre, r in [("conexion", info), ("fallas", fallas), ("en vivo", vivo), ("freeze frame", ff), ("grabacion", grab), ("modo 06 simulado", m06)]:
+for nombre, r in [("conexion", info), ("fallas", fallas), ("en vivo", vivo), ("freeze frame", ff), ("grabacion", grab), ("modulos", otros), ("modo 06 simulado", m06)]:
     print(f"--- {nombre}\n{json.dumps(r, indent=2, ensure_ascii=False, default=str)}")
 print("OK: todas las herramientas respondieron")
