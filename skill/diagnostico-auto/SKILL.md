@@ -21,6 +21,7 @@ Lo que más ayuda, en orden: marca, modelo, año y motor · síntomas (qué nota
 - `leer_freeze_frame`: en qué condiciones apareció la falla (frío o caliente, rpm, carga). Ayuda a reproducirla.
 - `leer_datos_en_vivo`: con el motor caliente en ralentí. Repítela a 2500 rpm si hace falta comparar.
 - `grabar_datos`: para sondas O2, catalizador, mezcla o ralentí inestable (ver [datos-en-vivo](referencias/datos-en-vivo.md)). Antes de empezar, dile al usuario qué hacer durante la grabación (por ejemplo, mantener 2500 rpm).
+- `escanear_modulos`: ante luces de ABS, airbag, dirección o transmisión, o si piden revisar todo el auto. Llave en ON y auto detenido. Que un módulo no aparezca **no** significa que esté sano (ver [escáner o mecánico](referencias/escaner-o-mecanico.md)).
 - `leer_pruebas_monitores` (modo 06): ante fallos de encendido, tironeos o vibración sin códigos, códigos de catalizador o EVAP, o para comprobar una reparación (ver [datos-en-vivo](referencias/datos-en-vivo.md)).
 
 **Sin conector:** pide que copie o fotografíe los códigos y la pantalla de datos en vivo de su escáner (ver [otros-escaneres](referencias/otros-escaneres.md)).
