@@ -43,7 +43,7 @@ Una sola lectura no muestra si algo oscila, está lento o es inestable. Graba cu
 
 ## Pruebas internas (`leer_pruebas_monitores`, modo 06)
 
-La computadora prueba sus sistemas mientras el auto anda y guarda cada resultado con sus límites. El modo 06 muestra esos resultados aunque todavía no haya ningún código: sirve para ver una falla que está empezando. Solo existe en autos con CAN (aprox. 2008 en adelante), y cada marca reporta pruebas distintas.
+La computadora prueba sus sistemas mientras el auto anda y guarda cada resultado con sus límites. El modo 06 muestra esos resultados aunque todavía no haya ningún código: sirve para ver una falla que está empezando. Cada marca reporta pruebas distintas. En autos anteriores a CAN (aprox. 2008) no hay fallos por cilindro y las pruebas salen con número y sin unidad: sirve ver si pasan o fallan, pero no adivines qué miden.
 
 **Fallos por cilindro (`fallos_por_cilindro`):**
 - **Compara los cilindros entre sí**, no con un número fijo. Los conteos dependen de la marca y de cómo se manejó el auto.

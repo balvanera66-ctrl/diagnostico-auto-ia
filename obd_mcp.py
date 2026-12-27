@@ -12,7 +12,7 @@ import os
 import time
 
 import obd
-from obd import OBDStatus
+from obd import ECU, OBDCommand, OBDStatus
 from obd.OBDResponse import StatusTest
 from obd.protocols.protocol_legacy import LegacyProtocol
 from obd.utils import try_port
@@ -22,14 +22,24 @@ from serial.tools.list_ports import comports
 
 mcp = MCPServer("diagnostico-obd")
 _conn = None
+ANTERIORES_A_CAN = {"1", "2", "3", "4", "5"}  # J1850, ISO 9141-2 y KWP, según el número de protocolo del ELM327
 
 _parse_legacy = LegacyProtocol.parse_message
 
 
 def _parse_con_pendientes(self, message):
     """En autos anteriores a CAN, python-OBD 0.7.3 alinea los códigos guardados (0x43) pero no los
-    pendientes (0x47): un P0171 pendiente salía como C3100. Aquí se alinean igual."""
-    if any(f.data[0] != 0x47 for f in message.frames):
+    pendientes (0x47): un P0171 pendiente salía como C3100. Aquí se alinean igual.
+    Tampoco quita el número de cuadro del freeze frame (0x42) y descarta el modo 06 (0x46) de varias líneas."""
+    modos = {f.data[0] for f in message.frames}
+    if modos == {0x46}:
+        message.data = message.frames[0].data  # cada línea es una prueba: se leen de message.frames
+        return True
+    if modos == {0x42} and len(message.frames) == 1:
+        d = message.frames[0].data
+        message.data = d[:2] + d[3:]
+        return True
+    if modos != {0x47}:
         return _parse_legacy(self, message)
     message.data = bytearray([0x47, 0x00])  # modo + byte de cantidad, como en CAN
     for f in message.frames:
@@ -122,6 +132,7 @@ def _conexion():
     global _conn
     if _conn is not None and _conn.is_connected():
         return _conn
+    reconectando = _conn is not None
     if _conn is not None:
         _conn.close()
         _conn = None
@@ -130,7 +141,10 @@ def _conexion():
     # Se recorren aquí porque la búsqueda de python-OBD 0.7.3 se queda con el primer puerto, aunque no sea el adaptador.
     # Al buscar se espera menos por puerto: uno que no contesta tarda 6 velocidades x la espera.
     estado, puerto = OBDStatus.NOT_CONNECTED, fijo
-    for p in [fijo] if fijo else [p.device for p in puertos]:
+    lista = [fijo] if fijo else [p.device for p in puertos]
+    for i, p in enumerate(lista * 2 if reconectando else lista):
+        if i == len(lista):
+            time.sleep(3)  # tras un corte, Windows tarda unos segundos en soltar el puerto Bluetooth
         c = _abrir(p, 5 if fijo else 2)
         if c.is_connected():
             # python-OBD acelera las consultas repetidas agregándoles un dígito, y algunos clones no lo entienden:
@@ -152,13 +166,17 @@ def _consultar(cmd):
     devuelve una respuesta vacía, que se confundiría con "sin códigos" o "no soportado".
     Por eso, si la respuesta viene vacía y se perdió la conexión, reconecta una vez y repite."""
     c = _conexion()
-    r = c.query(cmd)
+    if cmd.mode == 2 and c.protocol_id() in ANTERIORES_A_CAN:
+        cmd = cmd.clone()
+        cmd.command += b"00"  # estos autos exigen el número de cuadro
+    # force: quien llama ya revisó si el auto lo soporta, y hay datos que contesta sin anunciarlos
+    r = c.query(cmd, force=True)
     if r.is_null() and not c.is_connected():
         try:
             c = _conexion()
         except ToolError as e:
             raise ToolError(f"Se perdió la conexión con el adaptador a medio camino. {e}") from e
-        r = c.query(cmd)
+        r = c.query(cmd, force=True)
         if r.is_null() and not c.is_connected():
             raise ToolError("Se perdió la conexión con el adaptador otra vez al repetir la lectura. "
                                "Revisa que el adaptador esté bien enchufado y no se mueva; "
@@ -219,7 +237,15 @@ def leer_codigos_falla() -> dict:
         "codigos_pendientes": _codigos(pendientes.value) if _respondio(pendientes, 0x07) else None,
         "monitores": monitores,
     }
-    if resultado["codigos_guardados"] is None or resultado["codigos_pendientes"] is None:
+    # Los autos anteriores a CAN no contestan la lista cuando está vacía; el contador sí dice que son 0.
+    if (resultado["codigos_guardados"] is None and resultado["cantidad_codigos"] == 0
+            and not resultado["luz_check_engine"] and _conexion().protocol_id() in ANTERIORES_A_CAN):
+        resultado["codigos_guardados"] = []
+        if resultado["codigos_pendientes"] is None:
+            resultado["aviso"] = (
+                "La computadora no contestó la lista de códigos pendientes. En autos anteriores a CAN es lo habitual "
+                "cuando no hay ninguno, pero no lo confirma: si otro escáner mostró un código, pide el número.")
+    elif resultado["codigos_guardados"] is None or resultado["codigos_pendientes"] is None:
         resultado["aviso"] = (
             "La computadora no respondió a las listas que aparecen como null: NO significa que no haya códigos. "
             "Revisa la llave en ON y el adaptador, y repite la lectura. Algunos autos anteriores a CAN (aprox. 2008) "
@@ -242,6 +268,13 @@ def leer_datos_en_vivo() -> dict:
 GRABAR_POR_DEFECTO = ["RPM", "SHORT_FUEL_TRIM_1", "LONG_FUEL_TRIM_1", "SHORT_FUEL_TRIM_2",
                       "O2_B1S1", "O2_B1S2", "O2_B2S1", "O2_B2S2", "MAF", "INTAKE_PRESSURE"]
 UMBRAL_O2 = 0.45  # voltios: debajo = mezcla pobre, arriba = rica
+
+
+def _aviso_o2(sensor, por_segundo):
+    """Con pocas muestras se pierden cruces y una sonda sana parece lenta."""
+    if sensor.startswith("O2_") and por_segundo < 5:
+        return ("Menos de 5 muestras por segundo: no alcanza para decir si la sonda está lenta. "
+                "Sirve para ver si está trabada. Graba solo esta sonda, o usa un escáner más rápido.")
 
 
 def _cruces(valores, umbral):
@@ -287,6 +320,8 @@ def grabar_datos(segundos: int = 10, sensores: list[str] | None = None) -> dict:
             cruces = _cruces(vals, UMBRAL_O2)
             datos["cruces_0_45V"] = cruces
             datos["cruces_por_10s"] = round(cruces * 10 / duracion, 1)
+            if aviso := _aviso_o2(n, len(vals) / duracion):
+                datos["aviso"] = aviso
         resultado[n] = datos
     return {"segundos": round(duracion, 1), "sensores": resultado,
             "no_soportados": [n for n in nombres if n not in soportados]}
@@ -297,13 +332,48 @@ def _misfire(prueba):
     return int(getattr(prueba.value, "magnitude", prueba.value))
 
 
+def _modo06_anterior_a_can():
+    """Modo 06 antes de CAN: 46, prueba, componente, valor (2 bytes) y límite (2 bytes).
+    El bit 7 del componente dice si el límite es mínimo (1) o máximo (0)."""
+    def pedir(tid):
+        r = _consultar(OBDCommand(f"MODO06_{tid:02X}", "", f"06{tid:02X}".encode(), 0, lambda msgs: msgs, ECU.ALL))
+        return [f.data for msg in r.messages for f in msg.frames if f.data[:2] == bytes([0x46, tid]) and len(f.data) >= 7]
+
+    pruebas = {}
+    for base in range(0, 0x100, 0x20):
+        lista = pedir(base)
+        if not lista:
+            break
+        soportadas = int.from_bytes(lista[0][3:7], "big")
+        for tid in (base + i for i in range(1, 32) if soportadas >> (32 - i) & 1):
+            for d in pedir(tid):
+                valor, limite = int.from_bytes(d[3:5], "big"), int.from_bytes(d[5:7], "big")
+                es_minimo = bool(d[2] & 0x80)
+                pasa = valor >= limite if es_minimo else valor <= limite
+                pruebas.setdefault(f"Prueba del fabricante 0x{tid:02X}", []).append({
+                    "prueba": f"componente 0x{d[2] & 0x7F:02X}", "valor": str(valor),
+                    "minimo": str(limite) if es_minimo else None, "maximo": None if es_minimo else str(limite),
+                    "resultado": "pasa" if pasa else "FALLA"})
+        if not soportadas & 1:  # el último bit dice si hay otra lista
+            break
+    return pruebas
+
+
 @mcp.tool()
 def leer_pruebas_monitores() -> dict:
     """Lee los resultados de las pruebas internas de la computadora (modo 06): fallos de encendido
     por cilindro, catalizador, sondas O2, EVAP, EGR, etc., cada prueba con su valor y sus límites.
     Detecta fallas que todavía no encendieron la luz (por ejemplo, un cilindro que empieza a fallar).
-    Solo funciona en autos con protocolo CAN (aprox. 2008 en adelante) y cada marca reporta pruebas distintas."""
+    Cada marca reporta pruebas distintas. En autos anteriores a CAN (aprox. 2008) no hay fallos por cilindro
+    y las pruebas salen con número y sin unidad: solo el fabricante define qué miden."""
     c = _conexion()
+    if c.protocol_id() in ANTERIORES_A_CAN:
+        pruebas = _modo06_anterior_a_can()
+        if not pruebas:
+            return {"nota": "El auto no reporta pruebas de modo 06."}
+        return {"fallos_por_cilindro": {}, "pruebas": pruebas,
+                "aviso": "Valores sin unidad, definidos por el fabricante. Un 'pasa' puede ser de un ciclo anterior "
+                         "si el monitor de ese sistema está INCOMPLETO."}
     pruebas, por_cilindro = {}, {}
     for cmd in obd.commands[6]:
         if not cmd or cmd.name.startswith("MIDS_") or not c.supports(cmd):
@@ -337,8 +407,9 @@ def leer_freeze_frame() -> dict:
     """Lee el 'freeze frame' (modo 02): cómo estaba el motor en el momento exacto
     en que se guardó el código de falla."""
     datos = {}
-    disparador = _consultar(obd.commands.FREEZE_DTC)
-    if not _respondio(disparador, 0x01):
+    anterior = _conexion().protocol_id() in ANTERIORES_A_CAN
+    disparador = _consultar(obd.commands.DTC_FREEZE_DTC if anterior else obd.commands.FREEZE_DTC)
+    if not _respondio(disparador, 0x02 if anterior else 0x01):
         return {"nota": "El auto no informó si hay freeze frame (no respondió o no lo soporta). "
                         "NO significa que no haya códigos."}
     if not disparador.value or disparador.value[0] == "P0000":  # (codigo, descripcion)
