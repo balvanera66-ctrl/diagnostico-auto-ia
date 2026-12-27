@@ -384,6 +384,60 @@ assert "no recibe corriente" in msj and cerrados == ["COM7"], msj
 msj, _, cerrados = _probar_conexion("COM7", [usb], {"COM7": OBDStatus.OBD_CONNECTED})
 assert "llave en ON" in msj and cerrados == ["COM7"], msj
 
+# Adaptador que se queda mudo (le pasó a un clon Bluetooth): se detecta en una espera, se reconecta y se repite
+import socketserver
+import threading
+import time
+
+mudo = threading.Event()
+
+
+class ElmFalso(socketserver.StreamRequestHandler):
+    def handle(self):
+        mudo.clear()  # revive al reconectar
+        pedido = b""
+        while b := self.request.recv(1):
+            if b != b"\r":
+                pedido += b
+                continue
+            p, pedido = pedido.decode().replace(" ", ""), b""
+            if mudo.is_set():
+                continue
+            fijas = {"ATZ": "ELM327 v1.5", "ATRV": "12.5V", "ATDPN": "A6"}
+            r = fijas.get(p) or ("OK" if p.startswith("AT") else "7E8064100BE3FA811" if p.startswith("0100")
+                                 else "7E804410C0C80" if p.startswith("010C") else "NO DATA")
+            self.request.sendall(r.encode() + b"\r\r>")
+
+
+servidor = socketserver.ThreadingTCPServer(("127.0.0.1", 0), ElmFalso)
+servidor.daemon_threads = True
+threading.Thread(target=servidor.serve_forever, daemon=True).start()
+antes = m._conn, os.environ["OBD_PORT"]
+m._conn, os.environ["OBD_PORT"] = None, f"socket://127.0.0.1:{servidor.server_address[1]}"
+try:
+    assert m._leer("RPM").magnitude == 800
+    trabada = m._conn
+    trabada.interface._ELM327__port.timeout = 0.5  # python-OBD usa 10 s
+    mudo.set()
+    assert m._consultar(obd.commands.RPM).value.magnitude == 800, "debió reconectar y repetir"
+    assert m._conn is not trabada
+    # el escaneo de módulos se corta al quedar mudo, en vez de seguir con las 128 direcciones
+    m._conn.interface._ELM327__port.timeout = 0.5
+    mudo.set()
+    inicio = time.monotonic()
+    leer, m._leer = m._leer, lambda n: None
+    try:
+        m.escanear_modulos()
+        raise AssertionError("debió avisar que se perdió la conexión")
+    except m.ToolError as e:
+        assert "Se perdió la conexión" in str(e) and time.monotonic() - inicio < 10, e
+    finally:
+        m._leer = leer
+finally:
+    m._conn.close()
+    m._conn, os.environ["OBD_PORT"] = antes
+    servidor.shutdown()
+
 # La explicación tiene que llegar a Claude: se comprueba con un cliente MCP
 import asyncio
 from mcp import Client
