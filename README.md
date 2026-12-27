@@ -4,7 +4,7 @@ Proyecto abierto y comunitario para que la IA ayude a diagnosticar fallas de aut
 
 Claude lee la computadora del auto (códigos de falla, sensores en vivo, freeze frame) y los interpreta como un mecánico: explica qué significa cada código, ordena las causas de la más probable y barata a la menos probable y te da pruebas para confirmar la falla antes de cambiar piezas.
 
-> **Estado: experimental.** Funciona con un emulador de ELM327; todavía se necesitan pruebas con autos reales. ¡Ahí es donde entras tú! Mira [Cómo contribuir](#cómo-contribuir).
+> **Estado: experimental.** Probado con un emulador de ELM327 y en un auto real (ver [COMPATIBILIDAD.md](COMPATIBILIDAD.md)); hacen falta pruebas en más autos. ¡Ahí es donde entras tú! Mira [Cómo contribuir](#cómo-contribuir).
 
 ## Partes del proyecto
 
@@ -105,7 +105,7 @@ claude --plugin-dir /ruta/al/repo
 - Revisa el puerto y que ninguna otra app (Torque, ScanMaster) lo esté usando.
 - Si la autodetección de velocidad falla, pon `38400` (o `115200`) en la opción **Velocidad** del plugin, o agrega `-e OBD_BAUD=38400` en la instalación manual.
 - Los clones baratos de ELM327 "v2.1" a veces fallan con autos CAN. Los de chip PIC18F25K80 o los OBDLink funcionan mejor.
-- Un ELM327 genérico lee solo el motor (OBD2 estándar). El ABS, los airbags y la transmisión de muchas marcas necesitan un escáner de fábrica.
+- **Si no aparece el ABS, el airbag o la transmisión**, no significa que estén sanos: `escanear_modulos` solo lee los módulos que usan el método estándar, en autos CAN y GM con J1850 VPW. Para los demás hace falta un escáner de la marca o multimarca.
 
 ## Probar sin auto
 
