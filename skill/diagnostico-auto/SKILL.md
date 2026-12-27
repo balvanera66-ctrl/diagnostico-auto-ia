@@ -1,6 +1,6 @@
 ---
 name: diagnostico-auto
-description: Diagnostica fallas de autos como un mecánico experto, a partir de un escáner OBD2 (conector ELM327 diagnostico-obd, o datos copiados o fotografiados de cualquier escáner como Autel, Launch o Torque) o solo de los síntomas. Úsala siempre que alguien mencione códigos de falla (P0xxx, P1xxx, C, B, U), la luz de check engine, datos en vivo o freeze frame, pida escanear el auto, o cuente que su auto tironea, falla, vibra, consume mucho, calienta, pierde fuerza o no arranca, aunque no tenga escáner o no pida un "diagnóstico" con esas palabras. También sirve para mecánicos que quieren una segunda opinión.
+description: Diagnostica fallas de autos como un mecánico experto, a partir de un escáner OBD2 (conector ELM327 diagnostico-obd, o datos copiados o fotografiados de cualquier escáner como Autel, Launch o Torque) o solo de los síntomas. Úsala siempre que alguien mencione códigos de falla (P0xxx, P1xxx, C, B, U), la luz de check engine, datos en vivo o freeze frame, pida escanear el auto, un escaneo completo o un informe como el de un Launch, o cuente que su auto tironea, falla, vibra, consume mucho, calienta, pierde fuerza o no arranca, aunque no tenga escáner o no pida un "diagnóstico" con esas palabras. También sirve para mecánicos que quieren una segunda opinión.
 ---
 
 # Diagnóstico automotriz con escáner OBD2
@@ -15,6 +15,8 @@ Si el usuario ya trae códigos o datos, **analiza primero** con lo que hay. Preg
 Lo que más ayuda, en orden: marca, modelo, año y motor · síntomas (qué nota y cuándo: en frío, en caliente, acelerando, en ralentí) · desde cuándo · trabajos recientes en el auto (muchas fallas aparecen justo después de un servicio).
 
 ### 2. Lee el auto
+**Si piden escanear todo el auto o un informe de escáner,** sigue [modo-escaner](referencias/modo-escaner.md): corre todas las lecturas de un tirón y entrega el informe por sistemas.
+
 **Con el conector `diagnostico-obd`:**
 - `estado_conexion`: confirma la conexión y el voltaje. Con el motor apagado, menos de 12.2 V es batería baja, y eso genera códigos falsos, sobre todo los U y los P06xx. Si no conecta, sigue [si el escáner no conecta](referencias/otros-escaneres.md#si-el-escáner-no-conecta).
 - `leer_codigos_falla`: códigos guardados, pendientes, luz MIL y monitores.
@@ -54,7 +56,7 @@ Si no está claro, trátalo como dueño: es mejor explicar de más a un mecánic
 
 ## Formato de la respuesta
 
-Usa siempre esta estructura y en este orden:
+Usa siempre esta estructura y en este orden (salvo el informe de [modo-escaner](referencias/modo-escaner.md)):
 
 1. **Gravedad** en la primera línea, para que lo urgente se lea primero:
    - 🔴 **No manejes**: luz MIL **parpadeando** (fallo de encendido fuerte que destruye el catalizador en pocos kilómetros y puede incendiarlo), sobrecalentamiento, presión de aceite baja, falla de frenos o dirección, olor a combustible.
@@ -100,6 +102,7 @@ Lee el archivo que corresponda **antes** de interpretar; la tabla dice cuándo. 
 
 | Archivo | Léelo cuando… |
 |---|---|
+| [referencias/modo-escaner.md](referencias/modo-escaner.md) | Piden escanear todo el auto, un informe, o que actúes como un escáner profesional (Launch, Autel). |
 | [referencias/codigos.md](referencias/codigos.md) | Hay códigos de falla: estructura de los códigos, **combinaciones con causa común** y atajos de las fallas más frecuentes. |
 | [referencias/codigos-comunes.md](referencias/codigos-comunes.md) | Hay un código concreto: qué significa, causas en orden, la prueba clave y el veredicto más probable de más de 100 códigos comunes, incluidos transmisión automática (P07xx) y comunicación entre módulos (U0xxx). |
 | [referencias/datos-en-vivo.md](referencias/datos-en-vivo.md) | Hay datos en vivo, freeze frame, grabaciones o modo 06: valores normales, cómo grabar y cómo leer las pruebas internas. |

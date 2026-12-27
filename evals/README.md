@@ -16,7 +16,7 @@ claude plugin eval . --tag casos-reales --runs 1 -j 4 --no-publish
 claude plugin eval . --tag escaner --runs 1 -j 4 --allow-tools "mcp__plugin_diagnostico-auto_diagnostico-obd__*" --no-publish
 ```
 
-Cada caso corre dos veces, con la skill y sin ella, y consume uso. Las 4 pruebas de `escaner` cuestan alrededor de un dólar.
+Cada caso corre dos veces, con la skill y sin ella, y consume uso. Las 5 pruebas de `escaner` cuestan alrededor de un dólar.
 
 ## El escáner imitado (`mocks/`)
 
