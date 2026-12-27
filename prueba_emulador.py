@@ -177,6 +177,21 @@ assert "No hay freeze frame" in _con(CAN, m.leer_freeze_frame, FREEZE_DTC="7E804
 assert _con(CAN, m.leer_freeze_frame, FREEZE_DTC="7E80441020171")["codigo_que_lo_disparo"] == "P0171"
 assert "no informó" in _con(CAN, m.leer_freeze_frame)["nota"]
 
+# Adaptador clon que omite el byte de control final (respuestas reales de un Chevrolet Tracker 2002)
+CLON = ISO_9141_2(["486B014100BFBFB990"])
+clon = _con(CLON, m.leer_codigos_falla, STATUS="486B0141010007E5A5")
+assert clon["cantidad_codigos"] == 0 and clon["luz_check_engine"] is False, clon
+assert {n for n, e in clon["monitores"].items() if e == "INCOMPLETO"} == {
+    "CATALYST_MONITORING", "EVAPORATIVE_SYSTEM_MONITORING", "OXYGEN_SENSOR_MONITORING", "EGR_VVT_SYSTEM_MONITORING"}, clon
+clon = _con(CLON, m.leer_datos_en_vivo, COOLANT_TEMP="486B01410550", RPM="486B01410C10CC", INTAKE_PRESSURE="486B01410B1C")
+assert clon["COOLANT_TEMP"].startswith("40 ") and clon["RPM"].startswith("1075.0 "), clon
+assert clon["INTAKE_PRESSURE"].startswith("28 "), clon
+clon = _con(CLON, m.leer_codigos_falla, GET_DTC="486B0143017100000000")
+assert [c["codigo"] for c in clon["codigos_guardados"]] == ["P0171"], clon
+# con byte de control todo sigue igual
+normal = _con(VIEJO, m.leer_datos_en_vivo, COOLANT_TEMP="486B1041055059")
+assert normal["COOLANT_TEMP"].startswith("40 "), normal
+
 # Borrar: solo True si la computadora lo confirma
 assert _con(CAN, m.borrar_codigos_falla, True, CLEAR_DTC="7E80144")["borrado"] is True
 for crudo in ("NO DATA", "7E8037F0422"):
@@ -187,17 +202,20 @@ from types import SimpleNamespace
 from obd import OBDStatus
 
 
+modo_rapido = []  # cómo quedó cada conexión lograda
+
+
 def _puerto(nombre, desc="", vid=None, hwid=""):
     return SimpleNamespace(device=nombre, description=desc, vid=vid, hwid=hwid)
 
 
-def _probar_conexion(puerto, en_pc, estados, abre=True):
+def _probar_conexion(puerto, en_pc, estados, abre=True, rapido=True):
     """Conecta con puertos simulados. Devuelve (mensaje de error o None, puertos probados, puertos cerrados)."""
     probados, cerrados = [], []
 
     class ObdFalso:
         def __init__(self, p, **_):
-            self.p = p
+            self.p, self.fast = p, True
             probados.append(p)
 
         def status(self):
@@ -206,6 +224,9 @@ def _probar_conexion(puerto, en_pc, estados, abre=True):
         def is_connected(self):
             return self.status() == OBDStatus.CAR_CONNECTED
 
+        def query(self, cmd):  # un clon no contesta los pedidos del modo rápido
+            return rpm_ok if rapido or not self.fast else OBDResponse()
+
         def close(self):
             cerrados.append(self.p)
 
@@ -213,7 +234,7 @@ def _probar_conexion(puerto, en_pc, estados, abre=True):
     m._conn, obd.OBD, m.comports, m.try_port = None, ObdFalso, lambda: en_pc, lambda p: abre
     os.environ["OBD_PORT"] = puerto
     try:
-        m._conexion()
+        modo_rapido.append(m._conexion().fast)
         return None, probados, cerrados
     except m.ToolError as e:
         assert m._conn is None
@@ -238,6 +259,10 @@ assert "COM3 no existe" in msj and "COM7 (USB-SERIAL CH340)" in msj, msj
 assert "no se pudo abrir" in _probar_conexion("com7", [usb], {}, abre=False)[0]
 assert "no contesta" in _probar_conexion("COM7", [usb], {})[0]
 assert "WiFi" in _probar_conexion("socket://192.168.0.10:35000", [], {})[0]
+# modo rápido de python-OBD: se queda si el adaptador lo entiende y se apaga si no
+for rapido in (True, False):
+    _probar_conexion("COM7", [usb], {"COM7": OBDStatus.CAR_CONNECTED}, rapido=rapido)
+    assert modo_rapido[-1] is rapido, modo_rapido
 # el adaptador responde pero el auto no
 msj, _, cerrados = _probar_conexion("COM7", [usb], {"COM7": OBDStatus.ELM_CONNECTED})
 assert "no recibe corriente" in msj and cerrados == ["COM7"], msj

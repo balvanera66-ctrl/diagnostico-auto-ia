@@ -39,6 +39,23 @@ def _parse_con_pendientes(self, message):
 
 LegacyProtocol.parse_message = _parse_con_pendientes
 
+_parse_frame_legacy = LegacyProtocol.parse_frame
+
+
+def _parse_sin_control(self, frame):
+    """Algunos clones omiten el byte de control final en autos anteriores a CAN, y python-OBD, que siempre
+    quita el último byte, borraba un dato real (40 °C salía como -40 °C). La respuesta a 0100, con la que
+    empieza toda conexión, tiene largo fijo: 9 bytes en lugar de 10 indica que falta el de control."""
+    if frame.raw[6:10] == "4100":
+        self.sin_control = len(frame.raw) == 18
+    if self.sin_control:
+        frame.raw += "00"  # relleno que python-OBD quita
+    return _parse_frame_legacy(self, frame)
+
+
+LegacyProtocol.sin_control = False
+LegacyProtocol.parse_frame = _parse_sin_control
+
 # Sensores que más sirven para diagnosticar; solo se leen los que el auto soporta.
 SENSORES = [
     "RPM", "SPEED", "COOLANT_TEMP", "INTAKE_TEMP", "ENGINE_LOAD", "THROTTLE_POS",
@@ -116,6 +133,10 @@ def _conexion():
     for p in [fijo] if fijo else [p.device for p in puertos]:
         c = _abrir(p, 5 if fijo else 2)
         if c.is_connected():
+            # python-OBD acelera las consultas repetidas agregándoles un dígito, y algunos clones no lo entienden:
+            # cada sensor respondía solo la primera vez. PIDS_A ya se pidió al conectar, así que esta es repetida.
+            if c.query(obd.commands.PIDS_A).is_null():
+                c.fast = False
             _conn = c
             return _conn
         estado = c.status()
