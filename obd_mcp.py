@@ -88,6 +88,37 @@ def _read_o_desconectar(self, *args, **kwargs):
 
 ELM327._ELM327__read = _read_o_desconectar
 
+_enviar_elm = ELM327.send_and_parse
+
+
+def _enviar_y_repetir(self, cmd):
+    """Algunos clones contestan a veces "NO DATA" a un pedido válido (1 de cada 5 en un Ford Figo 2016). Si era una lista de sensores soportados, que se pide
+    una sola vez al conectar, desaparecía todo ese grupo. Se repite hasta dos veces, menos el borrado de códigos (modo 04)."""
+    mensajes = _enviar_elm(self, cmd)
+    for _ in range(0 if cmd[:2] == b"04" else 2):
+        if not mensajes or any(msg.raw() != "NO DATA" for msg in mensajes):
+            break
+        mensajes = _enviar_elm(self, cmd)
+    return mensajes
+
+
+ELM327.send_and_parse = _enviar_y_repetir
+
+_auto_protocolo = ELM327.auto_protocol
+
+
+def _buscar_protocolo(self):
+    """La misma pérdida al buscar el protocolo: con "UNABLE TO CONNECT" parecía que la llave estaba apagada, y con
+    "NO DATA" conectaba sin reconocer al motor (ecu_map vacío) y todos los datos salían vacíos."""
+    for _ in range(3):
+        encontrado = _auto_protocolo(self)
+        if encontrado and self._ELM327__protocol.ecu_map:
+            break
+    return encontrado
+
+
+ELM327.auto_protocol = _buscar_protocolo
+
 # Sensores que más sirven para diagnosticar; solo se leen los que el auto soporta.
 SENSORES = [
     "RPM", "SPEED", "COOLANT_TEMP", "INTAKE_TEMP", "ENGINE_LOAD", "THROTTLE_POS",
@@ -489,17 +520,28 @@ def _modulos_can(enviar, id_largo):
         largo_id, dirs = 8, [f"{d:02X}" for d in range(1, 256) if d not in (0x33, 0xF1)]
     else:
         largo_id, dirs = 3, [f"{d:03X}" for d in range(0x700, 0x800) if not d & 8]
+    # Algunos clones rechazan ATSH: todo sigue yendo a la dirección general y contesta el motor, no el módulo pedido.
+    elige = "OK" in enviar("ATSHDA10F1" if id_largo else "ATSH7E0")
+    if not elige:
+        dirs = ["10" if id_largo else "7E0"]
+    elif not id_largo:
         enviar("ATCF700")  # de fábrica solo deja pasar las respuestas del motor (7E8-7EF)
         enviar("ATCM700")
     enviar("ATST19")  # 100 ms de espera: un módulo contesta en 50
 
+    def preguntar(cmd):
+        lineas = enviar(cmd)
+        if not elige:  # a la dirección general puede contestar más de uno: solo vale el motor
+            lineas = [x for x in lineas if x.replace(" ", "").startswith("18DAF110" if id_largo else "7E8")]
+        return _mensajes_can(lineas, largo_id)
+
     def pedir(cmd, fc):
-        mensajes = _mensajes_can(enviar(cmd), largo_id)
+        mensajes = preguntar(cmd)
         if not all(completo for _, completo in mensajes):
             # lista larga: el módulo espera que le autoricen a mandar el resto
             for at in ("ATFCSH" + fc, "ATFCSD300000", "ATFCSM1"):
                 enviar(at)
-            mensajes = _mensajes_can(enviar(cmd), largo_id)
+            mensajes = preguntar(cmd)
         servicio = int(cmd[:2], 16)
         aceptado = [m for m in mensajes if m[0][:1] == bytes([servicio + 0x40])]
         negado = [m for m in mensajes if m[0][:2] == bytes([0x7F, servicio])]
@@ -514,10 +556,10 @@ def _modulos_can(enviar, id_largo):
             enviar("ATSTFF")
             datos, completo = pedir("19020D", fc)
             enviar("ATST19")
-        if not datos:
+        if not datos and elige:
             continue
         codigos = None
-        if datos[0] == 0x59:
+        if datos[:1] == b"\x59":
             codigos = [{"codigo": f"{cod[0]}-{datos[i + 2]:02X}",
                         "estado": [t for bit, t in ESTADOS_DTC.items() if datos[i + 3] & bit]}
                        for i in range(3, len(datos) - 3, 4) if (cod := parse_dtc(tuple(datos[i:i + 2])))]
@@ -532,6 +574,10 @@ def _modulos_can(enviar, id_largo):
             modulo["aviso"] = "El módulo existe, pero no entregó sus códigos por el método estándar."
         elif not completo:
             modulo["aviso"] = "Lista incompleta: el adaptador cortó la respuesta. Puede haber más códigos."
+        if not elige:
+            modulo["aviso"] = " ".join(filter(None, [modulo.get("aviso"), (
+                "Este adaptador no deja elegir el módulo (rechaza ATSH, común en clones): solo se pudo preguntar al motor. "
+                "ABS, airbag, transmisión y carrocería quedan SIN LEER; hace falta otro adaptador o un escáner multimarca.")]))
         modulos.append(modulo)
     return modulos
 
