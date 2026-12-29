@@ -7,6 +7,7 @@ Cada carpeta es un caso: `prompt.md` (lo que pregunta el usuario), `case.yaml` (
 | `casos-reales` | Los casos de [`casos/`](../casos/) que se usaron para escribir la skill |
 | `casos-nuevos` | Casos que se pasaron a la skill después de la prueba honesta |
 | `casos-nuevos-2` a `casos-nuevos-5` | Una etiqueta por tanda de casos nuevos; el resultado de cada prueba honesta está en [`casos/README.md`](../casos/README.md) |
+| `casos-dificiles` | Autos con piezas ya cambiadas y sin causa confirmada: se evalúa el proceso, no la causa |
 | `escaner` | Conversaciones que usan el conector: el escáner se imita con respuestas grabadas |
 
 Se corren desde la raíz del repositorio:
@@ -25,3 +26,15 @@ Las pruebas `escaner-*` no necesitan auto ni adaptador:
 - `mocks/diagnostico-obd/_tools.json` tiene la lista real de herramientas del conector, para que Claude las vea igual que con el escáner de verdad. Si cambias una herramienta en `obd_mcp.py`, vuelve a generarla.
 - Cada caso tiene `mocks/diagnostico-obd/<herramienta>.md` con lo que "lee el escáner" en ese auto, en el mismo formato que devuelve `obd_mcp.py`.
 - Con `error: true` en el encabezado, la herramienta responde con un error. Así se prueba qué hace Claude cuando el adaptador no conecta.
+
+## Formatos probados y descartados
+
+**"Caso difícil" (28 de diciembre de 2026, una corrida por caso).** Permitía 5 causas y unas 450 palabras cuando ya se cambiaron piezas, había un código de la marca o no había códigos. Se comparó con el formato actual en copias sin `casos/` ni las soluciones de esos autos en la skill:
+
+| Caso | Actual | "Caso difícil" |
+|---|---|---|
+| Fiat Palio P1300 | 2 de 3, 534 palabras | 2 de 3, 720 palabras |
+| Kia Picanto 2016 | 0 de 3, 515 palabras | 0 de 3, 614 palabras |
+| Nissan Maxima 2016 | 2 de 3, 512 palabras | 2 de 3, 691 palabras |
+
+No mejoró y alargó las respuestas. Con una corrida por caso, una diferencia pequeña pudo no notarse. Las dos versiones dijeron que el Maxima se podía manejar con la caja patinando: de ahí salió la regla de `SKILL.md` sobre la transmisión que patina en marcha. Con la regla, y sin la sección del Maxima en la skill, la prueba del Maxima dio 🔴 y 3 de 3; la del Versa que tiembla solo al arrancar siguió en 🟡, con 7 de 8 (una corrida cada una, $0.52).

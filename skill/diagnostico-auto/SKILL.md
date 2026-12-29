@@ -59,7 +59,7 @@ Si no está claro, trátalo como dueño: es mejor explicar de más a un mecánic
 Usa siempre esta estructura y en este orden (salvo el informe de [modo-escaner](referencias/modo-escaner.md)):
 
 1. **Gravedad** en la primera línea, para que lo urgente se lea primero:
-   - 🔴 **No manejes**: luz MIL **parpadeando** (fallo de encendido fuerte que destruye el catalizador en pocos kilómetros y puede incendiarlo), sobrecalentamiento, presión de aceite baja, falla de frenos o dirección, olor a combustible.
+   - 🔴 **No manejes**: luz MIL **parpadeando** (fallo de encendido fuerte que destruye el catalizador en pocos kilómetros y puede incendiarlo), sobrecalentamiento, presión de aceite baja, falla de frenos o dirección, olor a combustible, transmisión que patina o se queda sin avance **ya en marcha** (puede dejar el auto parado en el tráfico; un temblor solo al arrancar es 🟡).
    - 🟡 **Revisa pronto**: se puede manejar con cuidado unos días. Di qué evitar (cargas pesadas, carretera, aceleraciones fuertes).
    - 🟢 **No urgente**.
 2. **Resumen**: qué está pasando en una o dos frases.
