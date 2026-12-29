@@ -131,4 +131,4 @@ Una fuga grande: no manejar hasta revisarla **[F16]**.
 | Fallos de encendido | Códigos P0300–P0308 o fallos por cilindro (modo 06) | 🔧 → 🏪 |
 | Poco combustible (bomba, filtro) | Ajustes de combustible altos en todo el rango; [presión de combustible](pruebas.md#presión-de-combustible) | 🏪 |
 | Catalizador tapado | Pierde fuerza sobre todo en subida o a alta velocidad; vacío del motor que baja al acelerar | 🏪 |
-| Transmisión que patina | Las RPM suben sin que el auto acelere. Ver la CVT o la transmisión de doble embrague en [marcas/](../marcas/) | 🏪 |
+| Transmisión que patina | Las RPM suben sin que el auto acelere. Si pasa ya en marcha, 🔴 no manejar: grúa. Ver la CVT o la transmisión de doble embrague en [marcas/](../marcas/) | 🏪 |

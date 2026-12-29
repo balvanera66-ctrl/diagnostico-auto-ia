@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: maxima-cvt-piezas-cambiadas
+expected_outcome: |
+  Auto real sin causa confirmada: se evalúa el proceso, no la causa. Pide no manejarlo, leer el módulo de la transmisión (TCM), medir la presión pedida contra la real y comprobar la programación y el arnés antes de cambiar otra pieza.
