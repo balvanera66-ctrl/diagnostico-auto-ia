@@ -14,6 +14,7 @@ Además, un ELM327 genérico está hecho para la computadora del motor. El conec
 - **Autos CAN (aprox. 2008 en adelante):** aparecen los módulos que usan el método estándar. Los que usan uno propio de la marca, o están detrás de una pasarela que bloquea, no aparecen.
 - **GM anterior a CAN con J1850 VPW:** motor, ABS, carrocería y airbag.
 - **Los demás autos anteriores a CAN (ISO 9141-2, KWP, J1850 PWM):** no se puede; hace falta un escáner de la marca o multimarca.
+- **Adaptadores clon que rechazan `ATSH`:** `escanear_modulos` lee solo el motor y lo avisa. Para ABS, airbag, transmisión y carrocería hace falta otro adaptador o un escáner multimarca.
 
 Un módulo que no aparece, o que sale con `codigos` en null, **no está comprobado**: dilo así, nunca "el ABS está bien". Con la luz de ABS o de airbag encendida, si el módulo no aparece, va a un escáner con acceso (🏪).
 

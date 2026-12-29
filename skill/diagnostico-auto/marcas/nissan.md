@@ -17,6 +17,24 @@ Fallas típicas reportadas en talleres. Salvo las marcadas como **Confirmado**, 
 
 **Notas:** los códigos P17xx de Nissan son del fabricante. El ELM327 genérico puede leerlos si la computadora del motor los reporta, pero el diagnóstico completo de la CVT necesita un escáner con acceso al módulo de transmisión.
 
+## Maxima (2016, 3.5 L V6, CVT)
+
+| Código o síntoma | Causa típica | Cómo confirmarla | Estado |
+|---|---|---|---|
+| P0776 (solenoide de control de presión B), solo o con P0744 (convertidor de par), y la caja patina | Fluido bajo o equivocado · cuerpo de válvulas · fuga interna en el circuito de las poleas · conector o arnés · TCM sin programar | Leer todos los códigos del TCM y comparar la presión pedida con la real, en frío y en caliente, antes de cambiar piezas (🏪) | Sin verificar |
+| Vibración con P17F0 o P17F1, **sin ningún otro código** | Cuerpo de válvulas, solo o con poleas y cadena | Boletín 10211993 (ver abajo) | Fuente oficial **[F20: 10211993]** |
+
+**Si patina en marcha, no lo manejes:** puede quedarse sin avance. Trasládalo en grúa.
+
+**Si ya cambiaron piezas de la CVT y sigue igual,** no propongas otra pieza. Pide al taller, en este orden:
+
+1. Todos los códigos del TCM, sin borrar.
+2. Nivel, estado y tipo del fluido (NS-3).
+3. Comprobante de la programación. Al cambiar el cuerpo de válvulas, Nissan pide escribir sus datos de calibración en el TCM y hacer el aprendizaje del embrague **[F20: 10211993]**.
+4. Conector, arnés y tierras de la caja.
+5. Presión medida con manómetro y con escáner. Si las dos caen y el TCM pide más, la pérdida es real (fuga interna, bomba o válvula). Si el manómetro marca bien y el escáner no, es el sensor, su cableado o el TCM.
+6. Si se confirma una fuga: sellos y anillos, y también la carcasa y la tapa donde sellan. Revisar además el enfriador, que puede devolver limadura a la caja reparada.
+
 ## Tsuru (motor 1.6 L)
 
 **Antes de escanear:** confirma que el auto tenga el **conector OBD2 de 16 pines**. Algunas versiones usan el conector propio de Nissan, y un ELM327 no puede leerlas.
@@ -74,3 +92,13 @@ Boletines técnicos, campañas de servicio y extensiones de garantía que el fab
 | 10246457 | 2018–2019 | Extensión de garantía de la CVT (programa con cupones) | Igual que la anterior, para estos años |
 | 10152515 | Versa 2012–2016, Sentra 2013–2016 | Extensión de garantía para un tubo del sistema EVAP | Códigos EVAP |
 | 10209067 | Sentra 2013–2016 | La sonda O2 trasera puede hacer corto a masa. Garantía de emisiones de esa sonda extendida a 20 años / 200 000 millas, con revisión anual del voltaje si el dueño la pide | Un corto en la sonda trasera puede ocultar otros códigos: después de repararla, volver a leer |
+
+### CVT: P0776, P17F0 y P17F1
+
+Cada boletín vale solo para sus modelos y sus códigos: si hay un código que no está en su lista, no aplica.
+
+| Boletín | Autos | Qué indica el fabricante | Para el diagnóstico |
+|---|---|---|---|
+| 10211993 (NTB17-039) | Con V6: Maxima 2016–2021, Altima 2013–2018, Pathfinder 2013–2020, Murano 2015–2021, Quest 2015–2017 | Vibración con P17F0: cambiar el conjunto de poleas y cadena, y el cuerpo de válvulas. Con P17F1: revisar la cadena; si está bien, solo el cuerpo de válvulas; si no, las dos cosas | Con P0776, P0744 u otro código guardado, este boletín **no aplica** |
+| 10167389 (NTB18-077) | Sentra Turbo y Rogue Sport 2017–2018 | P0776: revisar la banda de la CVT. Si patinó, se cambia la CVT completa; si está bien, el cuerpo de válvulas | No aplica si también hay P0744, P0746, P0841, P0965, P2813 o P17F0 |
+| 10232664 (NTB22-021) | Kicks 2018–2022, Versa 2020–2022 | Procedimiento para P0746, P0776, P0841, P0965, P17F0 y P17F1, entre otros | Hay que leer el TCM para saber qué rama sigue |
