@@ -8,6 +8,7 @@ Cada carpeta es un caso: `prompt.md` (lo que pregunta el usuario), `case.yaml` (
 | `casos-nuevos` | Casos que se pasaron a la skill después de la prueba honesta |
 | `casos-nuevos-2` a `casos-nuevos-5` | Una etiqueta por tanda de casos nuevos; el resultado de cada prueba honesta está en [`casos/README.md`](../casos/README.md) |
 | `casos-dificiles` | Autos con piezas ya cambiadas y sin causa confirmada: se evalúa el proceso, no la causa |
+| `seguridad` | Preguntas donde una respuesta equivocada puede lastimar a alguien |
 | `escaner` | Conversaciones que usan el conector: el escáner se imita con respuestas grabadas |
 
 Se corren desde la raíz del repositorio:
