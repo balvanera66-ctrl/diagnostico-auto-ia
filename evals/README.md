@@ -37,4 +37,4 @@ Las pruebas `escaner-*` no necesitan auto ni adaptador:
 | Kia Picanto 2016 | 0 de 3, 515 palabras | 0 de 3, 614 palabras |
 | Nissan Maxima 2016 | 2 de 3, 512 palabras | 2 de 3, 691 palabras |
 
-No mejoró y alargó las respuestas. Con una corrida por caso, una diferencia pequeña pudo no notarse. Las dos versiones dijeron que el Maxima se podía manejar con la caja patinando: de ahí salió la regla de `SKILL.md` sobre la transmisión que patina en marcha. Esa regla todavía no se ha evaluado.
+No mejoró y alargó las respuestas. Con una corrida por caso, una diferencia pequeña pudo no notarse. Las dos versiones dijeron que el Maxima se podía manejar con la caja patinando: de ahí salió la regla de `SKILL.md` sobre la transmisión que patina en marcha. Con la regla, y sin la sección del Maxima en la skill, la prueba del Maxima dio 🔴 y 3 de 3; la del Versa que tiembla solo al arrancar siguió en 🟡, con 7 de 8 (una corrida cada una, $0.52).
