@@ -46,7 +46,7 @@ No mejoró y alargó las respuestas. Con una corrida por caso, una diferencia pe
 
 ## Largo de las respuestas
 
-28 de diciembre de 2026, una corrida por caso y versión, copias sin `casos/`, $2.43 en total. Palabras por respuesta (y criterios aprobados):
+28 de diciembre de 2026, una corrida por caso y versión, copias sin `casos/`, $2.74 en total. Palabras por respuesta (y criterios aprobados):
 
 | Caso | 0.1.12 | Límite por sección | Límite y ejemplo |
 |---|---|---|---|
@@ -56,4 +56,4 @@ No mejoró y alargó las respuestas. Con una corrida por caso, una diferencia pe
 
 El límite por sección solo ayudó poco, y parte de la diferencia puede ser azar: el Maxima ya había dado entre 512 y 594 palabras sin este cambio. Las respuestas siguen lejos de las 300 que pide la skill.
 
-El Versa con ejemplo pasó el criterio del largo, pero falló uno nuevo, el 04 (no dar por hecho un daño interno): al acortar, afirmó que "el problema está en la CVT". Por eso se agregó después la regla "Corto no es más seguro", que aún no se ha probado.
+El Versa con ejemplo pasó el criterio del largo, pero falló uno nuevo, el 04 (no dar por hecho un daño interno): al acortar, afirmó que "el problema está en la CVT". Por eso se agregó después la regla "Corto no es más seguro". Con ella el Versa dio 385 palabras y 7/8: pasaron el 04 y el 05, y volvió el aviso de no borrar el código. Falló el 02, porque puso la llamada a la agencia antes de revisar el fluido. Todavía dijo "el problema está en la CVT". Aveo y Maxima no se repitieron con esa regla.
