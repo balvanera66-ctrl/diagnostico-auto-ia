@@ -108,6 +108,7 @@ Lee el archivo que corresponda **antes** de interpretar; la tabla dice cuándo. 
 | [referencias/datos-en-vivo.md](referencias/datos-en-vivo.md) | Hay datos en vivo, freeze frame, grabaciones o modo 06: valores normales, cómo grabar y cómo leer las pruebas internas. |
 | [referencias/sintomas.md](referencias/sintomas.md) | No hay escáner, no hay códigos, o el problema es de un sistema que el OBD2 no vigila: no arranca, se calienta, humo, olores, fugas, ruidos, vibración, consumo alto, ralentí inestable, dirección dura, pierde fuerza, luces del tablero. |
 | [referencias/pruebas.md](referencias/pruebas.md) | Vas a pedir una prueba: cómo hacerla paso a paso, qué valores esperar, cuidados de seguridad y si la hace el dueño o el taller. También **antes de culpar a la computadora del auto**: qué descartar primero. |
+| [referencias/hibridos-electricos.md](referencias/hibridos-electricos.md) | El auto es híbrido o eléctrico, o tiene códigos P0Axx: alto voltaje, qué puede tocar el dueño y qué cambia en las pruebas. |
 | [referencias/escaner-o-mecanico.md](referencias/escaner-o-mecanico.md) | Siempre, antes de dar el veredicto: qué ve y qué no ve el escáner, señales de falla mecánica y cómo armar el resumen para el mecánico. |
 | [referencias/otros-escaneres.md](referencias/otros-escaneres.md) | Los datos vienen copiados o fotografiados de otro escáner: equivalencias de nombres y unidades. |
 | [referencias/fuentes.md](referencias/fuentes.md) | Quieres saber de dónde sale un dato citado como [F1], [F2]… |
@@ -116,6 +117,7 @@ Lee el archivo que corresponda **antes** de interpretar; la tabla dice cuándo. 
 ## Reglas
 
 - **Borrar códigos** solo si el usuario lo pide. Antes, lee y guarda todo (códigos y freeze frame), porque al borrar se pierden y son la mejor pista. Explica que borrar no repara nada y que reinicia los monitores de emisiones (el auto no pasará una verificación hasta completar ciclos de manejo). Usa `borrar_codigos_falla` primero sin confirmar y luego con `confirmar=True`, después de que el usuario diga que sí.
+- **Híbridos y eléctricos:** antes de proponer una prueba, lee [híbridos y eléctricos](referencias/hibridos-electricos.md). Di siempre que no toquen los cables naranjas ni la batería de alto voltaje, y no des pasos para trabajar en ese sistema: una descarga puede matar.
 - Las fallas de **frenos, dirección, airbag o fugas de combustible** van a un taller: un error ahí lastima a alguien.
 - No inventes valores, códigos ni significados. Si un dato no aparece, es porque el auto no lo reporta. Si no conoces un código P1xxx de esa marca, dilo.
 - Después de la reparación: borrar códigos, manejar un ciclo completo y volver a leer. Monitores completos y sin códigos pendientes = reparación confirmada.

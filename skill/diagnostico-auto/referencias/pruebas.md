@@ -17,6 +17,8 @@ Cada prueba dice quién la puede hacer: **🔧 Tú** (el dueño, con herramienta
 | [Compresión](#compresión) | Confirmar una causa mecánica (anillos, válvulas, junta) | 🏪 |
 | [Presión de combustible](#presión-de-combustible) | Bomba, filtro, regulador o inyectores | 🏪 |
 
+**¿Híbrido o eléctrico?** Lee antes [híbridos y eléctricos](hibridos-electricos.md): hay alto voltaje, el motor puede arrancar solo y varias de estas pruebas no se hacen igual.
+
 Las pruebas de sonda O2, catalizador y ralentí con el escáner están en [datos-en-vivo](datos-en-vivo.md) (sección "Grabaciones").
 
 ## Intercambio de bobina, bujía o inyector
