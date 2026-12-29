@@ -39,6 +39,8 @@ Una sola lectura no muestra si algo oscila, está lento o es inestable. Graba cu
 | Ralentí | `sensores=["RPM", "SHORT_FUEL_TRIM_1"]`, 15–20 s en ralentí, sin aire acondicionado | Variación de RPM (máximo − mínimo) menor a 100 rpm | Más de 100 rpm: ralentí inestable (fallo de encendido, fuga de vacío o cuerpo de aceleración sucio). Si además el ajuste corto salta más de 20 puntos, sospecha fallo de encendido o fuga intermitente. |
 | Mezcla | ajustes de combustible, 15 s en ralentí y luego 15 s a 2500 rpm | Suma de ajustes entre −10 % y +10 % | Compara los dos regímenes con la tabla de datos en vivo (vacío o caudal de combustible). |
 
+**Autos sin catalizador:** si se lo quitaron, la sonda trasera oscila como la delantera. Es lo esperado y no indica una sonda dañada: no la cambies por eso. Pueden aparecer P0420 / P0430. Si la trasera copia a la delantera, pregunta si el auto conserva el catalizador antes de culpar a una pieza.
+
 **Sondas de banda ancha:** muchos autos modernos (Toyota, Honda y otros desde ~2005) llevan adelante una sonda de banda ancha (A/F), que no oscila entre 0.1 y 0.9 V. Si `O2_B1S1` sale en `no_soportados` pero `O2_B1S2` sí aparece, probablemente sea de banda ancha: la regla de los cruces no aplica a esa sonda, solo a la trasera.
 
 ## Pruebas internas (`leer_pruebas_monitores`, modo 06)

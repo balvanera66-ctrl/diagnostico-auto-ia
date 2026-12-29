@@ -16,6 +16,18 @@ Datos de la NHTSA (mercado de EE. UU.), consultados el 1 de diciembre de 2026. L
 |---|---|---|---|
 | 17V209000 | 2014–2015 (Fiesta ST 1.6 turbo) | Si se maneja con poco refrigerante, la culata se puede sobrecalentar, agrietar y fugar aceite | Temperatura alta, pérdida de refrigerante, olor a aceite quemado; riesgo de incendio |
 
+## Figo (2016, 4 cilindros)
+
+| Código o síntoma | Causa típica | Cómo confirmarla | Estado |
+|---|---|---|---|
+| P115E (flujo de aire de la mariposa en su límite de compensación) | Carbón alrededor de la mariposa | Con el motor apagado y frío, quitar el ducto y mirar el borde de la mariposa. Si hay carbón, limpiarla sin forzarla con los dedos, borrar el código, manejar unos días y volver a leer. Si está limpia, seguir diagnosticando antes de comprar piezas | Sin verificar |
+| B1248 (direccional trasera derecha), B14B3 (posición derecha) y B148F (reversa) juntos | Conector, tierra o arnés de la calavera derecha | Probar todas las luces y seguir la [causa común](../referencias/codigos.md#varios-códigos-a-la-vez) | Sin verificar |
+
+**Notas del modelo:**
+
+- En un Figo 2016, `leer_codigos_falla` dio 0 códigos y `escanear_modulos` mostró P115E en el motor: corre las dos lecturas.
+- Los códigos B no los leyó el ELM327, sino un escáner multimarca. Sus significados vienen de otros modelos de Ford o de listados no oficiales: confírmalos probando las luces.
+
 ## Focus (2012–2018)
 
 **Quejas de dueños [F5]:** 12 562, el número más alto de los modelos revisados. El **tren motriz** aparece en el **49 %**; después, motor (17 %), dirección (13 %) y combustible (11 %).

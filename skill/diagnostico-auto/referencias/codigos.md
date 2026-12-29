@@ -14,6 +14,7 @@ Un problema suele disparar varios códigos. Antes de atacar cada uno, busca el q
 | P0300 (aleatorio) sin código de cilindro | Algo común a todos: vacío, combustible, MAF, distribución | Una bobina o bujía falla en un solo cilindro. |
 | P0128 + ajustes o sonda extraños | El termostato | Con el motor frío, la computadora trabaja en lazo abierto y los demás datos no son confiables. |
 | Varios códigos U, P06xx o de sensores sin relación | Batería, alternador o masas (tierras) | Un voltaje bajo o inestable confunde a todos los módulos. Revisa la batería y las conexiones antes que los sensores. |
+| Varios códigos de luces (B) del **mismo lado** del auto | Conector, tierra o arnés de esa calavera o faro | Es raro que se dañen varios circuitos a la vez. Revisa el conector (agua, terminales verdes o quemadas) y mide 12 V y tierra antes de comprar la calavera. Si no enciende el freno o la direccional, no conviene manejar. |
 
 ## Estructura de los códigos
 
@@ -21,6 +22,12 @@ Un problema suele disparar varios códigos. Antes de atacar cada uno, busca el q
 - P01xx–P02xx combustible y aire · P03xx encendido y fallos de cilindro (P0301 = cilindro 1) · P04xx emisiones (EGR, EVAP, catalizador) · P05xx velocidad y ralentí · P06xx computadora · P07xx transmisión.
 - **C** = chasis (ABS) · **B** = carrocería (airbag) · **U** = comunicación entre módulos. El ELM327 genérico normalmente **no** lee los módulos ABS ni airbag: dilo si el síntoma apunta allí.
 - **Pendiente** = se detectó una vez y todavía no enciende la luz. **Guardado** = confirmado. Un pendiente que aparece justo después de una reparación indica que la falla sigue.
+- **Permanente** (`codigos_permanentes`, autos de 2010 en adelante, aproximadamente) = no se borra con el escáner ni desconectando la batería. Lo quita la propia computadora cuando repite la prueba y sale bien (conocimiento general de taller). Si hay permanentes pero no guardados, alguien borró los códigos y la reparación todavía no está comprobada.
+
+## Cero códigos no siempre es cero
+
+- **Mira `DISTANCE_SINCE_DTC_CLEAR`** (datos en vivo): son los km desde el último borrado. Si son pocos, "sin códigos" y los monitores incompletos no prueban nada: falta manejar. Si hay códigos guardados con pocos km, volvieron pronto o el borrado no llegó a ese módulo; no des por hecho ninguna de las dos.
+- **La lectura estándar puede dar 0 y haber un código del fabricante.** `escanear_modulos` pregunta de otra forma y puede mostrarlo, incluso en el motor. Si hay síntomas y `leer_codigos_falla` sale vacío, úsalo.
 
 ## Fallas frecuentes (atajos)
 
