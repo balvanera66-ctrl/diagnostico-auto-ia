@@ -35,6 +35,23 @@ Fallas típicas reportadas en talleres. Salvo las marcadas como **Confirmado**, 
 5. Presión medida con manómetro y con escáner. Si las dos caen y el TCM pide más, la pérdida es real (fuga interna, bomba o válvula). Si el manómetro marca bien y el escáner no, es el sensor, su cableado o el TCM.
 6. Si se confirma una fuga: sellos y anillos, y también la carcasa y la tapa donde sellan. Revisar además el enfriador, que puede devolver limadura a la caja reparada.
 
+## NP300 y Frontier 4 cilindros (D23, aprox. 2015 en adelante)
+
+En otros países se llama **Navara**. No se vende en EE. UU. y la Frontier V6 es otra camioneta: no le apliques sus boletines ni llamados. Pregunta el motor (2.5 gasolina o diésel) antes de diagnosticar.
+
+| Código o síntoma | Causa típica | Cómo confirmarla | Estado |
+|---|---|---|---|
+| El motor se apaga andando, sin códigos o de forma intermitente (2016–2018, con llave mecánica) | Switch de encendido: la llave se puede mover de la posición ON con la vibración | Con el auto detenido y en neutral, mover suavemente la llave y el llavero: si el tablero parpadea o el motor se corta, es el switch. Preguntar por el llamado en la agencia con el VIN antes de comprarlo | Fuente oficial **[F29: REC-001113]**; en México, **[F28: alerta 26/2020]** |
+| P0011 o P0016 con ruido de cadena al arrancar en frío (2.5 gasolina) | Aceite bajo o sucio; después, solenoide del VVT; al final, cadena estirada o tensor | Nivel y estado del aceite primero. Si el ruido sigue con aceite correcto, comparar las señales de cigüeñal y árbol de levas con osciloscopio (🏪) antes de abrir el motor | Sin verificar |
+
+**Llamados a revisión fuera de EE. UU.:**
+
+| Referencia | Años | Qué falla | Qué notaría el dueño |
+|---|---|---|---|
+| **[F28: alerta 26/2020]** (México) | NP300 2017 y 2018, Frontier 2017; también March, Versa y Tiida 2017 y 2018, y Urvan 2017 | El switch de la llave mecánica se desgasta y la llave se puede mover de ON | El motor se apaga andando. Revisión y cambio sin costo, sin fecha de cierre |
+| **[F29: REC-001113]** (Australia) | Navara 2016–2017 | Resorte interno del switch de encendido con defecto | El motor se apaga andando y, en un choque, las bolsas de aire pueden no activarse |
+| **[F29: REC-001101]** (Australia) | Navara D23 2.5 gasolina, 2014–2016 | La computadora no enciende la luz si la sonda O2 trasera hace corto. Se corrige reprogramándola | Nada: puede haber falla de la sonda trasera con la luz apagada |
+
 ## Tsuru (motor 1.6 L)
 
 **Antes de escanear:** confirma que el auto tenga el **conector OBD2 de 16 pines**. Algunas versiones usan el conector propio de Nissan, y un ELM327 no puede leerlas.

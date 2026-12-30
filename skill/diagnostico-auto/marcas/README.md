@@ -9,7 +9,7 @@ Estos archivos **ordenan las sospechas**: si una falla es típica de ese modelo,
 ## Estado de cada falla
 
 - **Sin verificar**: conocimiento general de taller, todavía sin casos del proyecto que lo respalden.
-- **Fuente oficial**: respaldado por un llamado a revisión **[F4]** o un boletín del fabricante **[F20]** publicados por la NHTSA. Cita el número.
+- **Fuente oficial**: respaldado por un llamado a revisión **[F4]** o un boletín del fabricante **[F20]** publicados por la NHTSA, o por una autoridad de otro país (Profeco **[F28]**, Australia **[F29]**, **[F30]**). Cita el número.
 - **Confirmado**: hay al menos un caso en [`casos/`](../../../casos/) que lo respalda. Enlaza el caso.
 
 Cuando llegue un caso que confirme una falla, cambia su estado y agrega el enlace. Si un caso la contradice, corrígela.
@@ -53,7 +53,7 @@ La primera vez descarga unos 27 MB de la NHTSA (en `nhtsa_descargas/`, fuera de 
 
 Ten en cuenta:
 
-- Son datos del **mercado de EE. UU.**: la versión latinoamericana de un modelo puede tener otro motor u otro equipo. Si no estás seguro de que coincidan, dilo en las notas del modelo.
+- Los datos de la NHTSA son del **mercado de EE. UU.**: la versión latinoamericana de un modelo puede tener otro motor u otro equipo. Si no estás seguro de que coincidan, dilo en las notas del modelo.
 - Un llamado a revisión aplica solo a ciertos números de serie. El dueño lo confirma con su VIN en la agencia (o en <https://www.nhtsa.gov/recalls> si el auto es de EE. UU.).
 
 Escribe solo lo que hayas visto repetirse o venga de una fuente confiable (manual de taller, boletín técnico). Si dudas de un dato, no lo pongas: un dato falso aquí hace que alguien gaste en la pieza equivocada.
