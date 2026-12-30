@@ -14,6 +14,8 @@ import urllib.request
 
 API = "https://api.nhtsa.gov"
 
+sys.stdout.reconfigure(encoding="utf-8")  # en Windows, al guardar la salida en un archivo, cp1252 no puede escribir todo
+
 # shortcut: preferir IPv4, porque en redes sin salida IPv6 cada consulta espera ~20 s antes de caer a IPv4;
 # quitarlo si Python llega a probar ambas a la vez (happy eyeballs) en urllib
 _getaddrinfo = socket.getaddrinfo

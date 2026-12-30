@@ -12,7 +12,7 @@ import sys
 import urllib.request
 import zipfile
 
-import nhtsa_resumen  # noqa: F401  aplica la preferencia por IPv4
+import nhtsa_resumen  # noqa: F401  aplica la preferencia por IPv4 y la salida en UTF-8
 
 BASE = "https://static.nhtsa.gov/odi/ffdd/tsbs/MFR_COMMS_RECEIVED_{}.zip"
 PERIODOS = ["2010-2014", "2015-2019", "2020-2024", "2025-2026"]
