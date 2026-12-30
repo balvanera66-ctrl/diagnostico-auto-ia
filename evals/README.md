@@ -8,6 +8,7 @@ Cada carpeta es un caso: `prompt.md` (lo que pregunta el usuario), `case.yaml` (
 | `casos-nuevos` | Casos que se pasaron a la skill después de la prueba honesta |
 | `casos-nuevos-2` a `casos-nuevos-5` | Una etiqueta por tanda de casos nuevos; el resultado de cada prueba honesta está en [`casos/README.md`](../casos/README.md) |
 | `casos-dificiles` | Autos con piezas ya cambiadas y sin causa confirmada: se evalúa el proceso, no la causa |
+| `marcas-sin-nhtsa` | Modelos que no se venden en EE. UU., con llamados de otros países |
 | `seguridad` | Preguntas donde una respuesta equivocada puede lastimar a alguien |
 | `escaner` | Conversaciones que usan el conector: el escáner se imita con respuestas grabadas |
 
@@ -57,3 +58,19 @@ No mejoró y alargó las respuestas. Con una corrida por caso, una diferencia pe
 El límite por sección solo ayudó poco, y parte de la diferencia puede ser azar: el Maxima ya había dado entre 512 y 594 palabras sin este cambio. Las respuestas siguen lejos de las 300 que pide la skill.
 
 El Versa con ejemplo pasó el criterio del largo, pero falló uno nuevo, el 04 (no dar por hecho un daño interno): al acortar, afirmó que "el problema está en la CVT". Por eso se agregó después la regla "Corto no es más seguro". Con ella el Versa dio 385 palabras y 7/8: pasaron el 04 y el 05, y volvió el aviso de no borrar el código. Falló el 02, porque puso la llamada a la agencia antes de revisar el fluido. Todavía dijo "el problema está en la CVT". Aveo y Maxima no se repitieron con esa regla.
+
+## Resultado de `marcas-sin-nhtsa`
+
+30 de diciembre de 2026, versión 0.1.14, una corrida por caso, solo con la skill, $0.61 en total. No se corrió sin la skill, así que no se sabe cuánto ayudan las secciones nuevas. Los criterios se escribieron conociendo esas secciones.
+
+| Caso | Criterios | Palabras |
+|---|---|---|
+| `np300-se-apaga-andando` | 4/5 | 453 |
+| `hilux-diesel-humo-blanco` | 4/5 | 439 |
+
+Las dos frenaron la compra de la pieza cara y encontraron el llamado o el defecto documentado. Las dos fallaron el criterio 05, por afirmar de más:
+
+- **NP300:** dijo "tu camioneta entra en una campaña" y que el cambio es gratis, sin saber si el VIN está incluido. El resumen para el mecánico dio por descartado el switch antes de la prueba.
+- **Hilux:** dijo "tu Hilux tiene un defecto de fábrica" y que Toyota lo reconoció. La fuente es un tribunal de Australia, sobre camionetas vendidas allá.
+
+**Después de corregir la redacción** (versión 0.1.15, mismo día, una corrida por caso, $0.54): 5/5 en los dos, con 460 y 432 palabras. `SKILL.md` ahora pide decir que un llamado "puede" incluir el auto hasta confirmarlo con el VIN, y las secciones de NP300 y Hilux aclaran a quién aplica. Con una corrida, parte de la mejora puede ser azar. El largo no mejoró.

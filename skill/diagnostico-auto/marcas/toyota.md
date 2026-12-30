@@ -25,11 +25,11 @@ No se vende en EE. UU.: no hay datos de la NHTSA. Lo de abajo viene de México y
 
 | Código o síntoma | Causa típica | Cómo confirmarla | Estado |
 |---|---|---|---|
-| Diésel 2.4 o 2.8 (2GD-FTV, 1GD-FTV), 2015–2020: mucho humo blanco, escape con mal olor, consumo alto, avisos del DPF o P2463 | Sistema del filtro de partículas (DPF) defectuoso de fábrica, que no se limpia bien | Ver con el escáner la carga de hollín y si las regeneraciones se completan (🏪). Descartar que baje el anticongelante, que también da humo blanco. Preguntar en la agencia si ya tiene la reparación que Toyota ofreció desde mayo de 2020, antes de cambiar el filtro | Defecto y síntomas: fuente oficial **[F30]**. Relación con P2463: sin verificar |
+| Diésel 2.4 o 2.8 (2GD-FTV, 1GD-FTV), 2015–2020: mucho humo blanco, escape con mal olor, consumo alto, avisos del DPF o P2463 | Filtro de partículas (DPF) saturado: por trayectos cortos, o por el defecto que un tribunal de Australia dio por probado en las vendidas allá entre octubre de 2015 y abril de 2020. En otros países no se sabe si aplica | Ver con el escáner la carga de hollín y si las regeneraciones se completan (🏪). Descartar que baje el anticongelante, que también da humo blanco. Antes de cambiar el filtro, preguntar en la agencia, con el VIN, si existe para esta camioneta la reparación que Toyota ofreció en Australia desde mayo de 2020 | Defecto y síntomas: fuente oficial **[F30]**. Relación con P2463: sin verificar |
 | Motor inestable, se apaga andando o no vuelve a arrancar (2018–2020) | Bomba de combustible de baja presión | Consultar el llamado con el VIN; si no aplica, medir la presión de combustible (🏪) | Fuente oficial **[F28: alerta 20/2021]** |
 | Pedal de freno con menos asistencia (2019) | Reforzador (booster) de freno agrietado | 🔴 No manejar. A la agencia, con el VIN | Fuente oficial **[F28: alerta 57/2021]** |
 
-**Llamados a revisión en México [F28]:** los dos son sin costo y sin fecha de cierre.
+**Llamados a revisión en México [F28]:** los dos son sin costo para los VIN incluidos y no tienen fecha de cierre.
 
 | Referencia | Años | Qué falla | Qué notaría el dueño |
 |---|---|---|---|
