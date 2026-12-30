@@ -23,6 +23,29 @@ Fallas típicas reportadas en talleres. Salvo las marcadas como **Confirmado**, 
 |---|---|---|---|
 | P0300 con P0301, tironeo, check engine que parpadea, olor a gasolina | Cable de bujía dañado que da chispa débil | El contador de fallos por cilindro muestra que falla uno solo. Lámpara de chispa primero en la torre de la bobina y después en la punta del cable: si en la bobina la chispa es fuerte y en la punta del cable es débil, es el cable. Medir su resistencia no lo delata: falla con carga | Confirmado: [caso](../../../casos/volkswagen-jetta-2012-p0300-p0301.md) |
 
+## Vento (México, 2014–2022, 1.6 L)
+
+**Ojo con el nombre:** en Argentina y otros países "Vento" es el **Jetta** (por ejemplo, el 2.5 L). Si el motor no es 1.6, usa las secciones del Jetta. No se vendió en EE. UU.: no hay datos de la NHTSA ni se encontró un llamado de Profeco sobre fallas de motor.
+
+| Código o síntoma | Causa típica | Cómo confirmarla | Estado |
+|---|---|---|---|
+| P0300 a P0304, tiembla en ralentí, pierde fuerza | Bobina o bujías **[F32]** | Si lleva una bobina por cilindro, intercambiarla con otra: si el código se muda, es la bobina | Sin verificar |
+| Automático de 6: golpe de 1.ª a 2.ª, tarda en entrar D o R, se queda en una velocidad | Aceite de la caja degradado por calor y falta de cambio; después, cuerpo de válvulas **[F32]** | Leer los códigos de la caja y revisar nivel y estado del aceite antes de abrirla (🏪). Si patina en marcha: 🔴 | Sin verificar |
+| Olor dulce, baja el anticongelante, sube la temperatura | Fuga en la bomba de agua o en la carcasa del termostato **[F32]** | En frío, buscar residuo seco alrededor de las dos piezas; prueba de presión del sistema (🏪) | Sin verificar |
+| Golpeteo metálico en frío que baja al calentar, consume aceite | Desgaste interno o aceite de viscosidad incorrecta **[F32]** | Medir el consumo entre cambios. Si el ruido sigue en caliente, presión de aceite y compresión (🏪) | Sin verificar |
+| No arranca y el tablero dice **SAFE** | El inmovilizador no reconoce la llave | Probar con la segunda llave y revisar el voltaje de la batería. No cambiar la computadora ni el tablero: van emparejados con la llave | Sin verificar |
+
+## Gol (2008 en adelante, 1.0 y 1.6 L)
+
+No se vende en EE. UU.: no hay datos de la NHTSA.
+
+| Código o síntoma | Causa típica | Cómo confirmarla | Estado |
+|---|---|---|---|
+| Ruido interno del motor (1.0 VHT, de abril de 2008 en adelante, Brasil) | Lubricación deficiente. Volkswagen de Brasil cambió el aceite sin costo en 2009 y pidió cambiarlo cada 6 meses o 10 000 km **[F31]** | Revisar nivel, tipo y fecha del último cambio de aceite, y medir la presión (🏪). Con la luz de aceite encendida: 🔴 apagar el motor | Campaña del fabricante **[F31]** |
+| P0300 a P0304, tironeo con carga o con humedad (1.6) | Bobina, cables o bujías | Lámpara de chispa en la bobina y luego en la punta de cada cable: si es fuerte en la bobina y débil en la punta, es el cable | Sin verificar |
+
+**Bolsas de aire Takata (México) [F28: alerta 62/2024]:** Gol, Saveiro y CrossFox 2011–2012. El generador de gas puede lanzar fragmentos al activarse. La campaña vencía en abril de 2025 y hubo otras después para más años: pregunta en la agencia con el VIN aunque la luz de airbag esté apagada.
+
 ## Datos oficiales (NHTSA)
 
 Datos de la NHTSA (mercado de EE. UU.), consultados el 1 de diciembre de 2026. Los llamados se citan como **[F4: campaña]** y las quejas como **[F5]** (ver [fuentes](../referencias/fuentes.md)). Un llamado aplica solo a ciertos números de serie: el dueño lo confirma con su VIN en la agencia.

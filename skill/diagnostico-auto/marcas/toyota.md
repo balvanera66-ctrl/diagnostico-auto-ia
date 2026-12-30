@@ -1,6 +1,6 @@
 # Toyota
 
-Datos de la NHTSA (mercado de EE. UU.), consultados el 1 de diciembre de 2026. Los llamados se citan como **[F4: campaña]** y las quejas como **[F5]** (ver [fuentes](../referencias/fuentes.md)). Un llamado aplica solo a ciertos números de serie: el dueño lo confirma con su VIN en la agencia.
+Salvo la Hilux, datos de la NHTSA (mercado de EE. UU.), consultados el 1 de diciembre de 2026. Los llamados se citan como **[F4: campaña]** y las quejas como **[F5]** (ver [fuentes](../referencias/fuentes.md)). Un llamado aplica solo a ciertos números de serie: el dueño lo confirma con su VIN en la agencia.
 
 ## Corolla (2012–2019)
 
@@ -18,6 +18,23 @@ Además hay **6 llamados de bolsas de aire** en estos años: si el auto tiene un
 ## Yaris (2012–2018)
 
 **Quejas de dueños [F5]:** solo 86 en siete años, el número más bajo de los modelos revisados. El 40 % son de bolsas de aire. No hay llamados de motor ni de transmisión en este periodo; sí **4 de bolsas de aire**.
+
+## Hilux (2015 en adelante)
+
+No se vende en EE. UU.: no hay datos de la NHTSA. Lo de abajo viene de México y Australia, consultado el 30 de diciembre de 2026. Pregunta si es de gasolina o diésel. Para la 2.7 de gasolina no hay fallas típicas documentadas aquí: usa la guía general del código.
+
+| Código o síntoma | Causa típica | Cómo confirmarla | Estado |
+|---|---|---|---|
+| Diésel 2.4 o 2.8 (2GD-FTV, 1GD-FTV), 2015–2020: mucho humo blanco, escape con mal olor, consumo alto, avisos del DPF o P2463 | Sistema del filtro de partículas (DPF) defectuoso de fábrica, que no se limpia bien | Ver con el escáner la carga de hollín y si las regeneraciones se completan (🏪). Descartar que baje el anticongelante, que también da humo blanco. Preguntar en la agencia si ya tiene la reparación que Toyota ofreció desde mayo de 2020, antes de cambiar el filtro | Defecto y síntomas: fuente oficial **[F30]**. Relación con P2463: sin verificar |
+| Motor inestable, se apaga andando o no vuelve a arrancar (2018–2020) | Bomba de combustible de baja presión | Consultar el llamado con el VIN; si no aplica, medir la presión de combustible (🏪) | Fuente oficial **[F28: alerta 20/2021]** |
+| Pedal de freno con menos asistencia (2019) | Reforzador (booster) de freno agrietado | 🔴 No manejar. A la agencia, con el VIN | Fuente oficial **[F28: alerta 57/2021]** |
+
+**Llamados a revisión en México [F28]:** los dos son sin costo y sin fecha de cierre.
+
+| Referencia | Años | Qué falla | Qué notaría el dueño |
+|---|---|---|---|
+| Alerta 20/2021 | 2018, 2019 y 2020 (26 909 camionetas) | La bomba de combustible de baja presión puede dejar de funcionar | Luces en el tablero, motor inestable, se apaga o no enciende |
+| Alerta 57/2021 | 2019 (1551 camionetas) | Una pieza del reforzador de freno se puede agrietar o romper | El auto tarda más en frenar |
 
 ## Camry (2005)
 
