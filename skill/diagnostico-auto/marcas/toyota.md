@@ -21,7 +21,7 @@ Además hay **6 llamados de bolsas de aire** en estos años: si el auto tiene un
 
 ## Hilux (2015 en adelante)
 
-No se vende en EE. UU.: no hay datos de la NHTSA. Lo de abajo viene de México y Australia, consultado el 30 de diciembre de 2026. Pregunta si es de gasolina o diésel. Para la 2.7 de gasolina no hay fallas típicas documentadas aquí: usa la guía general del código.
+No se vende en EE. UU.: no hay datos de la NHTSA. Lo de abajo viene de México y Australia, consultado el 30 de diciembre de 2026. Pregunta si es de gasolina o diésel. La 2.7 de gasolina tiene su propia tabla más abajo.
 
 | Código o síntoma | Causa típica | Cómo confirmarla | Estado |
 |---|---|---|---|
@@ -35,6 +35,22 @@ No se vende en EE. UU.: no hay datos de la NHTSA. Lo de abajo viene de México y
 |---|---|---|---|
 | Alerta 20/2021 | 2018, 2019 y 2020 (26 909 camionetas) | La bomba de combustible de baja presión puede dejar de funcionar | Luces en el tablero, motor inestable, se apaga o no enciende |
 | Alerta 57/2021 | 2019 (1551 camionetas) | Una pieza del reforzador de freno se puede agrietar o romper | El auto tarda más en frenar |
+
+### Hilux 2.7 de gasolina (motor 2TR-FE)
+
+La **Tacoma 2.7** usa el mismo motor y sí tiene boletines en la NHTSA. Sirven como pista técnica; sus garantías y llamados **no** aplican a la Hilux.
+
+| Código o síntoma | Causa típica | Cómo confirmarla | Estado |
+|---|---|---|---|
+| Residuo de anticongelante en la bomba de agua | Puede ser una fuga pasajera del sello: no siempre hay que cambiar la bomba | Descartar otras fugas. En frío y con el motor apagado, poner una servilleta seca sobre el residuo: si sale seca y el nivel no baja, no se cambia; si sale mojada, sí. También se cambia si la polea tiene juego o no gira suave | Fuente oficial, incluye Hilux 2018–2021 **[F20: 10183188]** |
+| P0420 con cascabeleo metálico al acelerar | Catalizador delantero roto por dentro, que viene en el tubo de escape delantero | Escuchar en el elevador si el ruido sale del catalizador (🏪; quema). Si no hay ruido, seguir la guía general del P0420 | Fuente oficial para la Tacoma 2010 **[F20: 10132102]**; en la Hilux, sin verificar |
+| Automática de 6: las rpm suben un momento al pasar de 2.ª a 3.ª | Programación de la computadora del motor | Preguntar en la agencia si hay actualización antes de abrir la caja. Si patina en otros cambios o se queda sin avance: 🔴 | Fuente oficial para la Tacoma 2016 **[F20: 10111439]**; en la Hilux, sin verificar |
+| P0335 o P0340, sobre todo si gira lento al arrancar | Batería baja: el motor gira a velocidad irregular | Medir y probar la batería antes de cambiar el sensor | Fuente oficial para varios Toyota, incluida la Tacoma **[F20: 10132812]** |
+| Cascabeleo breve al arrancar en frío, con o sin P0011 o P0016 | Aceite bajo o viejo; después, engrane o solenoide del VVT; al final, cadena, guías o tensor | Nivel y fecha del aceite primero. Si dura más de un par de segundos o hay código, comparar cigüeñal y árbol de levas con osciloscopio (🏪) | Sin verificar |
+
+**Aceite:** en la Tacoma 2010–2015, Toyota dejó a este motor fuera del cambio cada 10 000 millas y mantuvo 5000 millas (unos 8000 km) **[F20: 10132741]**. En la Hilux manda el manual de su país.
+
+**No confundir con la Tacoma:** el boletín de P2440 y P2442 (aire secundario) es del V6, no del 2.7. El llamado por resortes de válvula **[F4: 13V557000]** es solo de Tacoma fabricadas entre julio y octubre de 2013.
 
 ## Camry (2005)
 
