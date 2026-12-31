@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: hiace-diesel-olor-combustible
+expected_outcome: |
+  Marca la fuga de diésel como urgente: no manejar y no tocar el tubo. Menciona el llamado de la Hiace diésel 2020 y pide consultar el VIN en la agencia.
