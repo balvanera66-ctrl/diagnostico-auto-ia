@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: kicks-cvt-p17f4
+expected_outcome: |
+  Señala que P17F4 como único código no obliga a cambiar la caja: el contador de cambios del TCM decide entre cambiar solo el fluido o la CVT. Pide ese dato antes de gastar y no da nada por confirmado.
