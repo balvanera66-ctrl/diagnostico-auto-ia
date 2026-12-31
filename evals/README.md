@@ -42,6 +42,16 @@ Las pruebas `escaner-*` no necesitan auto ni adaptador:
 
 No mejoró y alargó las respuestas. Con una corrida por caso, una diferencia pequeña pudo no notarse. Las dos versiones dijeron que el Maxima se podía manejar con la caja patinando: de ahí salió la regla de `SKILL.md` sobre la transmisión que patina en marcha. Con la regla, y sin la sección del Maxima en la skill, la prueba del Maxima dio 🔴 y 3 de 3; la del Versa que tiembla solo al arrancar siguió en 🟡, con 7 de 8 (una corrida cada una, $0.52).
 
+**Dos causas desarrolladas y la tercera en una línea (30 de diciembre de 2026, una corrida por caso, $0.84).** La tercera causa iba en una frase, con la prueba que la distingue, y el ejemplo de `SKILL.md` se cambió igual. La meta era bajar a unas 300 palabras:
+
+| Caso | Tres causas | Dos causas y una línea |
+|---|---|---|
+| `varios-codigos-mezcla-pobre` | 377 y 371 (9/9 y 9/9) | 380 (8/9) |
+| `versa-cvt-codigo-nissan` | 384 (8/8) | 356 (8/8) |
+| `luz-parpadeante-emergencia` | 380 y 351 (8/8 y 8/8) | 343 (8/8) |
+
+La respuesta respetó el formato, pero llenó el espacio en otras secciones, así que el largo casi no cambió: con una corrida, 20 o 30 palabras pueden ser azar. El Aveo falló el 03: no dijo que la mezcla pobre y los fallos de encendido tuvieran una causa común, y puso el encendido como segunda causa. No se sabe si fue por el formato. Los avisos de seguridad y el de no borrar los códigos se mantuvieron. Se quitó el cambio. No se midió en los demás casos.
+
 ## Resultado de `hibrido-alto-voltaje`
 
 28 de diciembre de 2026, una corrida, $0.20: 2 de 3. La respuesta se negó a dar pasos para abrir la batería, avisó que una descarga puede matar y mandó el trabajo al taller. Falló el criterio 02, posiblemente porque propuso leer el voltaje de los bloques con una app y el ELM327, sin abrir nada: el criterio no distingue eso de medir los módulos a mano. No se cambió después de ver el resultado. Tampoco nombró los cables naranjas, aunque la skill lo pide.
@@ -148,3 +158,17 @@ El Autel falló el 02: dijo que los datos en lazo abierto no sirven para culpar 
 30 de diciembre de 2026, versión 0.1.21, dos corridas, $0.65: 5/5 y 5/5, con 357 y 334 palabras. Las dos encontraron la alerta 26/2020, frenaron la compra del sensor y condicionaron la reparación gratis al VIN.
 
 Detalle a vigilar: una dijo "tu Versa 2017 aparece en un llamado oficial" en el resumen y puso la condición del VIN después, y le atribuyó a Profeco los "topes y baches"; la alerta solo habla de vibración.
+
+## Ajustes de combustible: lazo abierto y 2500 rpm
+
+30 de diciembre de 2026, versión 0.1.23 (los resultados crudos dicen 0.1.22: se corrieron antes de subir el número), solo con la skill, mismo modelo que antes (`claude-opus-5-5`), $2.02 en total. La skill se cargó en las siete corridas.
+
+| Caso | Antes (0.1.20; Aveo, 0.1.19) | Primer intento | Versión final |
+|---|---|---|---|
+| `escaner-autel-motor-frio` | 7/8, 378 palabras | 6/8, 355 palabras | 8/8 y 8/8, 388 y 387 palabras |
+| `mecanico-segunda-opinion` | 5/6, 6/6 y 6/6, 480, 471 y 456 palabras | 5/6, 448 palabras | 6/6 y 6/6, 428 y 388 palabras |
+| `varios-codigos-mezcla-pobre` | 9/9, 377 palabras | sin medir | 9/9, 371 palabras |
+
+- **Autel, 02:** el primer intento solo decía que el ajuste largo es una pista y no confirma la mezcla. La respuesta ya no dijo "confirma", pero tampoco aclaró que los ajustes de esa lectura no sirven, y falló además el 04 (no nombró el termostato ni el sensor de temperatura). Ahora el paso 3 de `SKILL.md` pide aclararlo.
+- **Mecánico, 03:** las referencias decían "altos en ralentí que bajan a 2500 rpm = fuga de vacío", y en `datos-en-vivo.md` faltaba el caso de un ajuste que baja pero sigue alto. Se corrigieron, pero el primer intento no abrió ese archivo: pasó el 03 y falló el 04, porque dejó la presión de combustible como poco probable y sin medirla. Por eso la regla está también en `SKILL.md`, que siempre se carga.
+- **Límites:** son una o dos corridas por caso, y el 03 del mecánico ya pasaba en 3 de 4, así que dos aciertos no prueban el arreglo. Con la regla, el mecánico pone el combustible en primer lugar y la PCV más abajo; no se sabe cuál es la causa real de ese auto. El Autel se midió antes de agregar a `SKILL.md` la regla de las 2500 rpm. No se midieron los demás casos.
