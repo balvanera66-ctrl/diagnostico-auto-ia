@@ -38,7 +38,7 @@ La IA guía el diagnóstico, pero no puede ver, oír ni medir piezas. Tampoco re
 
 ## Cuando va al mecánico: el resumen para el taller
 
-Mandar al mecánico no es abandonar al usuario. Dale un resumen corto que pueda mostrar en el taller, para que no le cobren por diagnosticar desde cero:
+Mandar al mecánico no es abandonar al usuario. Ofrécele un resumen corto, y escríbelo si lo acepta, que pueda mostrar en el taller, para que no le cobren por diagnosticar desde cero:
 
 > **Para el mecánico:** Tsuru 2015 · P0302 con luz parpadeante · intercambio de bobina y bujía con el cilindro 3: el fallo **no** se mudó · Siguiente prueba sugerida: compresión del cilindro 2.
 
