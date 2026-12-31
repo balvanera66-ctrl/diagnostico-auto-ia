@@ -66,3 +66,14 @@ Boletines técnicos, campañas de servicio y extensiones de garantía que el fab
 | Boletín | Años | Qué indica el fabricante | Para el diagnóstico |
 |---|---|---|---|
 | 10227316 | 2014–2016 | Garantía del motor extendida a 15 años / 150 000 millas por daño debido al desgaste de los cojinetes de biela | Golpeteo del motor o falla de motor: preguntar por esta cobertura antes de pagar una reparación |
+
+## Llamados de Profeco (México)
+
+Alertas oficiales **[F28]**, consultadas el 30 de diciembre de 2026 (ver [fuentes](../referencias/fuentes.md)). La reparación es sin costo **solo si el VIN está incluido**: dilo como posibilidad y pide confirmarlo en la agencia.
+
+| Alerta | Modelo y años | Qué falla | Qué notaría el dueño |
+|---|---|---|---|
+| 01/2025 | Kia Rio y Rio sedán 2015–2017 | Fusible del módulo hidráulico del ABS (HECU) | 🔴 Riesgo de incendio en el motor: olor a quemado o humo |
+| 05/2025 | Hyundai Elantra 2015, Veloster 2014 y 2015 (3909 autos) | Contaminación en el circuito eléctrico del ABS | 🔴 Pedal de freno raro, luz de ABS o check engine; riesgo de incendio |
+| 72/2021 | Kia Forte 2017 y 2018 | Se cambian sin costo el cárter, el aceite y el filtro | Ruido anormal del motor o luces relacionadas con el motor |
+| 146/2024 | Kia Forte sedán 2021–2024 (20 486 autos) | Software del tablero | La luz de ABS puede **no** encender: que esté apagada no prueba que el ABS esté bien |

@@ -9,6 +9,8 @@ Fallas típicas reportadas en talleres. Salvo las marcadas como **Confirmado**, 
 | Ralentí alto o inestable después de limpiar el cuerpo de aceleración o desconectar la batería | Falta el **aprendizaje de ralentí** (Idle Air Volume Learning) | Hacer el procedimiento de aprendizaje del manual de servicio, con el motor caliente; si el ralentí se normaliza, era eso | Sin verificar |
 | P0011 (sincronización de válvulas, banco 1) | Aceite bajo, sucio o de viscosidad incorrecta; después, la válvula solenoide del VVT | Revisar nivel y estado del aceite antes de cualquier pieza; cambiar aceite y volver a leer | Confirmado en el Altima 2014: el aceite sucio trabó el solenoide ([caso](../../../casos/nissan-altima-2014-p0011.md)) |
 
+**Versa, March o Tiida 2017 y 2018 que se apaga andando:** antes de cambiar bomba o sensores, revisa el switch de encendido (ver [llamados de Profeco](#llamados-de-profeco-méxico)).
+
 ## Versa, March y Sentra con transmisión CVT (aprox. 2012 en adelante)
 
 | Código o síntoma | Causa típica | Cómo confirmarla | Estado |
@@ -41,14 +43,14 @@ En otros países se llama **Navara**. No se vende en EE. UU. y la Frontier V6 es
 
 | Código o síntoma | Causa típica | Cómo confirmarla | Estado |
 |---|---|---|---|
-| El motor se apaga andando, sin códigos o de forma intermitente (2016–2018, con llave mecánica) | Switch de encendido: la llave se puede mover de la posición ON con la vibración | Con el auto detenido y en neutral, mover suavemente la llave y el llavero: si el tablero parpadea o el motor se corta, es el switch. Antes de comprarlo, preguntar en la agencia, con el VIN, si esta camioneta entra en el llamado: no todas entran | Fuente oficial **[F29: REC-001113]**; en México, **[F28: comunicado del 20 de julio de 2020]** |
+| El motor se apaga andando, sin códigos o de forma intermitente (2016–2018, con llave mecánica) | Switch de encendido: la llave se puede mover de la posición ON con la vibración | Con el auto detenido y en neutral, mover suavemente la llave y el llavero: si el tablero parpadea o el motor se corta, es el switch. Antes de comprarlo, preguntar en la agencia, con el VIN, si esta camioneta entra en el llamado: no todas entran | Fuente oficial **[F29: REC-001113]**; en México, **[F28: alerta 26/2020]** |
 | P0011 o P0016 con ruido de cadena al arrancar en frío (2.5 gasolina) | Aceite bajo o sucio; después, solenoide del VVT; al final, cadena estirada o tensor | Nivel y estado del aceite primero. Si el ruido sigue con aceite correcto, comparar las señales de cigüeñal y árbol de levas con osciloscopio (🏪) antes de abrir el motor | Sin verificar |
 
 **Llamados a revisión fuera de EE. UU.:**
 
 | Referencia | Años | Qué falla | Qué notaría el dueño |
 |---|---|---|---|
-| **[F28: comunicado del 20 de julio de 2020]** (México) | NP300 2017 y 2018, Frontier 2017; también March, Versa y Tiida 2017 y 2018, y Urvan 2017 | El switch de la llave mecánica se desgasta y la llave se puede mover de ON | El motor se apaga andando. Si el VIN está incluido, la revisión y el cambio son sin costo; no tiene fecha de cierre |
+| **[F28: alerta 26/2020]** (México) | NP300 2017 y 2018, Frontier 2017; también March, Versa y Tiida 2017 y 2018, y Urvan 2017 | El switch de la llave mecánica se desgasta y la llave se puede mover de ON | El motor se apaga andando. Si el VIN está incluido, la revisión y el cambio son sin costo; no tiene fecha de cierre |
 | **[F29: REC-001113]** (Australia) | Navara 2016–2017 | Resorte interno del switch de encendido con defecto | El motor se apaga andando y, en un choque, las bolsas de aire pueden no activarse |
 | **[F29: REC-001101]** (Australia) | Navara D23 2.5 gasolina, 2014–2016 | La computadora no enciende la luz si la sonda O2 trasera hace corto. Se corrige reprogramándola | Nada: puede haber falla de la sonda trasera con la luz apagada |
 
@@ -119,3 +121,15 @@ Cada boletín vale solo para sus modelos y sus códigos: si hay un código que n
 | 10211993 (NTB17-039) | Con V6: Maxima 2016–2021, Altima 2013–2018, Pathfinder 2013–2020, Murano 2015–2021, Quest 2015–2017 | Vibración con P17F0: cambiar el conjunto de poleas y cadena, y el cuerpo de válvulas. Con P17F1: revisar la cadena; si está bien, solo el cuerpo de válvulas; si no, las dos cosas | Con P0776, P0744 u otro código guardado, este boletín **no aplica** |
 | 10167389 (NTB18-077) | Sentra Turbo y Rogue Sport 2017–2018 | P0776: revisar la banda de la CVT. Si patinó, se cambia la CVT completa; si está bien, el cuerpo de válvulas | No aplica si también hay P0744, P0746, P0841, P0965, P2813 o P17F0 |
 | 10232664 (NTB22-021) | Kicks 2018–2022, Versa 2020–2022 | Procedimiento para P0746, P0776, P0841, P0965, P17F0 y P17F1, entre otros | Hay que leer el TCM para saber qué rama sigue |
+
+## Llamados de Profeco (México)
+
+Alertas oficiales **[F28]**, consultadas el 30 de diciembre de 2026 (ver [fuentes](../referencias/fuentes.md)). La reparación es sin costo **solo si el VIN está incluido**: dilo como posibilidad y pide confirmarlo en la agencia.
+
+| Alerta | Modelo y años | Qué falla | Qué notaría el dueño |
+|---|---|---|---|
+| 26/2020 | Versa, March, Tiida y NP300 2017 y 2018; Frontier y Urvan 2017 | Switch de encendido: la llave se puede mover de ON con la vibración | El motor se apaga andando; puede pasar en baches y volver a prender |
+| 10/2020 | Versa 2020 (58 autos) | Orificio en la costura del tanque de combustible | 🔴 Olor fuerte a gasolina en la parte trasera, o fuga |
+| 63/2021 | Sentra 2020 manual | Conjunto de control de la transmisión manual fuera de especificación | No entra la velocidad que se elige |
+
+**Bolsas de aire Takata [F28: alerta 32/2020]:** incluye Sentra 2006, Tiida 2007–2018 y NP300 2011–2015.

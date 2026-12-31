@@ -52,3 +52,12 @@ Fallas típicas reportadas en talleres. Salvo las marcadas como **Confirmado**, 
 **Quejas de dueños [F5]:** 4490 entre 2005 y 2010, sobre todo de bolsas de aire (1015), sistema eléctrico (940), tren motriz (888) y motor (700).
 
 **Datos de la NHTSA:** son del mercado de EE. UU. Un llamado aplica solo a ciertos números de serie; el dueño lo confirma con su VIN en la agencia.
+
+## Llamados de Profeco (México)
+
+Alertas oficiales **[F28]**, consultadas el 30 de diciembre de 2026 (ver [fuentes](../referencias/fuentes.md)). La reparación es sin costo **solo si el VIN está incluido**: dilo como posibilidad y pide confirmarlo en la agencia.
+
+| Alerta | Modelo y años | Qué falla | Qué notaría el dueño |
+|---|---|---|---|
+| 49/2018 | Ram 1500 y 2500 2014–2018, Ram 4000, Journey, Durango, Charger, Challenger y Chrysler 300, aprox. 2014–2018; también Jeep Wrangler, Cherokee y Grand Cherokee (122 208 vehículos) | Programa del control de crucero | 🔴 No puede cancelar el control de crucero. Mientras se corrige: no usarlo |
+| 34/2018 | Ram 2500 y 4000 2010–2017 (49 713 camionetas) | Seguro que bloquea la palanca de la automática | 🔴 La palanca sale de P sin pisar el freno o sin llave: usar siempre el freno de mano |
