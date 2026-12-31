@@ -82,3 +82,18 @@ Boletines técnicos, campañas de servicio y extensiones de garantía que el fab
 | 10164604 | 2011–2014 | Extensión de garantía por temblor del embrague y del sello del eje de entrada de la transmisión | Temblor al arrancar o al avanzar despacio |
 | 10164603 | Fiesta 2014–2015, Focus 2014–2016 | Extensión de garantía por temblor del embrague | Temblor al arrancar o al avanzar despacio |
 | 10199780 | Fiesta 2011–2015, Focus 2012–2016 | Garantía del módulo de la transmisión (TCM) extendida a 10 años / 150 000 millas | Pérdida intermitente de tracción andando, no arranca o falta de potencia |
+
+## Llamados de Profeco (México)
+
+Alertas y comunicados oficiales **[F28]**, consultados el 30 de diciembre de 2026 (ver [fuentes](../referencias/fuentes.md)). La reparación es sin costo **solo si el VIN está incluido**: dilo como posibilidad y pide confirmarlo en la agencia.
+
+| Alerta | Modelo y años | Qué falla | Qué notaría el dueño |
+|---|---|---|---|
+| Comunicado del 7 de diciembre de 2026 | Expedition (y Lincoln Navigator) 2022–2024 (3162 vehículos) | Fuga en la línea del freno delantero | 🔴 Frena menos; puede haber líquido junto a una rueda delantera |
+| 113/2024 | F-150 / Lobo 2014 | Sensor de velocidad de salida de la transmisión | 🔴 La caja baja sola a primera en marcha |
+| 95/2024 | Escape 2020–2023 | El motor puede fallar y soltar aceite o vapor de gasolina | 🔴 Pierde fuerza, ruido metálico, humo u olor en el cofre: riesgo de incendio |
+| 113/2025 | Explorer 2021, Edge 2021 y 2022, Bronco 2022 | Válvulas de admisión que se pueden romper | 🔴 Pierde fuerza de golpe, con daño grave al motor |
+| 139/2025 y comunicado del 18 de marzo de 2026 | Bronco Sport 2021–2024 | Inyector de alta presión que se puede agrietar | 🔴 Olor a gasolina en el cofre: riesgo de incendio |
+| Comunicado del 3 de marzo de 2026 | Explorer 2020–2022 (285 vehículos) | Tornillo del eje trasero que se puede romper | 🔴 Ruido fuerte y vibración al acelerar, pierde tracción y puede rodar aunque esté en P: poner el freno de mano |
+
+No se encontraron alertas de motor, frenos o transmisión para Fiesta, Figo, Focus ni Fusion. El índice solo lista alertas de Ford desde 2023: no concluyas que esos autos no tienen llamados.

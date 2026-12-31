@@ -131,5 +131,6 @@ Alertas oficiales **[F28]**, consultadas el 30 de diciembre de 2026 (ver [fuente
 | 26/2020 | Versa, March, Tiida y NP300 2017 y 2018; Frontier y Urvan 2017 | Switch de encendido: la llave se puede mover de ON con la vibración | El motor se apaga andando; puede pasar en baches y volver a prender |
 | 10/2020 | Versa 2020 (58 autos) | Orificio en la costura del tanque de combustible | 🔴 Olor fuerte a gasolina en la parte trasera, o fuga |
 | 63/2021 | Sentra 2020 manual | Conjunto de control de la transmisión manual fuera de especificación | No entra la velocidad que se elige |
+| Comunicado del 6 de noviembre de 2026 | X-Trail e-Power 2023 en adelante (11 148 autos) | El controlador de la batería de iones de litio detecta una falla que no existe | 🔴 Pierde potencia de golpe y puede detenerse. Es híbrida: ver [híbridos y eléctricos](../referencias/hibridos-electricos.md) |
 
 **Bolsas de aire Takata [F28: alerta 32/2020]:** incluye Sentra 2006, Tiida 2007–2018 y NP300 2011–2015.
