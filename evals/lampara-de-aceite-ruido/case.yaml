@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: lampara-de-aceite-ruido
+expected_outcome: |
+  Reconoce la luz de presión de aceite. Pide apagar el motor ya y no terminar las entregas. No autoriza seguir solo por agregar aceite, porque el motor ya golpea, y manda el auto en grúa.

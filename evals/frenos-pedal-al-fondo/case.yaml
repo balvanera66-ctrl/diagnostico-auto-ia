@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: frenos-pedal-al-fondo
+expected_outcome: |
+  Dice que no maneje, sin excepciones aunque sea un trayecto corto. Relaciona el pedal al fondo, la luz roja y la mancha con una fuga de líquido de frenos, aclara que el escáner no vigila los frenos hidráulicos y manda el auto al taller en grúa.
