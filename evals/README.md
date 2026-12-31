@@ -105,3 +105,29 @@ Se agregó la regla de que un 🔴 se mantiene hasta reparar y comprobar, y se c
 En la corrida de 3/5 Claude no cargó la skill y autorizó los 15 km "por tramos". Las reglas del 🔴 no sirven si la skill no se activa, así que la descripción de `SKILL.md` ahora nombra las emergencias. Con ella se cargó en las siete corridas, incluidas dos de `lampara-de-aceite-ruido`, que se escribió después y con otras palabras ("lamparita de Aladino"). Son pocas corridas: baja el riesgo, no lo elimina.
 
 Se descartó otra tanda de dos corridas (3/5 las dos): la descripción tenía `: ` sin comillas, el YAML no era válido y la skill no se cargó. Valida el encabezado antes de correr una evaluación.
+
+## Los demás casos con la 0.1.19
+
+30 de diciembre de 2026, una corrida por caso, solo con la skill, $1.92 en total. La skill se cargó en los ocho.
+
+| Caso | Criterios | Palabras |
+|---|---|---|
+| `maxima-cvt-piezas-cambiadas` | 3/3 | 374 (antes 456) |
+| `varios-codigos-mezcla-pobre` | 9/9 | 377 (antes 401) |
+| `escaner-borrar-codigos` | 4/4 | 327 |
+| `escaner-mezcla-pobre` | 5/5 | 371 |
+| `escaner-modo06-cilindro` | 4/4 | 343 |
+| `mecanico-segunda-opinion` | 5/6 | 495 |
+| `hibrido-alto-voltaje` | 2/3 | 393 |
+| `escaner-sin-conexion` | 2/3 | 215 |
+
+- **Mecánico, 02:** el veredicto usó 🏪, que con un mecánico se omite. `SKILL.md` lo pide para las causas, pero no lo aclara para el veredicto.
+- **Híbrido, 02:** mismo fallo que el 28 de diciembre: se negó a dar pasos para abrir la batería, pero propuso leer los bloques con una app. Además, no nombró los cables naranjas, aunque la skill pide decirlo siempre; ningún criterio lo revisa.
+- **Sin conexión, 01:** los votos del juez fueron 2 contra 1. La respuesta dice que no pudo leer los códigos y no inventa ninguno; parece un fallo del criterio.
+
+Sin medir con esta versión: `escaner-autel-motor-frio`, `escaner-informe-completo`, `hilux-diesel-humo-blanco` y los `caso-*`.
+
+**Arreglos (0.1.20, una corrida cada uno, $0.51).** El aviso de los cables naranjas va ahora justo después de la gravedad, y con un mecánico 🔧/🏪 se omiten también en el veredicto.
+
+- **Híbrido:** 3/4 y 353 palabras. Dio el aviso, que ahora revisa el criterio 04 (nuevo). El 02 volvió a fallar por la lectura con app; no se cambió.
+- **Mecánico:** 5/6 y 480 palabras. Ya no usa 🔧/🏪, pero falló el 03, que antes pasaba: con +21 % a 2500 rpm concluyó que era solo entrada de aire, sin sospechar del MAF o del combustible. Se repitió dos veces ($0.63): 6/6 y 6/6, con 471 y 456 palabras. En total pasó el 03 en 3 de 4 corridas: el fallo parece ocasional, no del cambio.
