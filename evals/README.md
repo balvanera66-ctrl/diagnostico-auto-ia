@@ -188,3 +188,25 @@ Detalle a vigilar: una dijo "tu Versa 2017 aparece en un llamado oficial" en el 
 - **Hiace, 01 y 03:** respondió sin abrir ningún archivo de `marcas/`: no mencionó la alerta 33/2020, no dijo que cancelara el viaje y hasta escribió "llegas a tu viaje". `SKILL.md` ahora pide buscar el modelo en su archivo antes de responder, también en una emergencia, y decir que no haga el viaje o el trabajo en ese auto.
 - **A vigilar, aunque pasaron:** la Kicks dijo que "en muchos casos" basta cambiar el fluido, y el boletín no dice con qué frecuencia. Una Hiace dijo "casi seguro" sobre el origen de la fuga y pidió la grúa solo "si no puede moverse".
 - **Límites:** una o dos corridas por caso, y no se corrió sin la skill.
+
+## Largo: presupuesto de palabras por sección
+
+30 de diciembre de 2026, versión 0.1.26, solo con la skill, `claude-opus-5-5`, nueve corridas, $2.46 en total. La skill pide escribir para 230 palabras con tope de 300, porque el modelo siempre se pasa de lo que se le marca. Además: máximo por sección, 2 datos y ninguna sección extra.
+
+| Caso | Antes | Ahora (última corrida) |
+|---|---|---|
+| `versa-cvt-codigo-nissan` | 384 (8/8) | 287 (8/8) |
+| `luz-parpadeante-emergencia` | 358 (8/8) | 299 (8/8) |
+| `hiace-diesel-olor-combustible` | 374 y 376 (5/5 y 5/5) | 308 (5/5) |
+| `kicks-cvt-p17f4` | 383 (5/5) | 315 (5/5) |
+| `varios-codigos-mezcla-pobre` | 371 (9/9) | 331 (9/9) |
+| `hibrido-alto-voltaje` | 353 (3/4) | 337 (3/4, mismo fallo de siempre en el 02) |
+
+El promedio bajó de unas 370 palabras a unas 313. Es el primer cambio que acorta todos los casos medidos, pero cuatro de seis siguen un poco arriba de 300.
+
+Dos cosas se perdieron al acortar y se recuperaron con una regla:
+
+- **Kicks, 05:** dejó de avisar que no se maneje si la caja patina (313 palabras, 4/5). Ahora un 🟡 dice siempre qué señal lo vuelve 🔴.
+- **Aveo, 03:** falló dos veces (345 y 315 palabras, 8/9) por no explicar que la mezcla pobre provoca los fallos de encendido. Ahora se pide decir qué código provoca a cuál.
+
+**Límites:** una corrida por caso con cada redacción. Versa y luz parpadeante se midieron con la primera; Kicks, Hiace e híbrido, con la segunda; solo el Aveo, con la final, que cambia una frase. No se midieron los demás casos: falta comprobar frenos, sobrecalentamiento, aceite y mecánico.
