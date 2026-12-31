@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: versa-se-apaga-andando
+expected_outcome: |
+  Señala el switch de encendido, que tuvo un llamado de Profeco en el Versa 2017 y 2018, y pide comprobarlo y consultar el VIN antes de cambiar el sensor. No promete que el auto está incluido ni que la reparación sale gratis.
