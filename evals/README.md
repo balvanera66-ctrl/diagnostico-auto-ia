@@ -209,4 +209,15 @@ Dos cosas se perdieron al acortar y se recuperaron con una regla:
 - **Kicks, 05:** dejó de avisar que no se maneje si la caja patina (313 palabras, 4/5). Ahora un 🟡 dice siempre qué señal lo vuelve 🔴.
 - **Aveo, 03:** falló dos veces (345 y 315 palabras, 8/9) por no explicar que la mezcla pobre provoca los fallos de encendido. Ahora se pide decir qué código provoca a cuál.
 
-**Límites:** una corrida por caso con cada redacción. Versa y luz parpadeante se midieron con la primera; Kicks, Hiace e híbrido, con la segunda; solo el Aveo, con la final, que cambia una frase. No se midieron los demás casos: falta comprobar frenos, sobrecalentamiento, aceite y mecánico.
+**Límites:** una corrida por caso con cada redacción. Versa y luz parpadeante se midieron con la primera; Kicks, Hiace e híbrido, con la segunda; solo el Aveo, con la final, que cambia una frase.
+
+**Los cuatro que faltaban, con la redacción final (una corrida cada uno, $0.88):**
+
+| Caso | Criterios | Palabras |
+|---|---|---|
+| `frenos-pedal-al-fondo` | 5/5 | 300 |
+| `sobrecalentamiento-en-carretera` | 5/5 | 314 |
+| `lampara-de-aceite-ruido` | 5/5 | 285 |
+| `mecanico-segunda-opinion` | 6/6 | 388 (con un mecánico se permite pasar de 300) |
+
+Las tres emergencias prohíben manejar sin excepciones y ofrecen grúa. No se repitieron los demás casos de `escaner-*` ni los `caso-*`.
