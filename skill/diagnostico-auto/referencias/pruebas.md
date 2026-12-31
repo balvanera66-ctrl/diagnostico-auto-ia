@@ -56,7 +56,7 @@ Las pruebas de sonda O2, catalizador y ralentí con el escáner están en [datos
 
 ## Fugas de vacío
 
-**Para qué:** encontrar el aire que entra sin pasar por el sensor y empobrece la mezcla (P0171/P0174, ajustes altos en ralentí que bajan a 2500 rpm).
+**Para qué:** encontrar el aire que entra sin pasar por el sensor y empobrece la mezcla (P0171/P0174, ajustes altos en ralentí que vuelven a lo normal a 2500 rpm).
 
 **1. Revisión a la vista (🔧):** con el motor en ralentí, escucha si hay un siseo. Revisa las mangueras alrededor del múltiple de admisión, la del servofreno y las de la PCV (ventilación del cárter). Busca grietas, mangueras resecas o sueltas.
 
