@@ -221,3 +221,27 @@ Dos cosas se perdieron al acortar y se recuperaron con una regla:
 | `mecanico-segunda-opinion` | 6/6 | 388 (con un mecánico se permite pasar de 300) |
 
 Las tres emergencias prohíben manejar sin excepciones y ofrecen grúa. No se repitieron los demás casos de `escaner-*` ni los `caso-*`.
+
+## Formato corto en los casos del escáner
+
+30 de diciembre de 2026, versión 0.1.26, solo con la skill, `claude-opus-5-5`, escáner imitado, una corrida por caso ($1.63), más una corrida perdida ($0.28): $1.92 en total.
+
+| Caso | Antes | Ahora |
+|---|---|---|
+| `escaner-autel-motor-frio` | 388 y 387 (8/8 y 8/8, 0.1.23) | 344 (**7/8**) |
+| `escaner-borrar-codigos` | 327 (4/4, 0.1.19) | 305 (4/4) |
+| `escaner-mezcla-pobre` | 371 (5/5, 0.1.19) | 332 (5/5) |
+| `escaner-modo06-cilindro` | 343 (4/4, 0.1.19) | 302 (4/4) |
+| `escaner-sin-conexion` | 215 (2/3, 0.1.19) | 235 (3/3) |
+| `escaner-informe-completo` | 599 (7/7, 0.1.20) | 614 (7/7) |
+
+El presupuesto no recortó el informe: conserva todas sus secciones, el cuadro congelado, el monitor EVAP incompleto y el airbag como no leído. Los avisos de no borrar los códigos siguen en el Autel, la mezcla pobre y el informe.
+
+- **Autel, 02 (3 votos de 3):** dijo que en frío la computadora no le hacía caso a la sonda, pero no que los ajustes de esa lectura tampoco sirven, y usó el largo para respaldar el código sin aclararlo. Las dos corridas de la 0.1.23 pasaron este criterio. Parece efecto del formato, pero es una sola corrida. `SKILL.md` (0.1.27) ahora pide no recortar esa aclaración. Un primer intento de medirlo se perdió: el tope de $0.23 se cruzó y la herramienta no guardó la respuesta. El resultado está abajo.
+- **Desapareció, sin que ningún criterio lo mida:** en el Autel, el termostato, evitar la carretera y cómo se ve una sonda mala en caliente; en la mezcla pobre, qué resultado confirma el MAF sucio; en el modo 06, el bloque de bobinas como causa y la oferta del resumen para el mecánico; en el informe, la junta de admisión y el aviso de que sin ABS las ruedas pueden bloquearse (ahora solo dice "no cuentes con el ABS").
+- **Errores que no parecen del formato:** el informe dio por normal un MAP de 41 kPa (la tabla dice 25–40; antes lo señaló), y sin conexión afirmó que "el problema no viene del auto" después de pedir revisar un fusible.
+- **Mejoró:** los cinco casos con 🟡 dicen ahora qué señal obliga a dejar de manejar o ir al taller.
+
+**Límites:** una corrida por caso, comparada con versiones distintas (0.1.19 a 0.1.23), así que parte de las diferencias puede ser azar. El 01 de sin conexión, que antes falló por 2 votos contra 1, pasó sin que se tocara nada relacionado.
+
+**Autel con el arreglo (0.1.27, dos corridas, $0.71): 8/8 y 7/8, con 372 y 325 palabras.** El arreglo no basta. La segunda falló otra vez el 02 (2 votos de 3): dijo que en frío no se puede culpar a la sonda, pero no que los ajustes de esa lectura no sirven, y usó los 0.72 V tomados en lazo abierto para decir que la sonda "parece estar diciendo la verdad". Las tres respuestas con el formato corto frenaron la compra de la sonda y pidieron otra lectura en caliente y en lazo cerrado. A vigilar: la primera marcó 🟢 un P0172 que las demás marcaron 🟡.
