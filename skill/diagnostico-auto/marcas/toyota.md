@@ -75,7 +75,7 @@ No se vende en EE. UU.: no hay quejas ni llamados de la NHTSA. Lo de abajo viene
 | Código o síntoma | Causa típica | Cómo confirmarla | Estado |
 |---|---|---|---|
 | Motor inestable, se apaga andando o no vuelve a arrancar (2019 y 2020) | Bomba de combustible de baja presión | Consultar el llamado con el VIN antes de comprar la bomba; si no aplica, medir la presión de combustible (🏪) | Fuente oficial **[F28: alerta 61/2021]** |
-| Diésel 2020: olor o fuga de diésel en el motor, o se apaga | Conexión floja entre la bomba y el riel de inyectores | 🔴 No manejar. A la agencia, con el VIN. No aflojar ni apretar el tubo: el sistema trabaja a presión muy alta | Fuente oficial **[F28: alerta 33/2020]**. Australia tuvo un llamado parecido en la 2019 **[F29: REC-001307]** |
+| Diésel 2020: olor o fuga de diésel en el motor, o se apaga | Conexión floja entre la bomba y el riel de inyectores | 🔴 No manejar. A la agencia, con el VIN. No aflojar ni apretar el tubo: el sistema trabaja a presión muy alta | Fuente oficial **[F28: alerta 33/2020]**. Australia tuvo un llamado parecido en la 2019, por falta de apriete del mismo tubo y sin aviso previo **[F29: REC-001307]** |
 | Residuo de anticongelante en la bomba de agua (2020 y 2021) | Puede ser una fuga pasajera del sello: no siempre hay que cambiar la bomba | La prueba de la servilleta, en la tabla de la [Hilux 2.7](#hilux-27-de-gasolina-motor-2tr-fe) | Fuente oficial, incluye la Hiace 2020–2021 sin decir el motor **[F20: 10183188]** |
 
 **Llamados a revisión en Australia [F29]:** no aplican en México; sirven como pista si el auto y el motor coinciden.
@@ -83,7 +83,7 @@ No se vende en EE. UU.: no hay quejas ni llamados de la NHTSA. Lo de abajo viene
 | Referencia | Autos | Qué falla | Qué notaría el dueño |
 |---|---|---|---|
 | REC-003439 (2012) | Hiace KDH201, 221 y 223, diésel 1KD-FTV | Los tubos de la EGR se pueden romper; los de los inyectores, apretados de más, pueden agrietar los inyectores | 🔴 Gases de escape en la cabina, o fuga de diésel con riesgo de incendio |
-| REC-003531 (2013) | 310 Hiace; no dice el motor ni los años | Resortes de válvula con corrosión que se pueden romper | Ruido anormal, motor brusco; se puede apagar andando |
+| REC-003531 (2013) | 310 Hiace. El mismo defecto tuvo un llamado en Hong Kong para la Hiace de gasolina fabricada en junio y julio de 2013 **[F38]** | Resortes de válvula con corrosión que se pueden romper | Ruido anormal, motor brusco; se puede apagar andando |
 
 ## Camry (2005)
 
