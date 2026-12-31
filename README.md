@@ -23,7 +23,7 @@ La skill también sirve **sin el conector**: copia o fotografía lo que muestra 
 
 ## Qué sabe la skill
 
-- **Fallas típicas** de Chevrolet, Dodge/Chrysler/RAM, Fiat, Ford, Honda, Hyundai/Kia, Jeep, Mazda, Mitsubishi, Nissan, Peugeot, Renault, Seat, Suzuki, Toyota y Volkswagen. Incluye modelos que no se venden en EE. UU., como NP300, Hilux, Vento y Gol.
+- **Fallas típicas** de Chevrolet, Dodge/Chrysler/RAM, Fiat, Ford, Honda, Hyundai/Kia, Jeep, Mazda, Mitsubishi, Nissan, Peugeot, Renault, Seat, Suzuki, Toyota y Volkswagen. Incluye modelos que no se venden en EE. UU., como NP300, Hilux, Vento, Gol, Avanza, Hiace y City.
 - **Llamados a revisión y boletines** de la NHTSA (EE. UU.) y de Profeco (México). Que un modelo aparezca no significa que tu auto esté incluido: se confirma con el VIN.
 - **Cuándo no manejar:** ante frenos, sobrecalentamiento, luz de aceite o check engine parpadeando, dice que no manejes y ofrece alternativas.
 - **Híbridos y eléctricos:** avisa del alto voltaje y no da pasos para trabajar en él.

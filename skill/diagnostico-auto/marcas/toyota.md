@@ -1,6 +1,6 @@
 # Toyota
 
-Salvo la Hilux, datos de la NHTSA (mercado de EE. UU.), consultados el 1 de diciembre de 2026. Los llamados se citan como **[F4: campaña]** y las quejas como **[F5]** (ver [fuentes](../referencias/fuentes.md)). Un llamado aplica solo a ciertos números de serie: el dueño lo confirma con su VIN en la agencia.
+Salvo la Hilux, la Avanza y la Hiace, datos de la NHTSA (mercado de EE. UU.), consultados el 1 de diciembre de 2026. Los llamados se citan como **[F4: campaña]** y las quejas como **[F5]** (ver [fuentes](../referencias/fuentes.md)). Un llamado aplica solo a ciertos números de serie: el dueño lo confirma con su VIN en la agencia.
 
 ## Corolla (2012–2019)
 
@@ -52,6 +52,39 @@ La **Tacoma 2.7** usa el mismo motor y sí tiene boletines en la NHTSA. Sirven c
 
 **No confundir con la Tacoma:** el boletín de P2440 y P2442 (aire secundario) es del V6, no del 2.7. El llamado por resortes de válvula **[F4: 13V557000]** es solo de Tacoma fabricadas entre julio y octubre de 2013.
 
+## Avanza (1.5 L)
+
+No se vende en EE. UU.: no hay datos de la NHTSA. Lo de abajo viene de México, consultado el 30 de diciembre de 2026.
+
+**Pregunta el año, porque cambia la mecánica [F35]:** la 2016 es de tracción trasera, con caja manual de 5 o automática de 4 velocidades. Desde la 2022 es de tracción delantera, con manual de 5 (LE) o CVT (XLE). No uses las fallas de una para la otra.
+
+| Código o síntoma | Causa típica | Cómo confirmarla | Estado |
+|---|---|---|---|
+| Motor inestable, se apaga andando o no vuelve a arrancar (2018–2020) | Bomba de combustible de baja presión | Consultar el llamado con el VIN antes de comprar la bomba; si no aplica, medir la presión de combustible (🏪) | Fuente oficial **[F28: alerta 61/2021]** |
+
+No se encontró otra falla de motor o de caja con una fuente sólida. Para lo demás, usa la guía general del código o del síntoma y no digas que es "típico de la Avanza".
+
+## Hiace (2005 en adelante)
+
+No se vende en EE. UU.: no hay quejas ni llamados de la NHTSA. Lo de abajo viene de México y Australia, consultado el 30 de diciembre de 2026.
+
+**Pregunta el año y el combustible.** Hay Hiace 2.7 de gasolina de la generación anterior (por ejemplo, 2016, manual de 5) **[F35]**. Desde la 2020 es un V6 3.5 de gasolina o un 2.8 diésel, con manual de 6 **[F35]**.
+
+**La 2.7** tiene la misma cilindrada y potencia que la Hiace con motor 2TR-FE de otros países **[F35] [F37]**. Es el motor de la [Hilux 2.7](#hilux-27-de-gasolina-motor-2tr-fe): esa tabla sirve como pista, sin verificar en la Hiace.
+
+| Código o síntoma | Causa típica | Cómo confirmarla | Estado |
+|---|---|---|---|
+| Motor inestable, se apaga andando o no vuelve a arrancar (2019 y 2020) | Bomba de combustible de baja presión | Consultar el llamado con el VIN antes de comprar la bomba; si no aplica, medir la presión de combustible (🏪) | Fuente oficial **[F28: alerta 61/2021]** |
+| Diésel 2020: olor o fuga de diésel en el motor, o se apaga | Conexión floja entre la bomba y el riel de inyectores | 🔴 No manejar. A la agencia, con el VIN. No aflojar ni apretar el tubo: el sistema trabaja a presión muy alta | Fuente oficial **[F28: alerta 33/2020]**. Australia tuvo un llamado parecido en la 2019 **[F29: REC-001307]** |
+| Residuo de anticongelante en la bomba de agua (2020 y 2021) | Puede ser una fuga pasajera del sello: no siempre hay que cambiar la bomba | La prueba de la servilleta, en la tabla de la [Hilux 2.7](#hilux-27-de-gasolina-motor-2tr-fe) | Fuente oficial, incluye la Hiace 2020–2021 sin decir el motor **[F20: 10183188]** |
+
+**Llamados a revisión en Australia [F29]:** no aplican en México; sirven como pista si el auto y el motor coinciden.
+
+| Referencia | Autos | Qué falla | Qué notaría el dueño |
+|---|---|---|---|
+| REC-003439 (2012) | Hiace KDH201, 221 y 223, diésel 1KD-FTV | Los tubos de la EGR se pueden romper; los de los inyectores, apretados de más, pueden agrietar los inyectores | 🔴 Gases de escape en la cabina, o fuga de diésel con riesgo de incendio |
+| REC-003531 (2013) | 310 Hiace; no dice el motor ni los años | Resortes de válvula con corrosión que se pueden romper | Ruido anormal, motor brusco; se puede apagar andando |
+
 ## Camry (2005)
 
 | Código o síntoma | Causa típica | Cómo confirmarla | Estado |
@@ -81,6 +114,8 @@ Alertas oficiales **[F28]**, consultadas el 30 de diciembre de 2026 (ver [fuente
 | Alerta | Modelo y años | Qué falla | Qué notaría el dueño |
 |---|---|---|---|
 | 61/2021 (antes 20/2021) | Corolla y Camry 2018–2020, Avanza 2018–2020, Hiace 2019 y 2020, Hilux 2018–2020, Sienna y Tacoma 2017–2020, Highlander 2017–2019 | Bomba de combustible de baja presión que deja de funcionar | Motor inestable, se apaga andando o no vuelve a prender |
+| 33/2020 | Hiace diésel 2020 (74 camionetas) | Abrazadera floja entre la bomba de combustible y el riel de inyectores | 🔴 Fuga de diésel; el motor se puede apagar |
+| 12/2025 | Avanza 2023 (493 autos) | Soldadura débil de la viga de impacto en la puerta delantera derecha | Nada al manejar: la puerta protege menos en un choque |
 | 55/2018 | Corolla 2015–2017 con CVT (31 798 autos) | Programación de la caja CVT que desgasta una pieza interna | Check engine y el auto se limita a unos 60 km/h. Preguntar por la actualización antes de abrir la caja |
 | 37/2018 | Camry 2018 | Pistones más grandes de lo especificado | Motor brusco, ruido anormal, humo por el escape, pérdida de fuerza |
 | 49/2022 | Camry 2018 (2792 autos) | Desgaste de la bomba de vacío del freno | 🔴 Pérdida repentina de la asistencia: pedal duro |

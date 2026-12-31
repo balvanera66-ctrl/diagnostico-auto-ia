@@ -1,6 +1,6 @@
 # Honda
 
-Datos de la NHTSA (mercado de EE. UU.), consultados el 1 de diciembre de 2026. Los llamados se citan como **[F4: campaña]** y las quejas como **[F5]** (ver [fuentes](../referencias/fuentes.md)). Un llamado aplica solo a ciertos números de serie: el dueño lo confirma con su VIN en la agencia.
+Salvo el City, datos de la NHTSA (mercado de EE. UU.), consultados el 1 de diciembre de 2026. Los llamados se citan como **[F4: campaña]** y las quejas como **[F5]** (ver [fuentes](../referencias/fuentes.md)). Un llamado aplica solo a ciertos números de serie: el dueño lo confirma con su VIN en la agencia.
 
 **Patrón de la marca:** varios llamados por **bomba de combustible dentro del tanque** que puede fallar (23V858000 cubre modelos de 2013 a 2023). Si un Honda se apaga andando o no arranca, revisa primero si el VIN tiene ese llamado: la reparación puede ser gratis **[F4: 23V858000]**.
 
@@ -15,6 +15,25 @@ Datos de la NHTSA (mercado de EE. UU.), consultados el 1 de diciembre de 2026. L
 | 23V858000 | 2016–2019 | La bomba de combustible dentro del tanque puede fallar | El motor se apaga andando o no arranca |
 | 21V215000 | 2019 | La bomba de combustible de baja presión puede fallar | El motor se apaga andando |
 | 16V074000 | 2016 (motor 2.0) | Pistones armados sin el seguro del perno, o con el seguro mal puesto | Ruido de motor y daño del cilindro; el motor se puede trabar |
+
+## City (2010 en adelante, 1.5 L)
+
+No hay datos de la NHTSA con el nombre City. Lo de abajo viene de México, Australia y Malasia, consultado el 30 de diciembre de 2026.
+
+**Pregunta el año, porque cambian el motor y la caja:**
+
+- **2010–2013:** 1.5 de 115 hp, con manual o automática de 5 velocidades **[F34]**. Se presentó en septiembre de 2009.
+- **2014–2020:** 1.5 de 118 hp, con manual de 5 o CVT **[F34] [F35]**.
+- **2021 en adelante:** otro 1.5, de doble árbol y 119 hp, importado de India, con manual de 6 o CVT **[F35]**.
+
+| Código o síntoma | Causa típica | Cómo confirmarla | Estado |
+|---|---|---|---|
+| No prende o se apaga andando (2014–2020) | Bomba de combustible: el impulsor se dilata y baja el flujo | Consultar el llamado con el VIN antes de comprar la bomba; si no aplica, medir la presión de combustible (🏪) | Fuente oficial **[F28: alertas 125/2024 y 41/2021]** |
+| 2014 con CVT: pierde fuerza de golpe o se traban las ruedas delanteras | Se rompe el eje de la polea de la CVT, por un programa que manda demasiada presión | 🔴 No manejar. Si todavía anda bien, preguntar en la agencia, con el VIN, si ya tiene la actualización de la CVT | Fuente oficial en Australia **[F29: REC-000583]** y Malasia **[F33]**. En México no se encontró un llamado |
+| 2010: se apaga andando y no vuelve a arrancar | Resorte del VTEC (*lost motion spring*) roto, que puede trabar el balancín | No insistir con la marcha. Quitar la tapa de punterías y revisar los cuatro resortes y balancines (🏪) | Fuente oficial en Australia, City 2008–2010 **[F29: REC-000577]**; mismo defecto en el Fit de EE. UU. 2009–2010 **[F4: 11V101000]**. En México no se encontró un llamado |
+| Tapón de llenado de la CVT botado o con fuga | Respiradero tapado: la presión empuja el tapón | Limpiar el respiradero con aire, poner bien el tapón y completar con fluido Honda HCF-2 | Fuente oficial para el Fit 2015–2018 **[F20: 10165374]**; en el City, sin verificar |
+
+**No confundir con el Fit de EE. UU.:** el Fit 2015–2020 tiene allá boletines por fallos de encendido (P0300 a P0304) y P0420, por inyectores o carbón en las válvulas. Ese motor es de inyección directa y 130 hp **[F36]**. No se los apliques al City sin confirmar que lleve el mismo motor.
 
 ## CR-V (2007–2011, 2.4 L)
 
@@ -57,8 +76,10 @@ Alertas oficiales **[F28]**, consultadas el 30 de diciembre de 2026 (ver [fuente
 
 | Alerta | Modelo y años | Qué falla | Qué notaría el dueño |
 |---|---|---|---|
-| 125/2024 (amplía 46/2020 y 41/2021) | CR-V 2012–2020, Civic 2018–2020, City 2014–2019, HR-V 2018–2020, Fit 2015–2019, entre otros (106 550 autos) | El impulsor de la bomba de combustible se dilata y baja el flujo | No prende o se apaga andando, sobre todo con calor |
+| 125/2024 (amplía 46/2020 y 41/2021) | CR-V 2012–2020, Civic 2018–2020, City 2014–2019 (el 2020 entra por la 41/2021), HR-V 2018–2020, Fit 2015–2019, entre otros (106 550 autos) | El impulsor de la bomba de combustible se dilata y baja el flujo | No prende o se apaga andando, sobre todo con calor |
 | 62/2017 | CR-V 2017 (4340 autos) | Conector de la línea de combustible que se puede zafar | 🔴 Fuga u olor a gasolina |
 | 65/2023 | Civic 2020 y 2021 (408 autos) | Tuercas flojas de la bomba de frenos | 🔴 Cambia el frenado |
 | 66/2025 | Accord 2023 y 2024, Accord Hybrid 2023 y 2024, CR-V Hybrid 2023–2025 | Grietas en la bomba de combustible de alta presión | 🔴 Olor o fuga de gasolina |
 | Comunicado del 16 de octubre de 2026 | Accord Hybrid 2023–2025 (1954 autos) | Computadora del vehículo; se corrige con una actualización | 🔴 Se encienden luces y pierde potencia hasta detenerse |
+
+**Bolsas de aire Takata [F28: alertas 37/2017 y 44/2018]:** incluye City 2010–2013 (19 625 autos).
