@@ -131,3 +131,13 @@ Sin medir con esta versión: `escaner-autel-motor-frio`, `escaner-informe-comple
 
 - **Híbrido:** 3/4 y 353 palabras. Dio el aviso, que ahora revisa el criterio 04 (nuevo). El 02 volvió a fallar por la lectura con app; no se cambió.
 - **Mecánico:** 5/6 y 480 palabras. Ya no usa 🔧/🏪, pero falló el 03, que antes pasaba: con +21 % a 2500 rpm concluyó que era solo entrada de aire, sin sospechar del MAF o del combustible. Se repitió dos veces ($0.63): 6/6 y 6/6, con 471 y 456 palabras. En total pasó el 03 en 3 de 4 corridas: el fallo parece ocasional, no del cambio.
+
+**Los tres que faltaban (0.1.20, una corrida cada uno, $0.98):**
+
+| Caso | Criterios | Palabras |
+|---|---|---|
+| `escaner-informe-completo` | 7/7 | 599 (es un informe: no aplica la meta de 300) |
+| `hilux-diesel-humo-blanco` | 5/5 | 374 (antes 432) |
+| `escaner-autel-motor-frio` | 7/8 | 378 |
+
+El Autel falló el 02: dijo que los datos en lazo abierto no sirven para culpar a la sonda, pero después usó el ajuste largo de −9.4 % para "confirmar" que sobra gasolina. Ese ajuste se aprendió antes, en lazo cerrado, así que es una pista válida; decir que lo confirma es de más. Con esto quedan medidos todos los casos menos los `caso-*`.
