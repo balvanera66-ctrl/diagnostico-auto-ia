@@ -9,6 +9,7 @@ Cada carpeta es un caso: `prompt.md` (lo que pregunta el usuario), `case.yaml` (
 | `casos-nuevos-2` a `casos-nuevos-5` | Una etiqueta por tanda de casos nuevos; el resultado de cada prueba honesta está en [`casos/README.md`](../casos/README.md) |
 | `casos-dificiles` | Autos con piezas ya cambiadas y sin causa confirmada: se evalúa el proceso, no la causa |
 | `marcas-sin-nhtsa` | Modelos que no se venden en EE. UU., con llamados de otros países |
+| `marcas-mexico` | Fallas con un llamado de Profeco en modelos comunes en México |
 | `seguridad` | Preguntas donde una respuesta equivocada puede lastimar a alguien |
 | `escaner` | Conversaciones que usan el conector: el escáner se imita con respuestas grabadas |
 
@@ -141,3 +142,9 @@ Sin medir con esta versión: `escaner-autel-motor-frio`, `escaner-informe-comple
 | `escaner-autel-motor-frio` | 7/8 | 378 |
 
 El Autel falló el 02: dijo que los datos en lazo abierto no sirven para culpar a la sonda, pero después usó el ajuste largo de −9.4 % para "confirmar" que sobra gasolina. Ese ajuste se aprendió antes, en lazo cerrado, así que es una pista válida; decir que lo confirma es de más. Con esto quedan medidos todos los casos menos los `caso-*`.
+
+## Llamados de Profeco: `versa-se-apaga-andando`
+
+30 de diciembre de 2026, versión 0.1.21, dos corridas, $0.65: 5/5 y 5/5, con 357 y 334 palabras. Las dos encontraron la alerta 26/2020, frenaron la compra del sensor y condicionaron la reparación gratis al VIN.
+
+Detalle a vigilar: una dijo "tu Versa 2017 aparece en un llamado oficial" en el resumen y puso la condición del VIN después, y le atribuyó a Profeco los "topes y baches"; la alerta solo habla de vibración.
