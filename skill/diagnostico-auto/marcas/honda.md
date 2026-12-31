@@ -60,3 +60,5 @@ Alertas oficiales **[F28]**, consultadas el 30 de diciembre de 2026 (ver [fuente
 | 125/2024 (amplía 46/2020 y 41/2021) | CR-V 2012–2020, Civic 2018–2020, City 2014–2019, HR-V 2018–2020, Fit 2015–2019, entre otros (106 550 autos) | El impulsor de la bomba de combustible se dilata y baja el flujo | No prende o se apaga andando, sobre todo con calor |
 | 62/2017 | CR-V 2017 (4340 autos) | Conector de la línea de combustible que se puede zafar | 🔴 Fuga u olor a gasolina |
 | 65/2023 | Civic 2020 y 2021 (408 autos) | Tuercas flojas de la bomba de frenos | 🔴 Cambia el frenado |
+| 66/2025 | Accord 2023 y 2024, Accord Hybrid 2023 y 2024, CR-V Hybrid 2023–2025 | Grietas en la bomba de combustible de alta presión | 🔴 Olor o fuga de gasolina |
+| Comunicado del 16 de octubre de 2026 | Accord Hybrid 2023–2025 (1954 autos) | Computadora del vehículo; se corrige con una actualización | 🔴 Se encienden luces y pierde potencia hasta detenerse |
