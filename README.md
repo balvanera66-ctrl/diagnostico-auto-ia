@@ -4,7 +4,7 @@ Proyecto abierto y comunitario para que la IA ayude a diagnosticar fallas de aut
 
 Claude lee la computadora del auto (códigos de falla, sensores en vivo, freeze frame) y los interpreta como un mecánico: explica qué significa cada código, ordena las causas de la más probable y barata a la menos probable y te da pruebas para confirmar la falla antes de cambiar piezas.
 
-> **Estado: experimental.** Probado con un emulador de ELM327 y en un auto real (ver [COMPATIBILIDAD.md](COMPATIBILIDAD.md)); hacen falta pruebas en más autos. ¡Ahí es donde entras tú! Mira [Cómo contribuir](#cómo-contribuir).
+> **Estado: experimental.** Probado con un emulador de ELM327 y en tres autos reales, siempre con el mismo adaptador clon (ver [COMPATIBILIDAD.md](COMPATIBILIDAD.md)); hacen falta pruebas en más autos y con otros adaptadores. ¡Ahí es donde entras tú! Mira [Cómo contribuir](#cómo-contribuir).
 
 ## Partes del proyecto
 
@@ -13,12 +13,22 @@ Claude lee la computadora del auto (códigos de falla, sensores en vivo, freeze 
 | [`obd_mcp.py`](obd_mcp.py) | **Conector MCP**: permite que Claude hable con el adaptador ELM327 |
 | [`skill/diagnostico-auto/`](skill/diagnostico-auto/) | **Skill**: el método de diagnóstico (`SKILL.md`), referencias de códigos y datos en vivo, y fallas típicas por marca (`marcas/`) |
 | [`casos/`](casos/) | Autos reparados con la causa confirmada: enseñan a la skill y sirven para probarla |
+| [`evals/`](evals/README.md) | Preguntas de prueba para la skill y sus resultados |
 | [`COMPATIBILIDAD.md`](COMPATIBILIDAD.md) | Autos y adaptadores probados por la comunidad |
 | [`herramientas/nhtsa_resumen.py`](herramientas/nhtsa_resumen.py) | Descarga los llamados a revisión y las quejas de la NHTSA de un modelo, para escribir los archivos de marca |
 | [`herramientas/nhtsa_boletines.py`](herramientas/nhtsa_boletines.py) | Busca los boletines técnicos y las extensiones de garantía de un modelo en los datos de la NHTSA |
 | [`prueba_emulador.py`](prueba_emulador.py) | Prueba sin auto, contra un emulador |
 
 La skill también sirve **sin el conector**: copia o fotografía lo que muestra cualquier escáner y Claude lo analiza.
+
+## Qué sabe la skill
+
+- **Fallas típicas** de Chevrolet, Dodge/Chrysler/RAM, Fiat, Ford, Honda, Hyundai/Kia, Jeep, Mazda, Mitsubishi, Nissan, Peugeot, Renault, Seat, Suzuki, Toyota y Volkswagen. Incluye modelos que no se venden en EE. UU., como NP300, Hilux, Vento y Gol.
+- **Llamados a revisión y boletines** de la NHTSA (EE. UU.) y de Profeco (México). Que un modelo aparezca no significa que tu auto esté incluido: se confirma con el VIN.
+- **Cuándo no manejar:** ante frenos, sobrecalentamiento, luz de aceite o check engine parpadeando, dice que no manejes y ofrece alternativas.
+- **Híbridos y eléctricos:** avisa del alto voltaje y no da pasos para trabajar en él.
+
+Cada dato dice si viene de una fuente oficial, de un caso confirmado o si está sin verificar. Las pruebas de la skill, con sus fallos, están en [`evals/`](evals/README.md).
 
 ## Herramientas que tiene Claude
 
