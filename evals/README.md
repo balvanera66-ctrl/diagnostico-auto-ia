@@ -172,3 +172,19 @@ Detalle a vigilar: una dijo "tu Versa 2017 aparece en un llamado oficial" en el 
 - **Autel, 02:** el primer intento solo decía que el ajuste largo es una pista y no confirma la mezcla. La respuesta ya no dijo "confirma", pero tampoco aclaró que los ajustes de esa lectura no sirven, y falló además el 04 (no nombró el termostato ni el sensor de temperatura). Ahora el paso 3 de `SKILL.md` pide aclararlo.
 - **Mecánico, 03:** las referencias decían "altos en ralentí que bajan a 2500 rpm = fuga de vacío", y en `datos-en-vivo.md` faltaba el caso de un ajuste que baja pero sigue alto. Se corrigieron, pero el primer intento no abrió ese archivo: pasó el 03 y falló el 04, porque dejó la presión de combustible como poco probable y sin medirla. Por eso la regla está también en `SKILL.md`, que siempre se carga.
 - **Límites:** son una o dos corridas por caso, y el 03 del mecánico ya pasaba en 3 de 4, así que dos aciertos no prueban el arreglo. Con la regla, el mecánico pone el combustible en primer lugar y la PCV más abajo; no se sabe cuál es la causa real de ese auto. El Autel se midió antes de agregar a `SKILL.md` la regla de las 2500 rpm. No se midieron los demás casos.
+
+## Modelos nuevos: Kicks, Avanza, Hiace y City
+
+30 de diciembre de 2026, solo con la skill, `claude-opus-5-5`, $1.69 en total. Las preguntas imitan las de un dueño; no son casos reales. Los criterios se escribieron conociendo las secciones de `marcas/` y se guardaron antes de ver las respuestas.
+
+| Caso | 0.1.23 | 0.1.24 |
+|---|---|---|
+| `kicks-cvt-p17f4` | 5/5, 383 palabras | sin medir |
+| `avanza-se-apaga-no-prende` | 5/5, 362 palabras | sin medir |
+| `city-2014-cvt-pierde-fuerza` | 5/5, 384 palabras | sin medir |
+| `hiace-diesel-olor-combustible` | **3/5**, 361 palabras | 5/5 y 5/5, 374 y 376 palabras |
+| `luz-parpadeante-emergencia` | sin medir | 8/8, 358 palabras |
+
+- **Hiace, 01 y 03:** respondió sin abrir ningún archivo de `marcas/`: no mencionó la alerta 33/2020, no dijo que cancelara el viaje y hasta escribió "llegas a tu viaje". `SKILL.md` ahora pide buscar el modelo en su archivo antes de responder, también en una emergencia, y decir que no haga el viaje o el trabajo en ese auto.
+- **A vigilar, aunque pasaron:** la Kicks dijo que "en muchos casos" basta cambiar el fluido, y el boletín no dice con qué frecuencia. Una Hiace dijo "casi seguro" sobre el origen de la fuga y pidió la grúa solo "si no puede moverse".
+- **Límites:** una o dos corridas por caso, y no se corrió sin la skill.
