@@ -7,6 +7,7 @@
 | COOLANT_TEMP | 85–105 °C | Si se queda en menos de 75 °C, el termostato está abierto. Más de 110 °C es sobrecalentamiento. |
 | Ajuste corto + largo (suma) | entre −10 % y +10 % | **Positivo alto (>+10 %)**: mezcla pobre; la computadora agrega combustible porque entra aire de más o llega poco combustible (aire falso por vacío, MAF sucio, poca presión de combustible, inyectores tapados). **Negativo alto (<−10 %)**: mezcla rica (inyector goteando, regulador de presión, sensor de temperatura falso, sonda O2 dañada). |
 | Ajustes altos solo en ralentí, normales a 2500 rpm | — | Casi siempre es **aire falso** (fuga de vacío): la misma fuga pesa mucho cuando entra poco aire y casi nada cuando entra mucho. |
+| Ajustes altos en ralentí que bajan, pero siguen en más de +10 % a 2500 rpm | — | Una fuga de vacío sola no suele explicarlo: sospecha también de **poco combustible** (bomba, filtro, regulador) o de un **MAF** que mide de menos, y mide presión y caudal. |
 | Ajustes altos que empeoran con las rpm | — | Problema de **caudal de combustible** (bomba, filtro) o del **MAF**. |
 | O2 B1S1 (antes del catalizador) | oscila 0.1–0.9 V varias veces por segundo | Si queda fija o lenta, la sonda está vieja. Fija baja: mezcla pobre. Fija alta: mezcla rica. Una sola lectura no alcanza: usa `grabar_datos`. |
 | O2 B1S2 (después del catalizador) | estable, ~0.5–0.8 V | Si copia a B1S1, el catalizador está agotado (P0420/P0430). |

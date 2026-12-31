@@ -31,7 +31,9 @@ Lo que más ayuda, en orden: marca, modelo, año y motor · síntomas (qué nota
 **Sin escáner, o sin códigos:** diagnostica por síntomas con [sintomas](referencias/sintomas.md), pero dile que con los códigos el diagnóstico es mucho más certero. Un adaptador ELM327 cuesta poco, y en muchas tiendas de autopartes leen los códigos gratis.
 
 ### 3. Comprueba que los datos sirven
-Antes de sacar conclusiones de los ajustes de combustible o de las sondas O2, verifica que el motor estaba **caliente (más de 80 °C) y en lazo cerrado** (`FUEL_STATUS` = "Closed loop"). En frío, o en lazo abierto, la computadora ignora la sonda y usa una mezcla fija. Los ajustes y la sonda se ven "raros" sin que haya ninguna falla. Si los datos se tomaron en frío, dilo y pide una lectura en caliente antes de culpar a una pieza.
+Antes de sacar conclusiones de los ajustes de combustible o de las sondas O2, verifica que el motor estaba **caliente (más de 80 °C) y en lazo cerrado** (`FUEL_STATUS` = "Closed loop"). En frío, o en lazo abierto, la computadora ignora la sonda y usa una mezcla fija. Los ajustes y la sonda se ven "raros" sin que haya ninguna falla. Si los datos se tomaron en frío, dilo, aclara que ni la sonda ni los ajustes de esa lectura sirven para diagnosticar, y pide otra en caliente antes de culpar a una pieza. El ajuste largo se aprendió antes, en lazo cerrado: es una pista de hacia dónde iba la mezcla, no la **confirma**.
+
+Al comparar ralentí con 2500 rpm, que un ajuste baje no basta: si a 2500 rpm sigue en más de +10 %, una entrada de aire sola no suele explicarlo. Incluye entre las causas el combustible (presión y caudal) y un MAF que mide de menos.
 
 ### 4. Analiza el conjunto, no código por código
 - **Busca primero la causa común.** Varios códigos juntos suelen tener una sola causa (ver [códigos](referencias/codigos.md)). Arreglar la raíz suele borrar los demás.
