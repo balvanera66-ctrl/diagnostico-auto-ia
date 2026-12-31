@@ -25,7 +25,7 @@ Fallas típicas reportadas en talleres. Salvo las marcadas como **Confirmado**, 
 
 ## Vento (México, 2014–2022, 1.6 L)
 
-**Ojo con el nombre:** en Argentina y otros países "Vento" es el **Jetta** (por ejemplo, el 2.5 L). Si el motor no es 1.6, usa las secciones del Jetta. No se vendió en EE. UU.: no hay datos de la NHTSA ni se encontró un llamado de Profeco sobre fallas de motor.
+**Ojo con el nombre:** en Argentina y otros países "Vento" es el **Jetta** (por ejemplo, el 2.5 L). Si el motor no es 1.6, usa las secciones del Jetta. No se vendió en EE. UU.: no hay datos de la NHTSA ni se encontró un llamado de Profeco sobre fallas de motor (sí de la bolsa de aire del 2014).
 
 | Código o síntoma | Causa típica | Cómo confirmarla | Estado |
 |---|---|---|---|
@@ -44,7 +44,7 @@ No se vende en EE. UU.: no hay datos de la NHTSA.
 | Ruido interno del motor (1.0 VHT, de abril de 2008 en adelante, Brasil) | Lubricación deficiente. Volkswagen de Brasil cambió el aceite sin costo en 2009 y pidió cambiarlo cada 6 meses o 10 000 km **[F31]** | Revisar nivel, tipo y fecha del último cambio de aceite, y medir la presión (🏪). Con la luz de aceite encendida: 🔴 apagar el motor | Campaña del fabricante **[F31]** |
 | P0300 a P0304, tironeo con carga o con humedad (1.6) | Bobina, cables o bujías | Lámpara de chispa en la bobina y luego en la punta de cada cable: si es fuerte en la bobina y débil en la punta, es el cable | Sin verificar |
 
-**Bolsas de aire Takata (México) [F28: alerta 62/2024]:** Gol, Saveiro y CrossFox 2011–2012. El generador de gas puede lanzar fragmentos al activarse. La campaña vencía en abril de 2025 y hubo otras después para más años: pregunta en la agencia con el VIN aunque la luz de airbag esté apagada.
+**Bolsas de aire Takata (México) [F28]:** hay alertas para Gol 2009 (48/2021), 2010 (102/2023), 2011 y 2012 (62/2024), 2014 (57/2025), 2015 (93/2025) y 2016 (70/2023). El generador de gas puede lanzar fragmentos al activarse. Pregunta en la agencia con el VIN aunque la luz de airbag esté apagada y aunque la campaña haya vencido.
 
 ## Datos oficiales (NHTSA)
 
@@ -75,3 +75,16 @@ Boletines técnicos, campañas de servicio y extensiones de garantía que el fab
 | 10169141 | 2011–2014 | Extensión de garantía de la bomba de agua | Pérdida de refrigerante o sobrecalentamiento |
 | 10198167 | 2013, 2014, 2016 y 2017 (motores CBFA y CCTA, 2.0 turbo) | Extensión de garantía del múltiple de admisión | Fallas de admisión en esos motores |
 | 10037349 | 2011 | Extensión de garantía por problemas de arranque difícil en autos que ya tuvieron una campaña anterior | Arranque difícil |
+
+## Llamados de Profeco (México)
+
+Alertas oficiales **[F28]**, consultadas el 30 de diciembre de 2026 (ver [fuentes](../referencias/fuentes.md)). La reparación es sin costo **solo si el VIN está incluido**: dilo como posibilidad y pide confirmarlo en la agencia.
+
+| Alerta | Modelo y años | Qué falla | Qué notaría el dueño |
+|---|---|---|---|
+| 23/2024 | Jetta Trendline 2019 y 2020 (15 385 autos) | Interruptor de encendido y arranque que falla con el calor | El motor se apaga andando |
+| 25/2019 y 60/2019 | Jetta 2019 (260 autos) | Soldadura de una válvula del tanque de combustible | 🔴 Olor o fuga de gasolina |
+| 24/2021 | Jetta y Golf 2020, Tiguan 2020 y 2021 | Manguera del freno delantero que roza con la dirección | 🔴 Fuga de líquido de frenos o menor frenado |
+| 79/2023 | Vento 2014, Passat 2008–2010, Polo 2013 y otros | Bolsa de aire Takata del conductor | Nada: puede no encender ninguna luz |
+
+Algunas campañas de Volkswagen se publicaron con vigencia de 12 meses. Pregunta de todos modos: la agencia dice con el VIN si la reparación sigue pendiente.

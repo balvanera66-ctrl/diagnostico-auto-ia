@@ -13,3 +13,12 @@ Fallas típicas reportadas en talleres. Salvo las marcadas como **Confirmado**, 
 | Código o síntoma | Causa típica | Cómo confirmarla | Estado |
 |---|---|---|---|
 | P0750 (en este Jeep, solenoide de baja y reversa) | Bloque de solenoides de la transmisión dañado | Borrar el código y poner la palanca en D con el auto parado: si vuelve en el acto, es eléctrico (solenoide o cable). Ver también la prueba de intercambio de cables en [Dodge, Chrysler y RAM](dodge-chrysler-ram.md) | Confirmado: [caso](../../../casos/jeep-wrangler-jk-p0750.md) |
+
+## Llamados de Profeco (México)
+
+Alertas oficiales **[F28]**, consultadas el 30 de diciembre de 2026 (ver [fuentes](../referencias/fuentes.md)). La reparación es sin costo **solo si el VIN está incluido**: dilo como posibilidad y pide confirmarlo en la agencia.
+
+| Alerta | Modelo y años | Qué falla | Qué notaría el dueño |
+|---|---|---|---|
+| 49/2018 | Wrangler, aprox. 2014–2018; Cherokee y Grand Cherokee 2014–2018 | Programa del control de crucero | 🔴 No puede cancelar el control de crucero. Mientras se corrige: no usarlo |
+| 78/2018 | Wrangler 2018 y 2019 (76 vehículos) | Soldadura del soporte de la barra de tracción delantera | 🔴 La dirección responde menos |

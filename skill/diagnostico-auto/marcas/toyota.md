@@ -73,3 +73,16 @@ Boletines técnicos, campañas de servicio y extensiones de garantía que el fab
 | Boletín | Años | Qué indica el fabricante | Para el diagnóstico |
 |---|---|---|---|
 | 10129976 | 2014–2018 (motor 2ZR-FE / 2ZR-FAE) | Procedimiento de reparación para **P2420** (válvula de conmutación de presión del EVAP trabada), cubierto por la garantía federal de emisiones | Check engine con P2420 |
+
+## Llamados de Profeco (México)
+
+Alertas oficiales **[F28]**, consultadas el 30 de diciembre de 2026 (ver [fuentes](../referencias/fuentes.md)). La reparación es sin costo **solo si el VIN está incluido**: dilo como posibilidad y pide confirmarlo en la agencia.
+
+| Alerta | Modelo y años | Qué falla | Qué notaría el dueño |
+|---|---|---|---|
+| 61/2021 (antes 20/2021) | Corolla y Camry 2018–2020, Avanza 2018–2020, Hiace 2019 y 2020, Hilux 2018–2020, Sienna y Tacoma 2017–2020, Highlander 2017–2019 | Bomba de combustible de baja presión que deja de funcionar | Motor inestable, se apaga andando o no vuelve a prender |
+| 55/2018 | Corolla 2015–2017 con CVT (31 798 autos) | Programación de la caja CVT que desgasta una pieza interna | Check engine y el auto se limita a unos 60 km/h. Preguntar por la actualización antes de abrir la caja |
+| 37/2018 | Camry 2018 | Pistones más grandes de lo especificado | Motor brusco, ruido anormal, humo por el escape, pérdida de fuerza |
+| 49/2022 | Camry 2018 (2792 autos) | Desgaste de la bomba de vacío del freno | 🔴 Pérdida repentina de la asistencia: pedal duro |
+
+**Bolsas de aire Takata [F28]:** Corolla 2003–2008 (alertas 99/2019 y 34/2020), Corolla 2012 (03/2018) y 2013, y Yaris sedán 2013–2016 (08/2018).

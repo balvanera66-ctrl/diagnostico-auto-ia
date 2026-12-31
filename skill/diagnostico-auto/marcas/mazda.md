@@ -33,3 +33,11 @@ Boletines técnicos, campañas de servicio y extensiones de garantía que el fab
 |---|---|---|---|
 | 11009664, 11011137 | 2019 | El termostato de seguridad de la válvula de control de refrigerante se queda abierto. Cobertura de 15 años / 150 000 millas | **P0126**. El motor tarda en calentar, la aguja de temperatura fluctúa, la luz azul de motor frío dura más y la calefacción calienta poco |
 | 11011326 | 2017–2019 | Extensión de garantía de la bomba de combustible de baja presión (Denso), solo con falla confirmada | El motor se apaga andando o no arranca |
+
+## Llamados de Profeco (México)
+
+Alertas oficiales **[F28]**, consultadas el 30 de diciembre de 2026 (ver [fuentes](../referencias/fuentes.md)). La reparación es sin costo **solo si el VIN está incluido**: dilo como posibilidad y pide confirmarlo en la agencia.
+
+| Alerta | Modelo y años | Qué falla | Qué notaría el dueño |
+|---|---|---|---|
+| 102/2021 | Mazda3 2018, CX-5 2018 y 2019, CX-3 2019, Mazda6 y CX-9 2018 y 2019, entre otros (36 147 autos) | Bomba de combustible de baja presión | Pierde fuerza o se apaga por falta de gasolina |

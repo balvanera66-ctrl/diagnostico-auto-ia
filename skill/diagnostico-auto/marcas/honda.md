@@ -50,3 +50,13 @@ Boletines técnicos, campañas de servicio y extensiones de garantía que el fab
 | 10158736 | Civic 2016–2018 (1.5 L) | Extensión de garantía: actualización de software y cambio de una unidad de control del A/C | **P0300–P0304 o P0172** con un ruido de giro en el motor |
 | 10158735 | CR-V 2017–2018 | Extensión de garantía: actualización de software y del A/C | **P0300–P0304 o P0172** con un ruido de giro en el motor |
 | 10158743 | Civic 2016–2018, CR-V 2017–2018 | Garantía de árboles de levas y balancines extendida de 5 años / 60 000 millas a 6 años sin límite de millas | Problemas de manejo relacionados con la distribución |
+
+## Llamados de Profeco (México)
+
+Alertas oficiales **[F28]**, consultadas el 30 de diciembre de 2026 (ver [fuentes](../referencias/fuentes.md)). La reparación es sin costo **solo si el VIN está incluido**: dilo como posibilidad y pide confirmarlo en la agencia.
+
+| Alerta | Modelo y años | Qué falla | Qué notaría el dueño |
+|---|---|---|---|
+| 125/2024 (amplía 46/2020 y 41/2021) | CR-V 2012–2020, Civic 2018–2020, City 2014–2019, HR-V 2018–2020, Fit 2015–2019, entre otros (106 550 autos) | El impulsor de la bomba de combustible se dilata y baja el flujo | No prende o se apaga andando, sobre todo con calor |
+| 62/2017 | CR-V 2017 (4340 autos) | Conector de la línea de combustible que se puede zafar | 🔴 Fuga u olor a gasolina |
+| 65/2023 | Civic 2020 y 2021 (408 autos) | Tuercas flojas de la bomba de frenos | 🔴 Cambia el frenado |

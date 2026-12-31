@@ -167,3 +167,13 @@ Boletines técnicos, campañas de servicio y extensiones de garantía que el fab
 | Boletín | Años | Qué indica el fabricante | Para el diagnóstico |
 |---|---|---|---|
 | 10079725, 10171424 | 2014–2015 (CVT) | Un cambio brusco puede dañar las poleas y la banda de la CVT. Reprogramación del módulo de transmisión y, si ya se dañó, cambio de transmisión sin costo | Primero empeora el manejo o los cambios; después, check engine, potencia reducida y pérdida de tracción |
+
+## Llamados de Profeco (México)
+
+Alertas oficiales **[F28]**, consultadas el 30 de diciembre de 2026 (ver [fuentes](../referencias/fuentes.md)). La reparación es sin costo **solo si el VIN está incluido**: dilo como posibilidad y pide confirmarlo en la agencia.
+
+| Alerta | Modelo y años | Qué falla | Qué notaría el dueño |
+|---|---|---|---|
+| 18/2023 | Trax 2019 y 2020 (13 535 autos) | Unión del brazo de control inferior delantero que se puede separar | 🔴 Dirección rara: la rueda delantera se mueve hacia el frente |
+
+No se encontraron alertas de motor, frenos o transmisión para Aveo, Spark, Sonic, Cruze ni Malibu. El índice solo lista alertas de General Motors desde 2022: no concluyas que esos autos no tienen llamados.
