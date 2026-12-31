@@ -178,6 +178,6 @@ Alertas oficiales **[F28]**, consultadas el 30 de diciembre de 2026 (ver [fuente
 | 71/2025 | Kicks e-POWER 2023 y 2024 (7190 autos) | Parámetro fuera de rango en la batería de iones de litio; se corrige con una actualización | 🔴 Aviso de potencia reducida y tortuga; puede quedar inmovilizada. Es híbrida: ver [híbridos y eléctricos](../referencias/hibridos-electricos.md) |
 | 84/2025 | Kicks P16 2025 (10 autos) | Puede no avisar que la palanca no está en P al apagar el motor | Se puede rodar al bajarse: poner siempre P y freno de mano |
 | 2/2026 | Kicks 2025, Sentra 2025 y Frontier V6 2026 (421 autos en total) | Soldadura débil en la contrachapa de las puertas | 🔴 Una puerta se puede abrir |
-| Comunicado del 6 de noviembre de 2026 | X-Trail e-Power 2023 en adelante (11 148 autos) | El controlador de la batería de iones de litio detecta una falla que no existe | 🔴 Pierde potencia de golpe y puede detenerse. Es híbrida: ver [híbridos y eléctricos](../referencias/hibridos-electricos.md) |
+| 65/2026 | X-Trail e-Power 2023–2027 (11 148 autos) | El controlador de la batería de iones de litio detecta una falla que no existe | 🔴 Pierde potencia de golpe y puede detenerse. Es híbrida: ver [híbridos y eléctricos](../referencias/hibridos-electricos.md) |
 
 **Bolsas de aire Takata [F28: alerta 32/2020]:** incluye Sentra 2006, Tiida 2007–2018 y NP300 2011–2015.

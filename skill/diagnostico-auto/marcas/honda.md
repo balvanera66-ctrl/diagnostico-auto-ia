@@ -80,6 +80,6 @@ Alertas oficiales **[F28]**, consultadas el 30 de diciembre de 2026 (ver [fuente
 | 62/2017 | CR-V 2017 (4340 autos) | Conector de la línea de combustible que se puede zafar | 🔴 Fuga u olor a gasolina |
 | 65/2023 | Civic 2020 y 2021 (408 autos) | Tuercas flojas de la bomba de frenos | 🔴 Cambia el frenado |
 | 66/2025 | Accord 2023 y 2024, Accord Hybrid 2023 y 2024, CR-V Hybrid 2023–2025 | Grietas en la bomba de combustible de alta presión | 🔴 Olor o fuga de gasolina |
-| Comunicado del 16 de octubre de 2026 | Accord Hybrid 2023–2025 (1954 autos) | Computadora del vehículo; se corrige con una actualización | 🔴 Se encienden luces y pierde potencia hasta detenerse |
+| 11/2026 | Accord Hybrid 2023–2025 (1954 autos) | Computadora del vehículo; se corrige con una actualización | 🔴 Se encienden luces y pierde potencia hasta detenerse |
 
 **Bolsas de aire Takata [F28: alertas 37/2017 y 44/2018]:** incluye City 2010–2013 (19 625 autos).
